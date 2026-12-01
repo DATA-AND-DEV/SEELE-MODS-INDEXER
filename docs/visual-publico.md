@@ -25,4 +25,4 @@ SEELE_RAIZ=/caminho/SEELE python3 -m ferramentas.gerar_docs /tmp/seele-docs-prev
 
 O gerador completo do catálogo assina e materializa pacotes. Uma mudança visual não exige rodá-lo: atualize somente as cópias dos arquivos de apresentação em `publicado/`, preservando catálogo, assinaturas, revogações, chave e `publicado/mods/`. Não execute deploy como parte da validação visual.
 
-A documentação mantém o estado e a proveniência de cada fonte. O guia atual descreve a 0.19; guias históricos conservam seus estados, conteúdo e proveniência. O índice aponta as notas da última release.
+A documentação mantém o estado e a proveniência de cada fonte. O guia Primeiros passos descreve a versão pública 1.1.1. Os guias históricos, inclusive o da 0.19, indicam a versão que documentam. O índice aponta as notas da última release.
