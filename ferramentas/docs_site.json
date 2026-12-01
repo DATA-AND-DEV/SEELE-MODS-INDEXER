@@ -6,11 +6,11 @@
       "paginas": [
         {
           "slug": "primeiros-passos",
-          "titulo": "Primeiros passos no SEELE 1.1.1",
+          "titulo": "Primeiros passos no SEELE 1.2.0",
           "fonte": "docs/primeiros-passos.md",
           "repositorio": "indexador",
           "estado": "atual",
-          "nota": "Instalação, hospedagem, convites e microfone na versão 1.1.1."
+          "nota": "Instalação, hospedagem, convites curtos e completos e ajustes do microfone na versão 1.2.0."
         }
       ]
     },
@@ -67,7 +67,7 @@
           "titulo": "A API dos MODs (contratos congelados)",
           "fonte": "api/README.md",
           "estado": "referencia",
-          "nota": "Consulte a versão de API declarada pelo MOD. A linha 2 do SEELE 1.1.1 aceita as APIs 8, 7 e 6."
+          "nota": "Consulte a versão de API declarada pelo MOD. A linha 2 do SEELE 1.2.0 aceita as APIs 8, 7 e 6."
         }
       ]
     },

@@ -240,9 +240,8 @@ def pagina_inicial(pendentes: dict[str, list[str]] | None = None) -> str:
              '<p>Guias para usar o aplicativo, hospedar uma conversa e criar MODs para o seu servidor.</p>'
              '<img class="docs-mascote" src="mascote.svg" width="96" height="96" alt=""></div>' + previa + passos +
              '<aside class="docs-versoes" aria-label="Versões do SEELE">'
-             '<div><span class="rotulo">Versão publicada</span><a href="https://github.com/DATA-AND-DEV/SEELE-RELEASES/releases/tag/v1.1.1">SEELE 1.1.1 ↗</a></div>'
-             '<div><span class="rotulo">Em desenvolvimento</span><a href="primeiros-passos/#previa-da-1-2-0">Prévia da 1.2.0 →</a></div>'
-             '<div><span class="rotulo">Antes de atualizar</span><a href="https://github.com/DATA-AND-DEV/SEELE-RELEASES/releases/latest">Notas da última versão ↗</a></div></aside>'
+             '<div><span class="rotulo">Versão publicada</span><a href="https://github.com/DATA-AND-DEV/SEELE-RELEASES/releases/tag/v1.2.0">SEELE 1.2.0 · notas e downloads ↗</a></div>'
+             '<div><span class="rotulo">Convites</span><a href="primeiros-passos/#entrar-num-servidor">Entrar pelo aplicativo ou navegador →</a></div></aside>'
              + secoes)
     return casca('Início', corpo, '')
 
