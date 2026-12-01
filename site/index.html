@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#050403">
+<meta name="theme-color" content="#101114">
 <title>SEELE MODS: o catálogo de mods da comunidade</title>
 <meta name="description"
       content="O índice de mods do SEELE: temas, painéis, sons e integrações que passaram pela avaliação, num catálogo assinado e instalável direto do app.">
@@ -29,44 +29,58 @@
 <div class="pagina">
   <!-- O cabeçalho e o rodapé são os do site do SEELE, get.seele.sh (casca.css). -->
   <header class="cabecalho" id="topo">
-    <a class="cabecalho__marca" href="#/">
-      <svg viewBox="0 0 96 96" width="26" height="26" role="img" aria-label="SEELE">
-        <title>SEELE</title>
-        <path d="M34 34L62 62" stroke="#F2F3F5" stroke-width="6"></path>
-        <rect x="12" y="12" width="24" height="24" fill="#F47732"></rect>
-        <rect x="62" y="62" width="20" height="20" fill="none" stroke="#F47732" stroke-width="6"></rect>
-      </svg>
+    <a class="cabecalho__marca" href="https://get.seele.sh/" aria-label="SEELE, página do produto">
+      <img src="mascote.svg" width="32" height="32" alt="">
       <span><span class="cabecalho__nome">SEELE</span> <span class="cabecalho__sub">MODS</span></span>
     </a>
 
-    <nav class="cabecalho__nav" aria-label="Sites SEELE"><a class="cabecalho__link" href="https://get.seele.sh/">Produto</a><a class="cabecalho__link" href="https://get.seele.sh/#baixar">Downloads</a><a class="cabecalho__link" href="https://docs.seele.sh/">Documentação</a><a class="cabecalho__link" href="#/" aria-current="page">MODs</a></nav>
+    <nav class="cabecalho__nav" aria-label="Sites SEELE">
+      <a class="cabecalho__link" href="https://get.seele.sh/#oque">Recursos</a>
+      <a class="cabecalho__link" href="https://get.seele.sh/#planos">Planos</a>
+      <a class="cabecalho__link" href="https://docs.seele.sh/">Documentação</a>
+      <a class="cabecalho__link" href="#/" aria-current="page">MODs</a>
+      <a class="cabecalho__link" href="https://get.seele.sh/#empresas">Empresas</a>
+    </nav>
     <!-- O mesmo BAIXAR do site, e para o mesmo lugar: um MOD se instala pelo
          app, e quem chega aqui sem ele precisa de um caminho até ele. -->
-    <a class="cabecalho__acao" href="https://get.seele.sh/#baixar">BAIXAR</a>
+    <a class="cabecalho__acao" href="https://get.seele.sh/#baixar">Baixar</a>
   </header>
 
-  <nav class="catalogo-nav" aria-label="Catálogo de MODs"><a href="#/" data-ir="catalogo">Catálogo</a><a href="https://docs.seele.sh/mods/">Criar um MOD</a><a href="#/revogacoes" data-ir="revogacoes">Revogações</a><a href="#/publicar" data-ir="publicar">Publicar</a></nav>
-  <section class="catalogo-intro"><span class="web-rotulo">EXTENSÕES · CATÁLOGO PÚBLICO</span><h1>Seu SEELE.<br><span>Do seu jeito.</span></h1><p class="catalogo-lead">MODs para mudar a aparência, jogar com seu grupo e criar novas possibilidades para o seu servidor.</p>    <label class="cabecalho__busca">
-      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="#908574" stroke-width="1.3" aria-hidden="true">
-        <circle cx="7" cy="7" r="3.6"></circle><path d="M9.7 9.7L13 13"></path>
-      </svg>
-      <input id="busca" type="search" placeholder="buscar mods, autores, repositórios"
-             spellcheck="false" autocomplete="off" aria-label="Buscar no catálogo">
-    </label>
+  <nav class="catalogo-nav" aria-label="Catálogo de MODs">
+    <a href="#/" data-ir="catalogo">Catálogo</a>
+    <a href="https://docs.seele.sh/mods/">Criar um MOD</a>
+    <a href="#/revogacoes" data-ir="revogacoes">Revogações</a>
+    <a href="#/publicar" data-ir="publicar">Publicar</a>
+  </nav>
 
-<p class="catalogo-ajuda">A instalação e a gestão são feitas no app para computador.</p></section>
+  <section class="catalogo-intro" aria-labelledby="titulo-catalogo">
+    <div class="catalogo-apresentacao">
+      <span class="web-rotulo">Extensões da comunidade</span>
+      <h1 id="titulo-catalogo">Seu SEELE.<br><span>Do seu jeito.</span></h1>
+      <p class="catalogo-lead">MODs para mudar a aparência, jogar com seu grupo e criar novas possibilidades para o seu servidor.</p>
+    </div>
+    <div class="catalogo-cena" aria-hidden="true">
+      <div class="catalogo-base"></div>
+      <img class="catalogo-mascote" src="mascote.svg" width="160" height="160" alt="">
+    </div>
+    <div class="catalogo-consulta">
+      <label class="cabecalho__busca">
+        <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle cx="8.5" cy="8.5" r="5.5"></circle><path d="m13 13 4 4"></path>
+        </svg>
+        <input id="busca" type="search" placeholder="Buscar MODs, autores e repositórios"
+               spellcheck="false" autocomplete="off" aria-label="Buscar no catálogo">
+      </label>
+      <p class="catalogo-ajuda">A instalação e a gestão são feitas no app para computador.</p>
+    </div>
+  </section>
   <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
 
   <main class="corpo" id="corpo" tabindex="-1"></main>
 
   <footer class="rodape">
     <span class="rodape__marca">
-      <svg viewBox="0 0 96 96" width="22" height="22" role="img" aria-label="SEELE">
-        <title>SEELE</title>
-        <path d="M34 34L62 62" stroke="#F2F3F5" stroke-width="6"></path>
-        <rect x="12" y="12" width="24" height="24" fill="#F47732"></rect>
-        <rect x="62" y="62" width="20" height="20" fill="none" stroke="#F47732" stroke-width="6"></rect>
-      </svg>
+      <img src="mascote.svg" width="24" height="24" alt="">
       <span><span class="rodape__nome">SEELE</span> <span class="rodape__sub">MODS</span></span>
     </span>
     <span class="rodape__dominio">mods.seele.sh</span>

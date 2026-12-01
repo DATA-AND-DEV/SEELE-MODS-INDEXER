@@ -3,7 +3,7 @@
 docs.seele.sh = a documentação do SEELE e dos MODs; mods.seele.sh = o indexador (o catálogo). O guia de MODs continua
 sendo gerado por `gerar_guia.py` (em site/guia, a fonte única); aqui ele é COPIADO para /mods/ do site de docs, com as
 folhas de estilo e as fontes do catálogo ao lado, e os links que eram do catálogo (`../catalogo.json`, `../#/…`) passam a
-apontar o indexador. A documentação do SEELE vem do repositório SEELE (SEELE_RAIZ), curada em `docs_site.json`: o estado de cada página (ATUAL NA 0.17, DECISÃO ACEITA ou HISTÓRICA) é dito nela.
+apontar o indexador. O manifesto docs_site.json indica a origem e a versão de cada página.
 
 Uso: SEELE_RAIZ=<checkout do SEELE> python3 -m ferramentas.gerar_docs [destino]   (padrão: site-docs/). Não publica nada.
 """
@@ -23,7 +23,7 @@ from ferramentas import gerar_guia
 RAIZ = Path(__file__).resolve().parents[1]
 SITE = RAIZ / 'site'
 INDEXADOR = 'https://mods.seele.sh'
-COMPARTILHADOS = ['casca.css', 'estilo.css', 'tokens.css', 'fontes.css', 'fontes',
+COMPARTILHADOS = ['casca.css', 'estilo.css', 'tokens.css', 'fontes.css', 'fontes', 'mascote.svg',
                   'favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'docs.css', 'docs.js', 'visual.css', 'docs-visual.css']
 CABECALHOS = """# docs.seele.sh: páginas estáticas da documentação. Sem catálogo e sem MOD servido daqui.
 /*
@@ -42,15 +42,19 @@ def para_o_indexador(pagina: str) -> str:
     for arquivo in ('catalogo.json', 'revogacoes.json', 'chave.pub'):
         pagina = pagina.replace(f'href="../{arquivo}"', f'href="{INDEXADOR}/{arquivo}"')
     pagina = pagina.replace('href="https://mods.seele.sh/" aria-current="page">MODs', 'href="https://mods.seele.sh/">MODs')
-    pagina = pagina.replace('href="https://docs.seele.sh/">Documentação', 'href="https://docs.seele.sh/" aria-current="page">Documentação')
+    pagina = pagina.replace('href="https://docs.seele.sh/">Documentação', 'href="../" aria-current="page">Documentação')
+    pagina = pagina.replace('<span class="cabecalho__sub">MODS</span>', '<span class="cabecalho__sub">/ docs</span>')
+    pagina = pagina.replace('<span class="rodape__sub">MODS</span>', '<span class="rodape__sub">/ docs</span>')
+    pagina = pagina.replace('<span class="rodape__dominio">mods.seele.sh</span>', '<span class="rodape__dominio">docs.seele.sh</span>')
     return pagina
 
 
 MANIFESTO = Path(__file__).with_name('docs_site.json')
 ESTADOS = {
-    'atual': ('ATUAL NA 0.17', 'Descreve a 0.17.'),
-    'versao_019': ('SEELE 0.19', 'Guia da 0.19. Confira os downloads disponíveis e os limites descritos nesta página.'),
-    'decisao': ('DECISÃO ACEITA', 'Uma decisão de arquitetura aceita; o texto é o da decisão, com a data dela.'),
+    'atual': ('GUIA DE USO', 'Instruções para a versão indicada.'),
+    'referencia': ('REFERÊNCIA TÉCNICA', 'Texto de referência do repositório SEELE.'),
+    'versao_019': ('SEELE 0.19', 'Guia arquivado da 0.19. Confira os downloads disponíveis e os limites descritos nesta página.'),
+    'decisao': ('DECISÃO ACEITA', 'Registro da decisão de arquitetura e das suas emendas.'),
     'historico': ('HISTÓRICO', 'Registro de uma versão anterior. Confira a versão e a nota desta página antes de aplicar os passos à versão que você usa.'),
 }
 
@@ -78,6 +82,19 @@ def manifesto() -> dict:
 
 def paginas() -> list[dict]:
     return [p | {'secao': s['titulo']} for s in manifesto()['secoes'] for p in s['paginas']]
+
+
+def ler_fonte(p: dict, raiz_seele: Path) -> tuple[str, str, str]:
+    raiz = RAIZ if p.get('repositorio') == 'indexador' else raiz_seele
+    fonte = p['fonte']
+    if revisao := p.get('revisao'):
+        arquivo = subprocess.run(['git', '-C', str(raiz), 'show', f'{revisao}:{fonte}'], capture_output=True)
+        if arquivo.returncode:
+            raise SystemExit(f'falta a revisão arquivada {revisao} de {fonte} no histórico de {raiz}')
+        return arquivo.stdout.decode('utf-8'), revisao, 'igual'
+    texto = (raiz / fonte).read_text(encoding='utf-8')
+    commit, situacao = proveniencia(raiz, fonte)
+    return texto, commit, situacao
 
 
 # Uma CONDIÇÃO (`<!-- CONDIÇÃO: … -->`, a convenção das notas de release) marca a afirmação que vem logo depois como AINDA NÃO
@@ -137,7 +154,7 @@ def preparar(texto: str, fonte: str, slugs: dict[str, str]) -> str:
     return re.sub(r'\[([^\]]+)\]\(([^\s)]+)\)', ligar, texto)
 
 
-def casca(titulo: str, corpo: str, raiz: str) -> str:
+def casca(titulo: str, corpo: str, raiz: str, slug: str = '') -> str:
     vistos = set()
     def ancora(m):
         nome = re.sub(r'[^a-z0-9]+', '-', unicodedata.normalize('NFKD', re.sub(r'<[^>]+>', '', m[2])).encode('ascii', 'ignore').decode().lower()).strip('-') or 'secao'
@@ -149,15 +166,32 @@ def casca(titulo: str, corpo: str, raiz: str) -> str:
         vistos.add(nome)
         return f'<h{m[1]} id="{nome}">{m[2]}</h{m[1]}>'
     corpo = re.sub(r'<h([23])>(.*?)</h\1>', ancora, corpo)
-    guia = manifesto().get('guia_de_tarefas', 'usar-a-0-17')
     secoes = []
-    for secao in manifesto()['secoes']:
+    dados = manifesto()
+    for secao in dados['secoes']:
         links = ''.join(f'<li><a href="{raiz}{p["slug"]}/"' + (' aria-current="page"' if p['titulo'] == titulo else '') + f'>{html.escape(p["titulo"])}</a></li>' for p in secao['paginas'])
-        if all(p['estado'] == 'historico' for p in secao['paginas']):
-            secoes.append(f'<li><details><summary>{html.escape(secao["titulo"])}</summary><ul>{links}</ul></details></li>')
+        if all(p.get('revisao') for p in secao['paginas']):
+            aberto = ' open' if any(p['titulo'] == titulo for p in secao['paginas']) else ''
+            secoes.append(f'<li><details{aberto}><summary>{html.escape(secao["titulo"])}</summary><ul>{links}</ul></details></li>')
         else:
             secoes.append(f'<li><span class="rotulo">{html.escape(secao["titulo"])}</span><ul>{links}</ul></li>')
     nav = ''.join(secoes)
+    guia = dados['guia_de_tarefas']
+    if slug in (guia, 'usar-a-0-18'):
+        tarefas = [(slug + '/#' + ancora, nome) for ancora, nome in [
+            ('instalar', 'Versão e instalação'), ('conversar-pelo-codigo', 'Chamar pelo código'),
+            ('amigos-e-contatos', 'Amigos e contatos'), ('entrar-num-servidor', 'Entrar em um servidor'),
+            ('hospedar', 'Hospedar um espaço'), ('voz-e-tela', 'Ajustar voz e tela')]]
+        if slug == guia:
+            tarefas.append((guia + '/#jogos-multiplayer-api-8', 'Jogos multiplayer'))
+        rotulo = titulo
+    else:
+        tarefas = [('primeiros-passos/#instalar', 'Instalar o SEELE'), ('primeiros-passos/#hospedar', 'Hospedar um servidor'),
+                   ('primeiros-passos/#entrar-num-servidor', 'Entrar por convite'), ('mods/', 'Criar um MOD')]
+        rotulo = 'Por tarefa'
+    atalhos = ''.join(f'<a href="{raiz}{url}">{nome}</a>' for url, nome in tarefas)
+    inicio = raiz or './'
+    visao_atual = ' aria-current="page"' if not raiz else ''
     return f"""<!doctype html>
 <html lang="pt-BR">
 <head>
@@ -165,15 +199,22 @@ def casca(titulo: str, corpo: str, raiz: str) -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(titulo)} · Documentação do SEELE</title>
 <link rel="icon" href="{raiz}favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{raiz}favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="{raiz}apple-touch-icon.png">
 <link rel="stylesheet" href="{raiz}tokens.css"><link rel="stylesheet" href="{raiz}fontes.css"><link rel="stylesheet" href="{raiz}casca.css"><link rel="stylesheet" href="{raiz}estilo.css"><link rel="stylesheet" href="{raiz}docs.css"><link rel="stylesheet" href="{raiz}visual.css"><link rel="stylesheet" href="{raiz}docs-visual.css">
 </head>
 <body>
 <a href="#conteudo" class="pular">Pular para o conteúdo</a>
-<header class="cabecalho"><a class="cabecalho__marca" href="https://get.seele.sh/"><svg viewBox="0 0 96 96" width="30" height="30" aria-hidden="true"><path d="M34 34L62 62" stroke="#EAE3CF" stroke-width="4"></path><rect x="12" y="12" width="24" height="24" fill="#F47732"></rect><rect x="62" y="62" width="20" height="20" fill="none" stroke="#F47732" stroke-width="4"></rect></svg><span class="cabecalho__nome">SEELE</span><span class="cabecalho__sub">/ docs</span></a><nav class="cabecalho__nav" aria-label="Sites SEELE"><a class="cabecalho__link" href="https://get.seele.sh/">Produto</a><a class="cabecalho__link" href="https://get.seele.sh/#baixar">Downloads</a><a class="cabecalho__link" href="{raiz or './'}" aria-current="page">Documentação</a><a class="cabecalho__link" href="https://mods.seele.sh/">MODs</a></nav><a class="cabecalho__acao" href="https://get.seele.sh/#baixar">Baixar</a></header>
+<header class="cabecalho">
+<a class="cabecalho__marca" href="https://get.seele.sh/" aria-label="SEELE, página do produto"><img src="{raiz}mascote.svg" width="32" height="32" alt=""><span class="cabecalho__nome">SEELE</span><span class="cabecalho__sub">/ docs</span></a>
+<nav class="cabecalho__nav" aria-label="Sites SEELE"><a class="cabecalho__link" href="https://get.seele.sh/#oque">Recursos</a><a class="cabecalho__link" href="https://get.seele.sh/#planos">Planos</a><a class="cabecalho__link" href="{inicio}" aria-current="page">Documentação</a><a class="cabecalho__link" href="{INDEXADOR}/">MODs</a><a class="cabecalho__link" href="https://get.seele.sh/#empresas">Empresas</a></nav><a class="cabecalho__acao" href="https://get.seele.sh/#baixar">Baixar</a></header>
 <div class="docs">
-<aside class="docs-lateral"><label class="docs-busca">Buscar na documentação <input id="docs-busca" type="search" placeholder="Buscar…  /" autocomplete="off" aria-controls="busca-resultados"></label><div id="busca-resultados" role="region" aria-label="Resultados da busca" hidden><p id="busca-status" role="status" aria-live="polite"></p><ul></ul></div><details class="docs-menu" open><summary>Navegar na documentação</summary><nav class="docs-nav" aria-label="Documentação"><a href="{raiz or './'}">Visão geral</a><div class="docs-tarefas"><span class="rotulo">Caminho rápido · 0.19</span><a href="{raiz}{guia}/#instalar">Versão e instalação</a><a href="{raiz}{guia}/#conversar-pelo-codigo">Chamar pelo código</a><a href="{raiz}{guia}/#amigos-e-contatos">Amigos e contatos</a><a href="{raiz}{guia}/#entrar-num-servidor">Entrar em um servidor</a><a href="{raiz}{guia}/#hospedar">Hospedar um espaço</a><a href="{raiz}{guia}/#voz-e-tela">Ajustar voz e tela</a><a href="{raiz}{guia}/#jogos-multiplayer-api-8">Jogos multiplayer</a></div><ul>{nav}<li><span class="rotulo">MODs</span><ul><li><a href="{raiz}mods/">Criar um MOD (o guia)</a></li><li><a href="{INDEXADOR}/">O índice de MODs</a></li></ul></li></ul></nav></details></aside>
-<main id="conteudo" class="painel docs-artigo">{corpo}</main><aside class="docs-sumario"><details open><summary>Nesta página</summary><nav id="docs-sumario" aria-label="Nesta página"></nav></details></aside>
+<aside class="docs-lateral">
+<label class="docs-busca" for="docs-busca">Buscar na documentação<span class="docs-campo"><input id="docs-busca" type="search" placeholder="Buscar…" autocomplete="off" aria-controls="busca-resultados"><kbd aria-hidden="true">/</kbd></span></label>
+<div id="busca-resultados" role="region" aria-label="Resultados da busca" hidden><p id="busca-status" role="status" aria-live="polite"></p><ul></ul></div>
+<details class="docs-menu" open><summary>Navegar na documentação</summary><nav class="docs-nav" aria-label="Documentação"><a href="{inicio}"{visao_atual}>Visão geral</a><div class="docs-tarefas"><span class="rotulo">{rotulo}</span>{atalhos}</div><ul>{nav}</ul></nav></details></aside>
+<main id="conteudo" tabindex="-1" class="painel docs-artigo">{corpo}</main><aside class="docs-sumario"><details open><summary>Nesta página</summary><nav id="docs-sumario" aria-label="Nesta página"></nav></details></aside>
 </div>
+<footer class="rodape"><a class="rodape__marca" href="{inicio}"><img src="{raiz}mascote.svg" width="24" height="24" alt=""><span class="rodape__nome">SEELE</span><span class="rodape__dominio">docs.seele.sh</span></a><span class="rodape__espaco"></span><nav class="rodape__atalhos" aria-label="Mais do SEELE"><a class="rodape__link" href="https://seele.sh/">Abrir no navegador</a><a class="rodape__link" href="{INDEXADOR}/">Catálogo de MODs</a><a class="rodape__link" href="https://get.seele.sh/privacidade/">Privacidade</a></nav></footer>
 <script type="module" src="{raiz}docs.js"></script>
 </body>
 </html>
@@ -186,39 +227,42 @@ def pagina_inicial(pendentes: dict[str, list[str]] | None = None) -> str:
         return RASCUNHO[0] if p['slug'] in pendentes else ESTADOS[p['estado']][0]
     secoes = ''.join(
         f'<section class="docs-secao"><h2>{html.escape(s["titulo"])}</h2><ul class="docs-documentos">'
-        + ''.join(f'<li><a href="{p["slug"]}/"><span>{html.escape(p["titulo"])}</span><span class="rotulo">{estado(p)}</span><span aria-hidden="true">↗</span></a></li>' for p in s['paginas'])
+        + ''.join(f'<li><a href="{p["slug"]}/"><span>{html.escape(p["titulo"])}</span><span class="rotulo">{estado(p)}</span><span aria-hidden="true">→</span></a></li>' for p in s['paginas'])
         + '</ul></section>' for s in manifesto()['secoes'])
     previa = ('<aside class="painel aviso condicao" role="note"><p><strong>PRÉVIA.</strong> Há páginas com afirmações ainda não '
               'comprovadas (marcadas RASCUNHO). Esta montagem não é a de produção.</p></aside>') if pendentes else ''
-    guia = html.escape(manifesto().get('guia_de_tarefas', 'usar-a-0-19'), quote=True)
     passos = (
         '<div class="docs-passos">'
-        f'<a class="web-painel docs-passo" href="{guia}/#instalar"><span class="web-rotulo">01 · INSTALAR</span><strong>Seu primeiro clique.</strong><span>Escolha o download e abra o SEELE no computador.</span><span class="docs-seta" aria-hidden="true">↗</span></a>'
-        f'<a class="web-painel docs-passo" href="{guia}/#hospedar"><span class="web-rotulo">02 · HOSPEDAR</span><strong>Um lugar para o grupo.</strong><span>Suba seu espaço e entenda o caminho pela rede.</span><span class="docs-seta" aria-hidden="true">↗</span></a>'
-        '<a class="web-painel docs-passo" href="mods/"><span class="web-rotulo">03 · CRIAR</span><strong>Faça do seu jeito.</strong><span>Conheça os contratos e escreva seu primeiro MOD.</span><span class="docs-seta" aria-hidden="true">↗</span></a></div>')
-    corpo = ('<div class="docs-abertura"><span class="web-rotulo">MANUAL DE BORDO</span><h1>Documentação<br>do SEELE.</h1>'
-             '<p>Do primeiro convite ao seu próprio MOD. Escolha um caminho e entenda o que acontece na sua máquina.</p></div>' + previa +
-             '<aside class="painel aviso" role="note"><p><strong>SEELE 0.19.</strong> '
-             'O guia de uso descreve a 0.19 e informa os limites de cada novidade. Os downloads acompanham a última release; '
-             'confira as notas de versão antes de atualizar.</p><p><a href="https://github.com/DATA-AND-DEV/SEELE-RELEASES/releases/latest">Notas da última versão →</a></p></aside>' + passos + secoes)
+        '<a class="web-painel docs-passo" href="primeiros-passos/#instalar"><strong>Instalar</strong><span>Escolha o pacote para o seu computador.</span><span class="docs-seta" aria-hidden="true">→</span></a>'
+        '<a class="web-painel docs-passo" href="primeiros-passos/#hospedar"><strong>Hospedar</strong><span>Abra um servidor e convide o grupo.</span><span class="docs-seta" aria-hidden="true">→</span></a>'
+        '<a class="web-painel docs-passo" href="mods/"><strong>Criar um MOD</strong><span>Explore a API e baixe um exemplo.</span><span class="docs-seta" aria-hidden="true">→</span></a></div>')
+    corpo = ('<div class="docs-abertura"><h1>Documentação<br>do SEELE</h1>'
+             '<p>Guias para usar o aplicativo, hospedar uma conversa e criar MODs para o seu servidor.</p>'
+             '<img class="docs-mascote" src="mascote.svg" width="96" height="96" alt=""></div>' + previa + passos +
+             '<aside class="docs-versoes" aria-label="Versões do SEELE">'
+             '<div><span class="rotulo">Versão publicada</span><a href="https://github.com/DATA-AND-DEV/SEELE-RELEASES/releases/tag/v1.1.1">SEELE 1.1.1 ↗</a></div>'
+             '<div><span class="rotulo">Em desenvolvimento</span><a href="primeiros-passos/#previa-da-1-2-0">Prévia da 1.2.0 →</a></div>'
+             '<div><span class="rotulo">Antes de atualizar</span><a href="https://github.com/DATA-AND-DEV/SEELE-RELEASES/releases/latest">Notas da última versão ↗</a></div></aside>'
+             + secoes)
     return casca('Início', corpo, '')
 
 
 def abertas(raiz_seele: Path) -> dict[str, list[str]]:
     """As condições abertas de cada página do site, pela fonte."""
-    return {p['slug']: condicoes((raiz_seele / p['fonte']).read_text(encoding='utf-8')) for p in paginas()}
+    return {p['slug']: condicoes(ler_fonte(p, raiz_seele)[0]) for p in paginas()}
 
 
 def gerar(destino: Path, raiz_seele: Path | None = None, producao: bool = False) -> Path:
     raiz_seele = Path(raiz_seele or os.environ.get('SEELE_RAIZ', ''))
     if not (raiz_seele / 'README.md').is_file():
         raise SystemExit('falta SEELE_RAIZ (a raiz de um checkout do SEELE): a documentação vem de lá')
-    pendentes = {slug: lista for slug, lista in abertas(raiz_seele).items() if lista}
+    lista = paginas()
+    documentos = {p['slug']: ler_fonte(p, raiz_seele) for p in lista}
+    pendentes = {slug: cond for slug, (texto, _, _) in documentos.items() if (cond := condicoes(texto))}
     if producao and pendentes:
         detalhe = '; '.join(f'{slug}: {len(lista)}' for slug, lista in pendentes.items())
         raise SystemExit(f'o build de PRODUÇÃO recusa: há condições abertas ({detalhe}). Comprove cada uma e tire a CONDIÇÃO da fonte '
                          'com a evidência, ou deixe a afirmação de fora; o build sem --producao é uma prévia, marcada RASCUNHO')
-    lista = paginas()
     slugs = {p['fonte']: p['slug'] for p in lista}
     guia = SITE / 'guia'
     if not (guia / 'index.html').is_file():
@@ -238,28 +282,28 @@ def gerar(destino: Path, raiz_seele: Path | None = None, producao: bool = False)
     (destino / 'index.html').write_text(pagina_inicial(pendentes), encoding='utf-8')
     fontes = []
     for p in lista:
-        origem = raiz_seele / p['fonte']
-        texto = origem.read_text(encoding='utf-8')
-        commit, situacao = proveniencia(raiz_seele, p['fonte'])
+        texto, commit, situacao = documentos[p['slug']]
+        repositorio = 'SEELE-MODS-INDEXER' if p.get('repositorio') == 'indexador' else 'SEELE'
         sha = hashlib.sha256(texto.encode('utf-8')).hexdigest()
         rotulo, explica = ESTADOS[p['estado']]
         dela = condicoes(texto)
         if dela:
             rotulo, explica = RASCUNHO[0], f'{RASCUNHO[1]} ({len(dela)} condição(ões); o estado curado é «{rotulo}».)'
         aviso = (f'<aside class="painel aviso" aria-label="De onde vem esta página"><p><strong>{rotulo}.</strong> {html.escape(explica)} '
-                 f'{html.escape(p["nota"])}</p><p class="rotulo">Fonte: {html.escape(p["fonte"])} · {html.escape(DIZ[situacao](commit))} · '
-                 f'sha256 {sha[:12]}</p></aside>')
+                 f'{html.escape(p["nota"])}</p><details><summary>Fonte e revisão</summary><p class="docs-origem">{repositorio}/{html.escape(p["fonte"])} · '
+                 f'{html.escape(DIZ[situacao](commit))} · sha256 {sha[:12]}</p></details></aside>')
         corpo = (f'<h1>{html.escape(p["titulo"])}</h1>' + aviso
                  + avisos_das_condicoes(gerar_guia.render(preparar(texto, p['fonte'], slugs)), dela))
         (destino / p['slug']).mkdir()
-        (destino / p['slug'] / 'index.html').write_text(casca(p['titulo'], corpo, '../'), encoding='utf-8')
-        fontes.append({'slug': p['slug'], 'fonte': p['fonte'], 'commit_base': commit, 'situacao': situacao,
+        (destino / p['slug'] / 'index.html').write_text(casca(p['titulo'], corpo, '../', p['slug']), encoding='utf-8')
+        fontes.append({'slug': p['slug'], 'repositorio': repositorio, 'fonte': p['fonte'], 'commit_base': commit, 'situacao': situacao,
                        'estado': p['estado'], 'sha256': sha, 'condicoes_abertas': dela})
     indice_busca = []
     for p in lista:
         texto = (destino / p['slug'] / 'index.html').read_text(encoding='utf-8')
         texto = re.sub(r'<[^>]+>', ' ', texto.split('class="painel docs-artigo">', 1)[-1].split('</main>', 1)[0])
-        indice_busca.append({'url': p['slug'] + '/', 'titulo': p['titulo'], 'estado': ESTADOS[p['estado']][0], 'texto': html.unescape(re.sub(r'\s+', ' ', texto))})
+        estado = RASCUNHO[0] if p['slug'] in pendentes else ESTADOS[p['estado']][0]
+        indice_busca.append({'url': p['slug'] + '/', 'titulo': p['titulo'], 'estado': estado, 'texto': html.unescape(re.sub(r'\s+', ' ', texto))})
     indice_busca.append({'url': 'mods/', 'titulo': 'Criar um MOD', 'estado': 'GUIA DA API', 'texto': re.sub(r'<[^>]+>', ' ', indice.read_text(encoding='utf-8'))})
     (destino / 'busca-indice.js').write_text('export default ' + json.dumps(indice_busca, ensure_ascii=False) + ';\n', encoding='utf-8')
     (destino / 'fontes.json').write_text(json.dumps(fontes, ensure_ascii=False, indent=1), encoding='utf-8')

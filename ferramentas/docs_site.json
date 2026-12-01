@@ -1,15 +1,16 @@
 {
-  "_leia": "Documentação curada do SEELE. Estado explícito: atual, guia da 0.19, decisão aceita ou histórico. O guia 0.19 não anuncia publicação. URLs históricas são preservadas. Sem fontes de planejamento privado, pendências ou evidências.",
+  "_leia": "Páginas públicas do SEELE. As fontes do checkout acompanham as atualizações. Páginas de versões antigas usam a revisão arquivada do arquivo. O guia primeiros-passos vem do indexador.",
   "secoes": [
     {
       "titulo": "Começar",
       "paginas": [
         {
-          "slug": "usar-a-0-19",
-          "titulo": "Usar o SEELE 0.19",
-          "fonte": "docs/usar-a-0.19.md",
-          "estado": "versao_019",
-          "nota": "Interface nova, perfis no produto e servidores de jogo pela API 8. Confira os limites no guia."
+          "slug": "primeiros-passos",
+          "titulo": "Primeiros passos no SEELE 1.1.1",
+          "fonte": "docs/primeiros-passos.md",
+          "repositorio": "indexador",
+          "estado": "atual",
+          "nota": "Instalação, hospedagem, convites e microfone na versão 1.1.1."
         }
       ]
     },
@@ -20,7 +21,7 @@
           "slug": "webrtc",
           "titulo": "A linha 2 fala WebRTC (ADR 0063)",
           "fonte": "docs/adr/0063-a-linha-2-fala-webrtc.md",
-          "estado": "atual",
+          "estado": "decisao",
           "nota": "A decisão do transporte da 0.17 (voz, vídeo e dados)."
         }
       ]
@@ -53,7 +54,7 @@
           "slug": "cargos",
           "titulo": "Cargos e permissões (ADR 0064)",
           "fonte": "docs/adr/0064-cargos-e-permissoes.md",
-          "estado": "atual",
+          "estado": "decisao",
           "nota": "Implementado na 0.17."
         }
       ]
@@ -65,8 +66,8 @@
           "slug": "api-dos-mods",
           "titulo": "A API dos MODs (contratos congelados)",
           "fonte": "api/README.md",
-          "estado": "atual",
-          "nota": "Inclui a API 8, a da 0.19. O guia passo a passo está em «Criar um MOD»."
+          "estado": "referencia",
+          "nota": "Consulte a versão de API declarada pelo MOD. A linha 2 do SEELE 1.1.1 aceita as APIs 8, 7 e 6."
         }
       ]
     },
@@ -77,8 +78,29 @@
           "slug": "decisoes",
           "titulo": "As decisões de arquitetura (índice dos ADRs)",
           "fonte": "docs/adr/README.md",
-          "estado": "atual",
+          "estado": "referencia",
           "nota": "O índice; os ADRs que não estão neste site ficam no repositório."
+        }
+      ]
+    },
+    {
+      "titulo": "Referências (históricas, 0.19)",
+      "paginas": [
+        {
+          "slug": "usar-a-0-19",
+          "titulo": "Usar o SEELE 0.19",
+          "fonte": "docs/usar-a-0.19.md",
+          "estado": "versao_019",
+          "nota": "Interface nova, perfis no produto e servidores de jogo pela API 8. Confira os limites no guia.",
+          "revisao": "c0ee2a1b8658a067ead0d2d42d59e0f09aac050a"
+        },
+        {
+          "slug": "como-se-faz-um-mod",
+          "titulo": "Como se faz um MOD (por dentro)",
+          "fonte": "docs/como-se-faz-um-mod.md",
+          "estado": "historico",
+          "nota": "Guia da API 8 na linha da 0.19. Cobre a compatibilidade com as APIs 7 e 6 e os limites da metade de máquina.",
+          "revisao": "f8fc02096bd682419ef9ba8789ca894ff2159caa"
         }
       ]
     },
@@ -90,7 +112,8 @@
           "titulo": "Usar o SEELE 0.18 (histórico)",
           "fonte": "docs/usar-a-0.18.md",
           "estado": "historico",
-          "nota": "Guia anterior preservado. Descreve a 0.18; veja o guia 0.19 para a interface nova, os perfis no produto e a API 8."
+          "nota": "Guia anterior preservado. Descreve a 0.18; veja o guia 0.19 para a interface nova, os perfis no produto e a API 8.",
+          "revisao": "5dfe9c5938725ccf1e2c9005b7a59931ec10156c"
         }
       ]
     },
@@ -102,14 +125,16 @@
           "titulo": "Usar o SEELE até a 0.17.3 (histórico)",
           "fonte": "docs/usar-a-0.17.md",
           "estado": "historico",
-          "nota": "Guia anterior preservado. A limitação de ligações por código ao desktop descreve até a 0.17.3; veja o guia 0.18 para o fluxo novo."
+          "nota": "Guia anterior preservado. A limitação de ligações por código ao desktop descreve até a 0.17.3; veja o guia 0.18 para o fluxo novo.",
+          "revisao": "944924e4ba53ca02c1047ff0e2ef7e73bb5df042"
         },
         {
           "slug": "novidades-0-17",
           "titulo": "A 0.17: o que mudou e a compatibilidade",
           "fonte": "empacotar/notas/0.17.0.md",
           "estado": "historico",
-          "nota": "Notas publicadas da 0.17.0; não descrevem o SEELE 0.18."
+          "nota": "Notas publicadas da 0.17.0; não descrevem o SEELE 0.18.",
+          "revisao": "fec5e0c448b4bf836c604b73e03062a075effb63"
         }
       ]
     },
@@ -121,63 +146,64 @@
           "titulo": "O SEELE: instalar, começar, compartilhar a tela (0.16)",
           "fonte": "README.md",
           "estado": "historico",
-          "nota": "Escrito para a 0.16 (08/10/2026). A 0.17 muda o transporte (WebRTC, Servidor 2.0) e os endereços; para o que mudou, veja «A 0.17»."
+          "nota": "Escrito para a 0.16 (08/10/2026). A 0.17 muda o transporte (WebRTC, Servidor 2.0) e os endereços; para o que mudou, veja «A 0.17».",
+          "revisao": "fec5e0c448b4bf836c604b73e03062a075effb63"
         },
         {
           "slug": "windows",
           "titulo": "Windows (0.16)",
           "fonte": "docs/windows.md",
           "estado": "historico",
-          "nota": "Escrito antes da 0.17 (07/10/2026)."
+          "nota": "Escrito antes da 0.17 (07/10/2026).",
+          "revisao": "fec5e0c448b4bf836c604b73e03062a075effb63"
         },
         {
           "slug": "homebrew",
           "titulo": "Instalar pelo Homebrew (0.16)",
           "fonte": "docs/homebrew.md",
           "estado": "historico",
-          "nota": "Escrito antes da 0.17 (31/08/2026)."
+          "nota": "Escrito antes da 0.17 (31/08/2026).",
+          "revisao": "75f182408fe03577684317b8a8cbca242ceed2e7"
         },
         {
           "slug": "versoes-lado-a-lado",
           "titulo": "Versões lado a lado (0.16)",
           "fonte": "docs/versoes-lado-a-lado.md",
           "estado": "historico",
-          "nota": "Escrito antes da 0.17 (09/10/2026)."
+          "nota": "Escrito antes da 0.17 (09/10/2026).",
+          "revisao": "fec5e0c448b4bf836c604b73e03062a075effb63"
         },
         {
           "slug": "glossario",
           "titulo": "Glossário",
           "fonte": "docs/glossario.md",
           "estado": "historico",
-          "nota": "Escrito antes da 0.17 (31/08/2026)."
+          "nota": "Escrito antes da 0.17 (31/08/2026).",
+          "revisao": "d0c3750175b70b3c7feafecea0463b228177679b"
         },
         {
           "slug": "alcance-pela-internet",
           "titulo": "Alcançar de fora (a linha 1)",
           "fonte": "docs/alcance-pela-internet.md",
           "estado": "historico",
-          "nota": "Descreve a linha 1 (a 0.16, QUIC), de 08/10/2026. A 0.17 alcança pelo WebRTC (ADR 0063)."
+          "nota": "Descreve a linha 1 (a 0.16, QUIC), de 08/10/2026. A 0.17 alcança pelo WebRTC (ADR 0063).",
+          "revisao": "fec5e0c448b4bf836c604b73e03062a075effb63"
         },
         {
           "slug": "ponto-de-encontro",
           "titulo": "O ponto de encontro",
           "fonte": "docs/ponto-de-encontro.md",
           "estado": "historico",
-          "nota": "Escrito antes da 0.17 (08/10/2026); cita o endereço antigo. O ponto de encontro da 0.17 é rendzvous.seele.sh."
+          "nota": "Escrito antes da 0.17 (08/10/2026); cita o endereço antigo. O ponto de encontro da 0.17 é rendzvous.seele.sh.",
+          "revisao": "fec5e0c448b4bf836c604b73e03062a075effb63"
         },
         {
           "slug": "atualizacao",
           "titulo": "Assinatura e atualização (0.16)",
           "fonte": "docs/assinatura-e-atualizacao.md",
           "estado": "historico",
-          "nota": "Escrito antes da 0.17 (05/10/2026)."
-        },
-        {
-          "slug": "como-se-faz-um-mod",
-          "titulo": "Como se faz um MOD (por dentro)",
-          "fonte": "docs/como-se-faz-um-mod.md",
-          "estado": "historico",
-          "nota": "Escrito até a API 6 (20/10/2026); a API 7 está em «A API dos MODs» e no guia."
+          "nota": "Escrito antes da 0.17 (05/10/2026).",
+          "revisao": "57ea9b95a5641dc1761a295f1e523653872f734c"
         }
       ]
     }

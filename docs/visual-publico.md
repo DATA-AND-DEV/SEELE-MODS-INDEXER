@@ -2,7 +2,7 @@
 
 A referência desta atualização é o HTML exportado `SEELE — novo design.html`, fornecido em novembro de 2026. A implementação usa o desenho, com os dados e contratos atuais dos repositórios. As versões, capacidades e placeholders do protótipo não são fonte de dados do produto.
 
-`site/visual.css` reúne as fontes locais, tokens `--web-*`, botões, painéis, cabeçalho e rodapé. Seu espelho em SEELE-SITE é `src/estilos/visual.css`; a única diferença deve ser o caminho das fontes (`fontes/` aqui, `/fontes/` no produto). Fundo `#050403`, texto `#EAE3CF`, acento `#F47732`, Inter no corpo, Inter Tight nos títulos e JetBrains Mono nos dados. As licenças e a procedência ficam junto das fontes.
+`site/visual.css` reúne as fontes locais, tokens `--web-*`, botões, painéis, cabeçalho e rodapé. Seu espelho em SEELE-SITE é `src/estilos/visual.css`; a única diferença deve ser o caminho das fontes (`fontes/` aqui, `/fontes/` no produto). Mascote em `site/mascote.svg`. Fundo `#101114`, texto `#F1F0EB`, acento `#FF924E`, Inter no corpo, Inter Tight nos títulos e JetBrains Mono nos dados. As licenças e a procedência ficam junto das fontes.
 
 `site/catalogo-visual.css` compõe catálogo e detalhe. `site/docs-visual.css` compõe o índice, os artigos e o guia interativo. As folhas anteriores permanecem como base dos componentes e estados existentes. Os geradores incluem as novas folhas; não edite apenas uma cópia gerada.
 
