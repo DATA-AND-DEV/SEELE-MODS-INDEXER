@@ -2,30 +2,44 @@
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Aprenda a criar MODs para o SEELE: guia passo a passo, API 8, 7 e 6, superfícies, contribuições, pedidos, eventos, arquivos, permissões, servidores de jogo, exemplos e publicação.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
-<meta name="theme-color" content="#050403">
-<title>SEELE MODS: como criar um MOD</title><link rel="icon" href="../favicon.ico" sizes="32x32"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><link rel="stylesheet" href="../fontes.css"><link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../casca.css"><link rel="stylesheet" href="guia.css?v=3c64b8312ad0"><link rel="stylesheet" href="../estilo.css"><link rel="stylesheet" href="../visual.css"><link rel="stylesheet" href="../docs-visual.css"></head>
-<body><div class="pagina"><a class="pular" href="#conteudo">Pular para a documentação</a>
+<meta name="theme-color" content="#101114">
+<title>SEELE MODS: como criar um MOD</title><link rel="icon" href="../favicon.ico" sizes="32x32"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><link rel="stylesheet" href="../fontes.css"><link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../casca.css"><link rel="stylesheet" href="guia.css?v=db52ebec01a9"><link rel="stylesheet" href="../estilo.css"><link rel="stylesheet" href="../visual.css"><link rel="stylesheet" href="../docs-visual.css"></head>
+<body class="guia-mods"><div class="pagina"><a class="pular" href="#conteudo">Pular para a documentação</a>
 <header class="cabecalho" id="topo">
-    <a class="cabecalho__marca" href="../">
-      <svg viewBox="0 0 96 96" width="26" height="26" role="img" aria-label="SEELE">
-        <title>SEELE</title>
-        <path d="M34 34L62 62" stroke="#F2F3F5" stroke-width="6"></path>
-        <rect x="12" y="12" width="24" height="24" fill="#F47732"></rect>
-        <rect x="62" y="62" width="20" height="20" fill="none" stroke="#F47732" stroke-width="6"></rect>
-      </svg>
-      <span><span class="cabecalho__nome">SEELE</span> <span class="cabecalho__sub">MODS</span></span>
+    <a class="cabecalho__marca" href="https://get.seele.sh/" aria-label="SEELE, página do produto">
+      <img src="../mascote.svg" width="32" height="32" alt="">
+      <span><span class="cabecalho__nome">SEELE</span> <span class="cabecalho__sub">/ docs</span></span>
     </a>
 
-    <nav class="cabecalho__nav" aria-label="Sites SEELE"><a class="cabecalho__link" href="https://get.seele.sh/">Produto</a><a class="cabecalho__link" href="https://get.seele.sh/#baixar">Downloads</a><a class="cabecalho__link" href="https://docs.seele.sh/" aria-current="page">Documentação</a><a class="cabecalho__link" href="https://mods.seele.sh/">MODs</a></nav>
-    <a class="cabecalho__acao" href="https://get.seele.sh/#baixar">BAIXAR</a>
-  </header><div class="guia-busca"><label class="cabecalho__busca">
-      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="#908574" stroke-width="1.3" aria-hidden="true">
-        <circle cx="7" cy="7" r="3.6"></circle><path d="M9.7 9.7L13 13"></path>
-      </svg>
-      <input id="buscar-guia" type="search" placeholder="buscar no guia: pedidos, arquivos, erros"
-             spellcheck="false" autocomplete="off" aria-label="Buscar no guia">
-    </label></div>
-<section class="painel guia-abertura" aria-labelledby="titulo-guia"><div class="guia-apresentacao"><h1 id="titulo-guia">Criar um MOD</h1><p class="rotulo">API 8 (e 7, 6) · Schema 1 · Revisado em 01/11/2026</p></div><div class="guia-recursos"><a class="botao" href="guia-criacao-mods.md" download>BAIXAR GUIA .MD ↓</a><a class="botao" href="exemplos/contador.zip" download>MOD DE EXEMPLO ↓</a></div></section>
+    <nav class="cabecalho__nav" aria-label="Sites SEELE">
+      <a class="cabecalho__link" href="https://get.seele.sh/#oque">Recursos</a>
+      <a class="cabecalho__link" href="https://get.seele.sh/#planos">Planos</a>
+      <a class="cabecalho__link" href="../" aria-current="page">Documentação</a>
+      <a class="cabecalho__link" href="https://mods.seele.sh/">MODs</a>
+      <a class="cabecalho__link" href="https://get.seele.sh/#empresas">Empresas</a>
+    </nav>
+    <a class="cabecalho__acao" href="https://get.seele.sh/#baixar">Baixar</a>
+  </header>
+<section class="painel guia-abertura" aria-labelledby="titulo-guia">
+  <div class="guia-apresentacao">
+    <h1 id="titulo-guia">Criar um MOD</h1>
+    <p class="cartao-resumo">Crie um contador compartilhado para seu servidor ou consulte a referência técnica da API.</p>
+    <p class="rotulo">API 8 (e 7, 6) · Schema 1 · Revisado em 01/11/2026</p>
+  </div>
+  <div class="guia-ferramentas">
+    <div class="guia-busca"><label class="cabecalho__busca">
+        <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle cx="8.5" cy="8.5" r="5.5"></circle><path d="m13 13 4 4"></path>
+        </svg>
+        <input id="buscar-guia" aria-controls="resultados" type="search" placeholder="Buscar pedidos, arquivos e erros"
+               spellcheck="false" autocomplete="off" aria-label="Buscar no guia">
+      </label></div>
+    <div class="guia-recursos">
+      <a class="botao" href="guia-criacao-mods.md" download>Baixar guia (.md) ↓</a>
+      <a class="botao" href="exemplos/contador.zip" download>Baixar MOD de exemplo (.zip) ↓</a>
+    </div>
+  </div>
+</section>
 <div class="barra-consulta"><div role="tablist" aria-label="Modo de leitura" class="modos"><button type="button" role="tab" class="botao botao-forte" id="modo-guia" aria-controls="painel-guia">Guia passo a passo</button><button type="button" role="tab" class="botao" id="modo-referencia" aria-controls="painel-referencia">Referência técnica</button></div></div>
 <main class="corpo" id="conteudo" tabindex="-1"><section id="resultados" aria-label="Resultados da busca" hidden><h2>Resultados</h2><p id="contagem" role="status"></p><div id="lista-resultados"></div><button type="button" id="limpar-busca" class="botao">Limpar busca</button></section><section id="painel-guia" role="tabpanel" aria-labelledby="modo-guia" class="documentacao"><aside class="sumario"><nav role="tablist" aria-orientation="vertical" aria-label="Capítulos de Guia passo a passo"><a role="tab" id="aba-guia-comecar" aria-controls="artigo-guia-comecar" href="#guia/comecar"><span class="numero">01</span>Comece por aqui</a><a role="tab" id="aba-guia-planejar" aria-controls="artigo-guia-planejar" href="#guia/planejar"><span class="numero">02</span>Planeje seu MOD</a><a role="tab" id="aba-guia-estrutura" aria-controls="artigo-guia-estrutura" href="#guia/estrutura"><span class="numero">03</span>Prepare a pasta</a><a role="tab" id="aba-guia-primeiro" aria-controls="artigo-guia-primeiro" href="#guia/primeiro"><span class="numero">04</span>Faça seu primeiro MOD</a><a role="tab" id="aba-guia-instalar" aria-controls="artigo-guia-instalar" href="#guia/instalar"><span class="numero">05</span>Instale e teste no SEELE</a><a role="tab" id="aba-guia-design" aria-controls="artigo-guia-design" href="#guia/design"><span class="numero">06</span>Desenhe como parte do SEELE</a><a role="tab" id="aba-guia-publicar" aria-controls="artigo-guia-publicar" href="#guia/publicar"><span class="numero">07</span>Publique e mantenha</a></nav></aside><div class="artigos"><article role="tabpanel" tabindex="0" aria-labelledby="aba-guia-comecar" id="artigo-guia-comecar" data-mode="guia" data-slug="comecar" data-title="Comece por aqui"><span id="guia/comecar"></span><p class="coordenada">Guia passo a passo / 01</p><h2>Comece por aqui</h2><p>Um MOD é um pacote de JavaScript que acrescenta comportamento ao SEELE. Na API 6 ele desenha em <strong>superfícies</strong> — uma página, um diálogo, uma folha, um aviso —, entra na interface do SEELE por <strong>contribuições</strong> num ponto com nome, como a navegação do servidor ou o cartão de uma pessoa, recebe o que a pessoa faz, publica o tema do servidor e guarda informações próprias no servidor. Não é preciso alterar o Rust para mostrar um contador, editar uma ficha, arrastar uma peça num tabuleiro ou tocar um som do próprio pacote.</p>
 <p>Você entrega uma pasta com um manifesto e pelo menos um script. O manifesto apresenta o pacote; o script faz o trabalho. Quando o MOD tem interface e dados compartilhados, a metade de cliente declara o que aparece e recebe o que a pessoa faz; a metade de servidor decide o que pode ser lido ou alterado.</p>
@@ -575,15 +589,10 @@ node --check servidor/main.js</code></pre></div>
 <p>O hash não é o SHA-256 do ZIP. O algoritmo de conteúdo ordena caminhos e inclui contagem de arquivos, comprimentos dos caminhos, bytes dos caminhos, comprimentos dos conteúdos e bytes dos conteúdos, usando comprimentos inteiros de 64 bits em big-endian. Use as ferramentas oficiais e os vetores do indexador para reproduzi-lo; não crie um cálculo simplificado num script de release.</p><nav class="proximo" aria-label="Próximos capítulos"><a href="#referencia/linha-015">← A linha do Servidor 0.15</a><a href="#guia/comecar">Voltar ao início →</a></nav></article></div></section></main>
 <p class="status-copia" id="status-copia" role="status" aria-live="polite"></p><footer class="rodape">
     <span class="rodape__marca">
-      <svg viewBox="0 0 96 96" width="22" height="22" role="img" aria-label="SEELE">
-        <title>SEELE</title>
-        <path d="M34 34L62 62" stroke="#F2F3F5" stroke-width="6"></path>
-        <rect x="12" y="12" width="24" height="24" fill="#F47732"></rect>
-        <rect x="62" y="62" width="20" height="20" fill="none" stroke="#F47732" stroke-width="6"></rect>
-      </svg>
-      <span><span class="rodape__nome">SEELE</span> <span class="rodape__sub">MODS</span></span>
+      <img src="../mascote.svg" width="24" height="24" alt="">
+      <span><span class="rodape__nome">SEELE</span> <span class="rodape__sub">/ docs</span></span>
     </span>
-    <span class="rodape__dominio">mods.seele.sh</span>
+    <span class="rodape__dominio">docs.seele.sh</span>
     <span class="rodape__espaco"></span>
     <nav class="rodape__atalhos" aria-label="Atalhos do rodapé">
       <a class="rodape__link" href="https://get.seele.sh">GET.SEELE.SH</a>

@@ -22,3 +22,58 @@
 .painel.guia-abertura{flex-direction:row;align-items:flex-start;justify-content:space-between;gap:24px;border-bottom:1px solid var(--seele-linha);padding-bottom:24px}.guia-apresentacao{max-width:72ch}.guia-apresentacao h1{margin:0 0 12px}.guia-apresentacao .cartao-resumo{margin:0 0 16px}.guia-apresentacao .rotulo{margin:0}.guia-recursos{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;flex:0 0 auto}.guia-recursos .botao{font-size:11px}.documentacao{max-width:none;grid-template-columns:calc(216px + var(--site-margem)) minmax(0,1fr)}.sumario{background:var(--seele-negro-painel);padding:24px 20px 24px var(--site-margem)}.artigos{padding:28px var(--site-margem) 48px clamp(20px,4vw,44px)}.artigos article h2{font-weight:var(--seele-cartela);font-size:28px}.barra-consulta{padding:16px var(--site-margem)}.modos{gap:8px}.sumario a{padding:8px 10px}.sumario a[aria-selected=true]{background:var(--seele-laranja-fraco);color:var(--seele-laranja-nerv)}
 @media(max-width:1050px){.painel.guia-abertura{flex-direction:column}.guia-recursos{justify-content:flex-start}}
 @media(max-width:720px){.documentacao{grid-template-columns:minmax(0,1fr)}.sumario{border-right:0;border-bottom:1px solid var(--seele-linha);padding:16px var(--site-margem)}.artigos{padding-left:var(--site-margem)}.sumario nav{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:none;overflow:visible;gap:8px}.sumario nav a{flex:none;min-width:0;min-height:44px;overflow-wrap:anywhere;border:1px solid var(--seele-linha-forte);border-radius:var(--seele-raio)}.modos{display:flex;flex-wrap:wrap}.modos .botao{flex:1 1 180px}}
+
+/* A abertura reúne a busca e os dois formatos para download junto do título. */
+.guia-mods .painel.guia-abertura {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px 64px;
+  margin: 0 auto;
+  width: 100%;
+  border-block: 1px solid var(--web-linha);
+  padding-block: clamp(28px, 4vw, 48px);
+}
+.guia-mods .guia-apresentacao h1 {
+  font: 700 clamp(40px, 5vw, 68px)/1.04 var(--web-titulo);
+  letter-spacing: -.05em;
+  color: var(--web-texto);
+}
+.guia-mods .guia-apresentacao .cartao-resumo { max-width: 46ch; }
+.guia-mods .guia-apresentacao .rotulo { color: var(--web-acento); letter-spacing: .06em; }
+.guia-ferramentas { display: grid; gap: 12px; min-width: 0; }
+.guia-mods .guia-busca { width: 100%; margin: 0; padding: 0; border: 0; }
+.guia-mods .guia-busca .cabecalho__busca {
+  width: 100%;
+  margin: 0;
+  padding: 0 14px;
+  border: 1px solid var(--web-linha-forte);
+  border-radius: 8px;
+  background: var(--web-painel);
+  color: var(--web-rotulo);
+}
+.guia-mods .guia-busca .cabecalho__busca:focus-within { border-color: var(--web-acento); }
+.guia-mods .guia-busca input { font: 14px var(--web-corpo); height: 100%; }
+.guia-mods .guia-recursos { justify-content: start; gap: 8px; }
+.guia-mods .botao { border-radius: 7px; }
+.guia-mods .guia-recursos .botao { font-size: 12px; min-height: 40px; }
+.guia-mods .barra-consulta { width: 100%; border-top: 0; }
+.guia-mods .sumario .numero { flex: none; white-space: nowrap; }
+.guia-mods .sumario a[aria-selected="true"] { border-left-color: var(--web-acento); }
+.guia-mods .artigos { color: var(--web-suave); }
+.guia-mods .artigos strong { color: var(--web-texto); }
+.guia-mods .artigos :is(p, li, td) code { color: var(--web-texto); }
+.guia-mods .artigos pre { background: var(--seele-negro-painel); color: var(--web-texto); }
+.guia-mods .artigos :is(p, li, td) a { text-decoration: underline; }
+.guia-mods #resultados { width: 100%; max-width: 1240px; margin: 0 auto; padding-inline: var(--site-margem); }
+.guia-mods #lista-resultados a { background: var(--web-painel); border-radius: var(--web-raio); }
+.guia-mods #lista-resultados strong { font: 650 20px/1.3 var(--web-titulo); text-transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .guia-mods :is(.botao, .sumario a, #lista-resultados a) { transition: background-color 160ms, border-color 160ms; }
+}
+@media (max-width: 800px) {
+  .guia-mods .painel.guia-abertura { grid-template-columns: minmax(0, 1fr); }
+}
+@media print {
+  .guia-mods .guia-ferramentas { display: none; }
+}

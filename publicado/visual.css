@@ -1,8 +1,8 @@
-/* SEELE público — valores da referência exportada. Compartilhado entre produto, docs e catálogo. */
+/* Identidade compartilhada pelo produto, documentação, catálogo e portal de empresas. */
 @font-face{font-family:Inter;src:url("fontes/inter-latin.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap}
 @font-face{font-family:"Inter Tight";src:url("fontes/inter-tight-latin.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url("fontes/jetbrains-mono-latin.woff2") format("woff2");font-style:normal;font-weight:400 800;font-display:swap}
-:root{color-scheme:dark;--web-fundo:#050403;--web-texto:#EAE3CF;--web-suave:#A39D92;--web-rotulo:#8A847A;--web-acento:#F47732;--web-linha:rgba(255,255,255,.08);--web-linha-forte:rgba(255,255,255,.14);--web-painel:rgba(255,255,255,.03);--web-corpo:Inter,system-ui,sans-serif;--web-titulo:"Inter Tight",Inter,sans-serif;--web-mono:"JetBrains Mono",monospace;--web-raio:26px;--web-pilula:999px;--site-largura:1200px;--site-margem:32px;--site-linha:var(--web-linha);--site-linha-forte:var(--web-linha-forte);--site-texto-suave:var(--web-suave);--site-rotulo:var(--web-rotulo);--seele-negro-absoluto:var(--web-fundo);--seele-negro-painel:#0B0A09;--seele-osso:var(--web-texto);--seele-osso-apagado:var(--web-suave);--seele-rotulo-painel:var(--web-rotulo);--seele-linha:var(--web-linha);--seele-linha-forte:var(--web-linha-forte);--seele-display:var(--web-titulo);--seele-mono:var(--web-mono);--seele-raio:var(--web-raio)}
+:root{color-scheme:dark;--web-fundo:#101114;--web-texto:#F1F0EB;--web-suave:#B4B4B8;--web-rotulo:#A3A3A9;--web-acento:#FF924E;--web-linha:#343438;--web-linha-forte:#56565A;--web-painel:#191A1D;--web-corpo:Inter,system-ui,sans-serif;--web-titulo:"Inter Tight",Inter,sans-serif;--web-mono:"JetBrains Mono",monospace;--web-raio:16px;--web-pilula:999px;--site-largura:1200px;--site-margem:32px;--site-linha:var(--web-linha);--site-linha-forte:var(--web-linha-forte);--site-texto-suave:var(--web-suave);--site-rotulo:var(--web-rotulo);--seele-negro-absoluto:var(--web-fundo);--seele-negro-painel:#151619;--seele-laranja-nerv:var(--web-acento);--seele-osso:var(--web-texto);--seele-osso-apagado:var(--web-suave);--seele-rotulo-painel:var(--web-rotulo);--seele-linha:var(--web-linha);--seele-linha-forte:var(--web-linha-forte);--seele-display:var(--web-titulo);--seele-mono:var(--web-mono);--seele-raio:var(--web-raio)}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-padding-top:100px;scroll-behavior:smooth}
 body{margin:0;background:var(--web-fundo);color:var(--web-texto);font:16px/1.6 var(--web-corpo);-webkit-font-smoothing:antialiased}
@@ -32,3 +32,8 @@ button,input,select{font:inherit}button,a,input,select,summary{-webkit-tap-highl
 @media(max-width:900px){.cabecalho{flex-wrap:wrap;gap:12px 16px;padding:18px 24px}.cabecalho__nav{order:3;flex:1 1 100%;width:100%;min-width:0;margin:0;padding:4px 0;gap:2px;border:0;overflow:visible;flex-wrap:wrap}.cabecalho__acao{order:1}.cabecalho__link{padding:8px 10px;font-size:13px}.rodape{margin-top:64px;padding:24px}}
 @media(max-width:540px){:root{--site-margem:20px}.cabecalho{padding:18px 20px}.cabecalho__nav{gap:0}.cabecalho__link{font-size:12px;padding:8px 9px}.cabecalho__acao{min-height:40px;padding:0 18px}.rodape{padding:24px 20px}.web-botao{min-height:48px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.cabecalho__marca img,.cabecalho__marca svg { width: 32px; height: 32px; image-rendering: pixelated; }
+.rodape__marca img,.rodape__marca svg { width: 24px; height: 24px; image-rendering: pixelated; }
+.cabecalho__acao { border-radius: 7px; background: #f4f2e9; color: #151519; border-color: transparent; }
+.cabecalho__acao:hover { background: var(--web-acento); color: #151519; }
