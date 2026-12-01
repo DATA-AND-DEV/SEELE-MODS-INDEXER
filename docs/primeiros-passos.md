@@ -26,7 +26,7 @@ Logo abaixo ficam o **CONVITE COMPLETO** e o **LINK COMPLETO DO NAVEGADOR**. Env
 ## Entrar num servidor
 
 - **No aplicativo**, abra o SEELE, cole o convite `seele://` curto ou completo na tela inicial e escolha **CONECTAR**. O mesmo campo aceita o link do navegador ou só o código do servidor.
-- **No navegador ou no celular**, abra o link de navegador recebido. Se recebeu um convite ou só o código, cole-o na tela inicial de [seele.sh](https://seele.sh/) e escolha **CONECTAR**. Os formatos curtos só funcionam na web após a atualização do serviço de encontro. Se a página pedir outro link, peça a quem hospeda o **LINK COMPLETO DO NAVEGADOR**.
+- **No navegador ou no celular**, abra o link HTTPS que quem hospeda copiou de **A PORTA → NAVEGADOR** e escolha **ENTRAR**. Se recebeu o convite curto `seele://` ou só o código do servidor, cole-o no campo **O link que alguém te mandou** em [seele.sh](https://seele.sh/) e escolha **CONECTAR**. Se uma aba antiga disser que o link está incompleto, abra o HTTPS em uma aba nova. Como alternativa, use **LINK COMPLETO DO NAVEGADOR**, disponível na mesma tela de quem hospeda.
 
 Aguarde a aprovação, se o servidor a exigir. Se o servidor pedir senha, use o campo **SENHA DO SERVIDOR** e confirme em **ENTRAR COM A SENHA**. Se a entrada continuar recusada, confirme a senha com quem hospeda ou peça um convite novo.
 
