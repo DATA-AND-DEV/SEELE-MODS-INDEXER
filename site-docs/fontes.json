@@ -3,20 +3,60 @@
   "slug": "primeiros-passos",
   "repositorio": "SEELE-MODS-INDEXER",
   "fonte": "docs/primeiros-passos.md",
-  "commit_base": "056ed3fdd84f6a15a2b24737f155462b68d6b64a",
+  "commit_base": "10b3d59a46231c09acbf16a22d718fdfd41f18f7",
   "situacao": "igual",
   "estado": "atual",
-  "sha256": "860858d3f4cef228524eb9cec9895e143b5623032a138deb98b095da0f5d4524",
+  "sha256": "acddf568b3d58f4476f9dd0c38bf50c240703b08072ad3aa1a0ca5c2cb026649",
+  "condicoes_abertas": []
+ },
+ {
+  "slug": "novidades-2-0",
+  "repositorio": "SEELE",
+  "fonte": "empacotar/notas/2.0.0.md",
+  "commit_base": "31244dadb969285bcf137793c86101ae884dc4cf",
+  "situacao": "igual",
+  "estado": "novidades",
+  "sha256": "88f309aa788c363f1c18755c23aa7d639125fee23ec370bde1595a0f65284f82",
+  "condicoes_abertas": []
+ },
+ {
+  "slug": "servidor-na-vps",
+  "repositorio": "SEELE",
+  "fonte": "docs/servidor-na-vps.md",
+  "commit_base": "17e3fe251d524068b39ce2fbb2628fdadb83b10d",
+  "situacao": "igual",
+  "estado": "atual",
+  "sha256": "d39bbd80d1d103abdd96785dcf57e63648e71dc5205226615e34fab843107460",
+  "condicoes_abertas": []
+ },
+ {
+  "slug": "servidor-cego",
+  "repositorio": "SEELE",
+  "fonte": "docs/adr/0076-o-servidor-cego.md",
+  "commit_base": "17e3fe251d524068b39ce2fbb2628fdadb83b10d",
+  "situacao": "igual",
+  "estado": "proposta",
+  "sha256": "ec137ed4ef9b6b6c2f73a9eb1c3ce04bdfa769970d6e3e54d63178652115019f",
+  "condicoes_abertas": []
+ },
+ {
+  "slug": "nuvem",
+  "repositorio": "SEELE",
+  "fonte": "docs/adr/0075-a-voz-e-a-tela-pela-nuvem-de-quem-hospeda.md",
+  "commit_base": "698053109a57de3e2d84733e5302afee4261beec",
+  "situacao": "igual",
+  "estado": "proposta",
+  "sha256": "5bd1bcf4e12cd70ca9418ee149c79990a13978580a5e16e7657cbc4a57f485f6",
   "condicoes_abertas": []
  },
  {
   "slug": "webrtc",
   "repositorio": "SEELE",
   "fonte": "docs/adr/0063-a-linha-2-fala-webrtc.md",
-  "commit_base": "fec5e0c448b4bf836c604b73e03062a075effb63",
+  "commit_base": "415517a06f95ce3e816335f00f9fa56d463ee566",
   "situacao": "igual",
   "estado": "decisao",
-  "sha256": "560c3054dea9bdab72b0e7fc45f065eae240e40900e63271a051519508f45eb4",
+  "sha256": "152354cd7d868af79104a9d9901133d4ec9ed8129fc29833c4ccb70593d28213",
   "condicoes_abertas": []
  },
  {
@@ -63,7 +103,7 @@
   "slug": "api-dos-mods",
   "repositorio": "SEELE",
   "fonte": "api/README.md",
-  "commit_base": "9a7f31677371225665c55996570c88e301b3b248",
+  "commit_base": "e0cf7762e3196df4cef012cd9ce6188f95566eb7",
   "situacao": "igual",
   "estado": "referencia",
   "sha256": "a3907cb7e2c1a26c4bf7225b939f9b18919865b88d4b6f87458b266d153e4d95",
@@ -73,10 +113,20 @@
   "slug": "decisoes",
   "repositorio": "SEELE",
   "fonte": "docs/adr/README.md",
-  "commit_base": "e34e243d09ee55626ad92e3dbbfc9b79764da9e6",
+  "commit_base": "39914be1e876872a5f8e1fd273b4f35d3cc310d0",
   "situacao": "igual",
   "estado": "referencia",
-  "sha256": "2d051455ef0bb28930fa9b5872fab58a0a385bf503e3110c395c7736717961a8",
+  "sha256": "69386b3079b64d19f26e55a640de89f33fe85ea4407d85739b108836c64619fd",
+  "condicoes_abertas": []
+ },
+ {
+  "slug": "primeiros-passos-1-2",
+  "repositorio": "SEELE-MODS-INDEXER",
+  "fonte": "docs/primeiros-passos.md",
+  "commit_base": "056ed3fdd84f6a15a2b24737f155462b68d6b64a",
+  "situacao": "igual",
+  "estado": "historico",
+  "sha256": "860858d3f4cef228524eb9cec9895e143b5623032a138deb98b095da0f5d4524",
   "condicoes_abertas": []
  },
  {
