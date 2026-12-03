@@ -1,39 +1,51 @@
-# Primeiros passos no SEELE 1.2.0
+# Primeiros passos no SEELE 2.0
 
-Use o aplicativo de computador para hospedar um servidor. Quem recebe o convite pode participar pelo aplicativo ou pelo navegador, inclusive no celular.
+Instale o aplicativo no computador para criar e hospedar um servidor. Quem recebe o convite entra pelo aplicativo, pelo navegador ou pelo celular, sem instalar nada.
 
 ## Instalar
 
-Baixe o instalador para o seu computador. Os arquivos e as somas de verificação (`SHA256SUMS`) estão na [publicação da versão 1.2.0](https://github.com/DATA-AND-DEV/SEELE-RELEASES/releases/tag/v1.2.0).
+Baixe o instalador para o seu computador. Os arquivos e as somas de verificação (`SHA256SUMS`) estão na [publicação da versão 2.0.0](https://github.com/DATA-AND-DEV/SEELE-RELEASES/releases/tag/v2.0.0).
 
-- **Mac com Apple Silicon** — Abra `SEELE_1.2.0_aarch64.dmg` e arraste o SEELE para Aplicativos.
-- **Windows x64** — Abra `SEELE_1.2.0_x64-instalador.exe` e siga as instruções do instalador.
-- **Navegador ou celular** — Para participar sem instalar, abra o link de navegador que recebeu ou acesse [seele.sh](https://seele.sh/).
+- **Mac com Apple Silicon**: abra `SEELE_2.0.0_aarch64.dmg` e arraste o SEELE para Aplicativos.
+- **Windows x64**: abra `SEELE_2.0.0_x64-instalador.exe` e siga as instruções do instalador. Para usar sem instalar, há a versão portátil `SEELE_2.0.0_x64-portatil.tar.gz`.
+- **Linux x64 (Debian e Ubuntu)**: instale `SEELE_2.0.0_amd64.deb`. No Linux, o aplicativo ainda não compartilha a tela.
+- **Navegador ou celular**: para entrar sem instalar, abra o link que você recebeu ou acesse [seele.sh](https://seele.sh/).
 
-O ícone do SEELE é o mascote do site. Ele aparece no Dock e no Finder do Mac, no instalador, no menu Iniciar e na barra de tarefas do Windows.
+O ícone do SEELE agora é a Chama, em todos os sistemas e na aba do navegador.
+
+Quem já usa a 1.2 pode atualizar: a sua identidade, os seus servidores e os seus amigos continuam. Aplicativos 1.2 e 2.0 conversam entre si num servidor comum; só o servidor cego exige a 2.0.
 
 ## Hospedar
 
-1. Abra o SEELE no computador e escolha **HOSPEDAR AQUI**. Se aparecer a lista de servidores salvos, selecione um deles para voltar a hospedá-lo ou escolha **NOVO SERVIDOR**.
-2. Ao criar um servidor, dê um nome a ele e escolha quem pode entrar. **COM A SUA APROVAÇÃO** permite conferir cada pedido. **COM SENHA** permite a entrada de quem souber a senha. Nesse caso, escolha uma com pelo menos oito caracteres.
-3. Confirme em **HOSPEDAR**. Em **A PORTA**, copie o **CONVITE** para quem usa o aplicativo ou o link **NAVEGADOR** para quem entra pela web. Se o servidor tiver senha, envie-a separadamente.
-4. Mantenha o aplicativo aberto e o computador conectado enquanto o grupo estiver usando o servidor. Se escolheu aprovar as entradas, confira os pedidos no aplicativo.
+1. Abra o SEELE no computador e escolha **Hospedar aqui**. Você também chega lá pelo botão **+**, em **Criar um servidor**. Se aparecer a lista de servidores salvos, escolha um deles para hospedá-lo de novo ou escolha **Novo servidor**.
+2. Em **Preparar este servidor**, dê um nome ao servidor e escolha **Quem pode entrar**. **Com a sua aprovação**: cada pessoa pede para entrar e você aprova uma vez. **Com senha**: quem tem a senha entra direto. A senha não vai no link; mande-a à parte.
+3. Confirme em **Hospedar**. O SEELE põe o servidor no ar e entra nele.
+4. Para chamar pessoas, clique no nome do servidor e escolha **Convidar pessoas**. Copie o **Link de convite** ou o **Código curto**, que dá para ditar.
+5. Deixe o aplicativo aberto e o computador ligado enquanto o grupo estiver usando o servidor. Se escolheu aprovar as entradas, os pedidos aparecem em **Pedidos para entrar**, no mesmo menu.
 
-Quando o servidor usa o serviço de encontro padrão do SEELE, **A PORTA** mostra o convite curto (`seele://XXXXX-XXXXX-XXXXX-XXXXX`), o link curto do navegador (`https://seele.sh/#XXXXX-XXXXX-XXXXX-XXXXX`) e o código do servidor. Você pode ditar o código em quatro grupos de cinco símbolos.
+Na mesma tela de **Pedidos para entrar** ficam os **Convites**. Em **Criar convite**, escolha quantas pessoas o convite deixa entrar, por quanto tempo ele vale e se quem chega por ele entra direto ou espera a sua aprovação. O padrão é 7 dias, entrando direto. Um uso é uma pessoa: quem volta com o mesmo link não gasta outro. Cada convite pode ser desativado na lista.
 
-Logo abaixo ficam o **CONVITE COMPLETO** e o **LINK COMPLETO DO NAVEGADOR**. Envie o formato completo correspondente a quem usa uma versão anterior à 1.2.0. Nos servidores com endereço público direto, **A PORTA** mostra apenas os formatos completos.
+Para o grupo ficar no ar sem depender do computador de ninguém, instale um servidor numa VPS. O guia é [Servidor cego numa VPS](servidor-na-vps.md).
 
 ## Entrar num servidor
 
-- **No aplicativo**, abra o SEELE, cole o convite `seele://` curto ou completo na tela inicial e escolha **CONECTAR**. O mesmo campo aceita o link do navegador ou só o código do servidor.
-- **No navegador ou no celular**, abra o link HTTPS que quem hospeda copiou de **A PORTA → NAVEGADOR** e escolha **ENTRAR**. Se recebeu o convite curto `seele://` ou só o código do servidor, cole-o no campo **O link que alguém te mandou** em [seele.sh](https://seele.sh/) e escolha **CONECTAR**. Se uma aba antiga disser que o link está incompleto, abra o HTTPS em uma aba nova. Como alternativa, use **LINK COMPLETO DO NAVEGADOR**, disponível na mesma tela de quem hospeda.
+- **No aplicativo**, clique no botão **+**, escolha **Entrar com um convite**, cole o link ou digite o código que recebeu e escolha **Ver servidor**. Confira a prévia e escolha **Entrar**.
+- **No navegador ou no celular**, abra o link que recebeu. Se recebeu só o código, abra [seele.sh](https://seele.sh/), cole o código e escolha **Conectar**.
 
-Aguarde a aprovação, se o servidor a exigir. Se o servidor pedir senha, use o campo **SENHA DO SERVIDOR** e confirme em **ENTRAR COM A SENHA**. Se a entrada continuar recusada, confirme a senha com quem hospeda ou peça um convite novo.
+Se o servidor pedir aprovação, aguarde quem hospeda aprovar. Se ele pedir senha, digite a senha que recebeu à parte e escolha **Entrar com a senha**.
 
-O servidor precisa estar ligado e as duas redes precisam permitir a conexão direta. Se a ligação falhar, confira primeiro se quem hospeda está conectado. Em redes que impedem o caminho direto, o SEELE não usa um retransmissor para contornar o bloqueio.
+Para mudar de sala entre servidores, basta clicar na sala do outro servidor: você sai da chamada de antes e entra na nova, e o servidor anterior continua aberto para o texto. O painel acima do seu nome mostra em que sala e em que servidor você está falando.
+
+Quando a conexão direta não abre, a chamada pode passar por um retransmissor na sua conta da Cloudflare ou pelo computador de um amigo que deixou isso ligado. As duas opções ficam em **Configurações › Rede** e vêm desligadas.
 
 ## Ajustar o microfone
 
-Na primeira instalação no computador, o microfone começa sempre aberto. Quem já usava o SEELE conserva a configuração anterior. No navegador e no celular, o padrão é abrir quando você fala.
+Abra as suas **Configurações** (junto ao seu nome) e vá a **Microfone e som**. Escolha entre **Sempre aberto**, **Ao falar** e **Segurar tecla**. O botão de mudo interrompe o envio de som na sala.
 
-Use **CONFIGURAÇÕES · MICROFONE E SOM** para escolher entre microfone sempre aberto, ativação por voz e tecla de falar. O botão de mudo permite interromper o envio de som na sala.
+Se alguém reclamar da sua voz, use **Copiar diagnóstico** na mesma tela: o registro da última chamada vai para a área de transferência, e nada sai do computador sozinho.
+
+## Usar a conta (opcional)
+
+A conta com e-mail e senha serve para ser a mesma pessoa em outros aparelhos: o mesmo código e as mesmas listas de servidores, amigos e preferências. Ela fica em **Configurações › Conta** e não cobra nada. Sem conta, tudo continua funcionando.
+
+Guarde as 24 palavras de recuperação. Elas trocam a senha e devolvem a identidade se você esquecer a senha. Quem perde a senha e as 24 palavras perde a identidade.

@@ -18,13 +18,14 @@ import subprocess
 import sys
 import unicodedata
 
-from ferramentas import gerar_guia
+from ferramentas import gerar_guia, padrao
 
 RAIZ = Path(__file__).resolve().parents[1]
 SITE = RAIZ / 'site'
 INDEXADOR = 'https://mods.seele.sh'
 COMPARTILHADOS = ['casca.css', 'estilo.css', 'tokens.css', 'fontes.css', 'fontes', 'mascote.svg',
-                  'favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'docs.css', 'docs.js', 'visual.css', 'docs-visual.css']
+                  'favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'docs.css', 'docs.js', 'visual.css', 'docs-visual.css',
+                  'frequencia.css', 'menu.js', 'chama.svg']
 CABECALHOS = """# docs.seele.sh: páginas estáticas da documentação. Sem catálogo e sem MOD servido daqui.
 /*
   X-Content-Type-Options: nosniff
@@ -41,17 +42,17 @@ def para_o_indexador(pagina: str) -> str:
     pagina = re.sub(r'href="\.\./#/([^"]*)"', lambda m: f'href="{INDEXADOR}/#/{m[1]}"', pagina)
     for arquivo in ('catalogo.json', 'revogacoes.json', 'chave.pub'):
         pagina = pagina.replace(f'href="../{arquivo}"', f'href="{INDEXADOR}/{arquivo}"')
-    pagina = pagina.replace('href="https://mods.seele.sh/" aria-current="page">MODs', 'href="https://mods.seele.sh/">MODs')
-    pagina = pagina.replace('href="https://docs.seele.sh/">Documentação', 'href="../" aria-current="page">Documentação')
-    pagina = pagina.replace('<span class="cabecalho__sub">MODS</span>', '<span class="cabecalho__sub">/ docs</span>')
-    pagina = pagina.replace('<span class="rodape__sub">MODS</span>', '<span class="rodape__sub">/ docs</span>')
-    pagina = pagina.replace('<span class="rodape__dominio">mods.seele.sh</span>', '<span class="rodape__dominio">docs.seele.sh</span>')
+    # No cabeçalho comum (ferramentas/padrao.py), a página atual passa de «Mods» para «Docs».
+    pagina = pagina.replace('href="https://mods.seele.sh/" aria-current="page">Mods', 'href="https://mods.seele.sh/">Mods')
+    pagina = pagina.replace('href="https://docs.seele.sh/">Docs', 'href="https://docs.seele.sh/" aria-current="page">Docs')
     return pagina
 
 
 MANIFESTO = Path(__file__).with_name('docs_site.json')
 ESTADOS = {
     'atual': ('GUIA DE USO', 'Instruções para a versão indicada.'),
+    'novidades': ('NOTAS DA VERSÃO', 'O que mudou, como foi publicado nas notas da versão.'),
+    'proposta': ('DECISÃO PROPOSTA', 'Registro de arquitetura ainda com status «proposto» no repositório. O que já saiu está nas notas da versão.'),
     'referencia': ('REFERÊNCIA TÉCNICA', 'Texto de referência do repositório SEELE.'),
     'versao_019': ('SEELE 0.19', 'Guia arquivado da 0.19. Confira os downloads disponíveis e os limites descritos nesta página.'),
     'decisao': ('DECISÃO ACEITA', 'Registro da decisão de arquitetura e das suas emendas.'),
@@ -187,7 +188,8 @@ def casca(titulo: str, corpo: str, raiz: str, slug: str = '') -> str:
         rotulo = titulo
     else:
         tarefas = [('primeiros-passos/#instalar', 'Instalar o SEELE'), ('primeiros-passos/#hospedar', 'Hospedar um servidor'),
-                   ('primeiros-passos/#entrar-num-servidor', 'Entrar por convite'), ('mods/', 'Criar um MOD')]
+                   ('primeiros-passos/#entrar-num-servidor', 'Entrar por convite'), ('servidor-na-vps/', 'Servidor numa VPS'),
+                   ('novidades-2-0/', 'O que mudou na 2.0'), ('mods/', 'Criar um MOD')]
         rotulo = 'Por tarefa'
     atalhos = ''.join(f'<a href="{raiz}{url}">{nome}</a>' for url, nome in tarefas)
     inicio = raiz or './'
@@ -197,16 +199,14 @@ def casca(titulo: str, corpo: str, raiz: str, slug: str = '') -> str:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14151b">
 <title>{html.escape(titulo)} · Documentação do SEELE</title>
 <link rel="icon" href="{raiz}favicon.svg" type="image/svg+xml">
 <link rel="icon" href="{raiz}favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="{raiz}apple-touch-icon.png">
-<link rel="stylesheet" href="{raiz}tokens.css"><link rel="stylesheet" href="{raiz}fontes.css"><link rel="stylesheet" href="{raiz}casca.css"><link rel="stylesheet" href="{raiz}estilo.css"><link rel="stylesheet" href="{raiz}docs.css"><link rel="stylesheet" href="{raiz}visual.css"><link rel="stylesheet" href="{raiz}docs-visual.css">
+<link rel="stylesheet" href="{raiz}tokens.css"><link rel="stylesheet" href="{raiz}fontes.css"><link rel="stylesheet" href="{raiz}casca.css"><link rel="stylesheet" href="{raiz}estilo.css"><link rel="stylesheet" href="{raiz}docs.css"><link rel="stylesheet" href="{raiz}visual.css"><link rel="stylesheet" href="{raiz}docs-visual.css"><link rel="stylesheet" href="{raiz}frequencia.css">
 </head>
 <body>
-<a href="#conteudo" class="pular">Pular para o conteúdo</a>
-<header class="cabecalho">
-<a class="cabecalho__marca" href="https://get.seele.sh/" aria-label="SEELE, página do produto"><img src="{raiz}mascote.svg" width="32" height="32" alt=""><span class="cabecalho__nome">SEELE</span><span class="cabecalho__sub">/ docs</span></a>
-<nav class="cabecalho__nav" aria-label="Sites SEELE"><a class="cabecalho__link" href="https://get.seele.sh/#oque">Recursos</a><a class="cabecalho__link" href="https://get.seele.sh/#planos">Planos</a><a class="cabecalho__link" href="{inicio}" aria-current="page">Documentação</a><a class="cabecalho__link" href="{INDEXADOR}/">MODs</a><a class="cabecalho__link" href="https://get.seele.sh/#empresas">Empresas</a></nav><a class="cabecalho__acao" href="https://get.seele.sh/#baixar">Baixar</a></header>
+{padrao.cabecalho("docs", "conteudo")}
 <div class="docs">
 <aside class="docs-lateral">
 <label class="docs-busca" for="docs-busca">Buscar na documentação<span class="docs-campo"><input id="docs-busca" type="search" placeholder="Buscar…" autocomplete="off" aria-controls="busca-resultados"><kbd aria-hidden="true">/</kbd></span></label>
@@ -214,8 +214,8 @@ def casca(titulo: str, corpo: str, raiz: str, slug: str = '') -> str:
 <details class="docs-menu" open><summary>Navegar na documentação</summary><nav class="docs-nav" aria-label="Documentação"><a href="{inicio}"{visao_atual}>Visão geral</a><div class="docs-tarefas"><span class="rotulo">{rotulo}</span>{atalhos}</div><ul>{nav}</ul></nav></details></aside>
 <main id="conteudo" tabindex="-1" class="painel docs-artigo">{corpo}</main><aside class="docs-sumario"><details open><summary>Nesta página</summary><nav id="docs-sumario" aria-label="Nesta página"></nav></details></aside>
 </div>
-<footer class="rodape"><a class="rodape__marca" href="{inicio}"><img src="{raiz}mascote.svg" width="24" height="24" alt=""><span class="rodape__nome">SEELE</span><span class="rodape__dominio">docs.seele.sh</span></a><span class="rodape__espaco"></span><nav class="rodape__atalhos" aria-label="Mais do SEELE"><a class="rodape__link" href="https://seele.sh/">Abrir no navegador</a><a class="rodape__link" href="{INDEXADOR}/">Catálogo de MODs</a><a class="rodape__link" href="https://get.seele.sh/privacidade/">Privacidade</a></nav></footer>
-<script type="module" src="{raiz}docs.js"></script>
+{padrao.rodape()}
+<script type="module" src="{raiz}menu.js"></script><script type="module" src="{raiz}docs.js"></script>
 </body>
 </html>
 """
@@ -235,13 +235,18 @@ def pagina_inicial(pendentes: dict[str, list[str]] | None = None) -> str:
         '<div class="docs-passos">'
         '<a class="web-painel docs-passo" href="primeiros-passos/#instalar"><strong>Instalar</strong><span>Escolha o pacote para o seu computador.</span><span class="docs-seta" aria-hidden="true">→</span></a>'
         '<a class="web-painel docs-passo" href="primeiros-passos/#hospedar"><strong>Hospedar</strong><span>Abra um servidor e convide o grupo.</span><span class="docs-seta" aria-hidden="true">→</span></a>'
+        '<a class="web-painel docs-passo" href="servidor-na-vps/"><strong>Servidor numa VPS</strong><span>Deixe o grupo sempre no ar, com o servidor cego.</span><span class="docs-seta" aria-hidden="true">→</span></a>'
         '<a class="web-painel docs-passo" href="mods/"><strong>Criar um MOD</strong><span>Explore a API e baixe um exemplo.</span><span class="docs-seta" aria-hidden="true">→</span></a></div>')
+    novidade = ('<a class="docs-novidade" href="novidades-2-0/"><span class="rotulo">Novo · SEELE 2.0</span>'
+                '<strong>O que mudou na 2.0 →</strong><span>Interface nova, troca de chamada entre servidores com um clique, '
+                'servidor cego para VPS e conta opcional.</span></a>')
     corpo = ('<div class="docs-abertura"><h1>Documentação<br>do SEELE</h1>'
              '<p>Guias para usar o aplicativo, hospedar uma conversa e criar MODs para o seu servidor.</p>'
-             '<img class="docs-mascote" src="mascote.svg" width="96" height="96" alt=""></div>' + previa + passos +
+             '<img class="docs-mascote" src="chama.svg" width="96" height="96" alt=""></div>' + previa + novidade + passos +
              '<aside class="docs-versoes" aria-label="Versões do SEELE">'
-             '<div><span class="rotulo">Versão publicada</span><a href="https://github.com/DATA-AND-DEV/SEELE-RELEASES/releases/tag/v1.2.0">SEELE 1.2.0 · notas e downloads ↗</a></div>'
-             '<div><span class="rotulo">Convites</span><a href="primeiros-passos/#entrar-num-servidor">Entrar pelo aplicativo ou navegador →</a></div></aside>'
+             '<div><span class="rotulo">Versão publicada</span><a href="https://github.com/DATA-AND-DEV/SEELE-RELEASES/releases/tag/v2.0.0">SEELE 2.0.0 · notas e downloads ↗</a></div>'
+             '<div><span class="rotulo">Convites</span><a href="primeiros-passos/#entrar-num-servidor">Entrar pelo aplicativo ou navegador →</a></div>'
+             '<div><span class="rotulo">Versão anterior</span><a href="primeiros-passos-1-2/">Primeiros passos no SEELE 1.2.0 →</a></div></aside>'
              + secoes)
     return casca('Início', corpo, '')
 

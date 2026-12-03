@@ -1,22 +1,55 @@
 {
-  "_leia": "Páginas públicas do SEELE. As fontes do checkout acompanham as atualizações. Páginas de versões antigas usam a revisão arquivada do arquivo. O guia primeiros-passos vem do indexador.",
+  "_leia": "Páginas públicas do SEELE. As fontes do checkout (SEELE_RAIZ, hoje a árvore da 2.0.0) acompanham as atualizações. Páginas de versões antigas usam a revisão arquivada do arquivo e ficam nos endereços de sempre. O guia primeiros-passos vem do indexador.",
   "secoes": [
     {
       "titulo": "Começar",
       "paginas": [
         {
           "slug": "primeiros-passos",
-          "titulo": "Primeiros passos no SEELE 1.2.0",
+          "titulo": "Primeiros passos no SEELE 2.0",
           "fonte": "docs/primeiros-passos.md",
           "repositorio": "indexador",
           "estado": "atual",
-          "nota": "Instalação, hospedagem, convites curtos e completos e ajustes do microfone na versão 1.2.0."
+          "nota": "Instalar, hospedar, convidar, entrar por convite, ajustar o microfone e usar a conta na versão 2.0."
+        },
+        {
+          "slug": "novidades-2-0",
+          "titulo": "O que mudou na 2.0",
+          "fonte": "empacotar/notas/2.0.0.md",
+          "estado": "novidades",
+          "nota": "Notas publicadas da 2.0.0: interface nova, servidor cego, conta opcional, retransmissor e o que continua igual para quem está na 1.2."
+        }
+      ]
+    },
+    {
+      "titulo": "Servidor sempre no ar",
+      "paginas": [
+        {
+          "slug": "servidor-na-vps",
+          "titulo": "Servidor cego numa VPS",
+          "fonte": "docs/servidor-na-vps.md",
+          "estado": "atual",
+          "nota": "Instalar o servidor cego numa VPS com um comando, quanto custa e o caminho pelo Docker."
+        },
+        {
+          "slug": "servidor-cego",
+          "titulo": "Como funciona o servidor cego (ADR 0076)",
+          "fonte": "docs/adr/0076-o-servidor-cego.md",
+          "estado": "proposta",
+          "nota": "O que o servidor guarda, o que ele vê e como a chave do grupo chega a cada pessoa."
         }
       ]
     },
     {
       "titulo": "Conexão, voz e vídeo",
       "paginas": [
+        {
+          "slug": "nuvem",
+          "titulo": "A nuvem de voz e tela, opcional (ADR 0075)",
+          "fonte": "docs/adr/0075-a-voz-e-a-tela-pela-nuvem-de-quem-hospeda.md",
+          "estado": "proposta",
+          "nota": "Na 2.0 é um teste, desligado e fora do aplicativo: só o servidor sem janela liga, com seeled --nuvem."
+        },
         {
           "slug": "webrtc",
           "titulo": "A linha 2 fala WebRTC (ADR 0063)",
@@ -67,7 +100,7 @@
           "titulo": "A API dos MODs (contratos congelados)",
           "fonte": "api/README.md",
           "estado": "referencia",
-          "nota": "Consulte a versão de API declarada pelo MOD. A linha 2 do SEELE 1.2.0 aceita as APIs 8, 7 e 6."
+          "nota": "Consulte a versão de API declarada pelo MOD. A linha 2 do SEELE 2.0 aceita as APIs 8, 7 e 6."
         }
       ]
     },
@@ -80,6 +113,20 @@
           "fonte": "docs/adr/README.md",
           "estado": "referencia",
           "nota": "O índice; os ADRs que não estão neste site ficam no repositório."
+        }
+      ]
+    },
+    {
+      "titulo": "Referências (históricas, 1.2)",
+      "paginas": [
+        {
+          "slug": "primeiros-passos-1-2",
+          "titulo": "Primeiros passos no SEELE 1.2.0",
+          "fonte": "docs/primeiros-passos.md",
+          "repositorio": "indexador",
+          "estado": "historico",
+          "nota": "O guia da 1.2.0, preservado. Para a 2.0, veja «Primeiros passos no SEELE 2.0».",
+          "revisao": "056ed3fdd84f6a15a2b24737f155462b68d6b64a"
         }
       ]
     },

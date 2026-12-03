@@ -53,9 +53,9 @@ def test_toda_pagina_diz_de_onde_veio_e_se_e_atual_ou_historica(tmp_path):
         assert not f['fonte'].startswith(('docs/superpowers', 'docs/evidencias', 'spikes/')) and 'incidente' not in f['fonte']
     # as seções pedidas: começar/instalar, conexão/voz/vídeo, identidade/permissões, MODs, arquitetura
     assert {s['titulo'] for s in gerar_docs.manifesto()['secoes']} >= {'Começar', 'Conexão, voz e vídeo', 'Identidade e permissões', 'MODs', 'Arquitetura'}
-    # Começar distingue o guia da 0.19; guias anteriores ficam em Referências.
+    # Começar tem só o que vale para a versão atual (o guia e as notas dela); guias anteriores ficam em Referências.
     comecar = next(s for s in gerar_docs.manifesto()['secoes'] if s['titulo'] == 'Começar')
-    assert comecar['paginas'] and all(p['estado'] in ('atual', 'versao_019') for p in comecar['paginas']), comecar
+    assert comecar['paginas'] and all(p['estado'] in ('atual', 'novidades', 'versao_019') for p in comecar['paginas']), comecar
     for s in gerar_docs.manifesto()['secoes']:
         if not s['titulo'].startswith('Referências'):
             assert all(p['estado'] != 'historico' for p in s['paginas']), f"página histórica fora de Referências: {s['titulo']}"
