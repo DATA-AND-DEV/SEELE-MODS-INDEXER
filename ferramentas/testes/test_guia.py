@@ -27,7 +27,8 @@ def test_generated_downloads_and_links_exist():
     root = SOURCE.parents[1] / 'site/guia'
     page = (root / 'index.html').read_text()
     for href in re.findall(r'href="([^"]+)"', page):
-        if href.startswith(('https:', 'http:', '#')) or '#' in href:
+        # `mailto:` é do rodapé comum (ferramentas/padrao.py): não é arquivo daqui.
+        if href.startswith(('https:', 'http:', 'mailto:', '#')) or '#' in href:
             continue
         href = href.split('?', 1)[0]
         target = root / href

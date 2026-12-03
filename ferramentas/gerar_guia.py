@@ -121,15 +121,16 @@ def shell():
     # só a marca da tela atual para o app.js de lá, que aqui não roda.
     header = re.sub(r'href="#/([^"]*)"', lambda m: 'href="../' + ('#/' + m[1] if m[1] else '') + '"', header)
     header = re.sub(r' data-ir="[^"]+"', '', header)
-    header = header.replace('href="../" aria-current="page">MODs', 'href="https://mods.seele.sh/" aria-current="page">MODs')
-    header = header.replace('href="guia/"', 'href="./" aria-current="page"')
+    # O cabeçalho comum (ferramentas/padrao.py) só tem links absolutos: o guia mora em mods.seele.sh/guia, e o «Mods»
+    # continua marcado como a página atual.
     header = header.replace('src="mascote.svg"', 'src="../mascote.svg"')
     busca = re.search(r'<label class="cabecalho__busca">.*?</label>', source, re.S)[0]
     busca = busca.replace('id="busca"', 'id="buscar-guia" aria-controls="resultados"').replace('Buscar no catálogo', 'Buscar no guia')
     busca = re.sub(r'placeholder="[^"]+"', 'placeholder="Buscar pedidos, arquivos e erros"', busca)
     footer = re.search(r'<footer\b.*?</footer>', source, re.S)[0]
     # Só os caminhos locais sobem um nível; os links absolutos (get.seele.sh) ficam.
-    footer = re.sub(r'href="(?!https?:)([^"#]+)"', lambda m:'href="../'+m[1]+'"', footer)
+    # `mailto:` também é absoluto: só o que não tem esquema sobe.
+    footer = re.sub(r'href="(?![a-z][a-z0-9+.-]*:)([^"#]+)"', lambda m:'href="../'+m[1]+'"', footer)
     footer = footer.replace('src="mascote.svg"', 'src="../mascote.svg"')
     return header, busca, footer
 
@@ -153,8 +154,8 @@ def generate():
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Aprenda a criar MODs para o SEELE: guia passo a passo, API 8, 7 e 6, superfícies, contribuições, pedidos, eventos, arquivos, permissões, servidores de jogo, exemplos e publicação.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
-<meta name="theme-color" content="#101114">
-<title>SEELE MODS: como criar um MOD</title><link rel="icon" href="../favicon.ico" sizes="32x32"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><link rel="stylesheet" href="../fontes.css"><link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../casca.css"><link rel="stylesheet" href="guia.css"><link rel="stylesheet" href="../estilo.css"><link rel="stylesheet" href="../visual.css"><link rel="stylesheet" href="../docs-visual.css"></head>
+<meta name="theme-color" content="#14151b">
+<title>SEELE MODS: como criar um MOD</title><link rel="icon" href="../favicon.ico" sizes="32x32"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><link rel="stylesheet" href="../fontes.css"><link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../casca.css"><link rel="stylesheet" href="guia.css"><link rel="stylesheet" href="../estilo.css"><link rel="stylesheet" href="../visual.css"><link rel="stylesheet" href="../docs-visual.css"><link rel="stylesheet" href="../frequencia.css"></head>
 <body class="guia-mods"><div class="pagina"><a class="pular" href="#conteudo">Pular para a documentação</a>
 __CABECALHO__
 <section class="painel guia-abertura" aria-labelledby="titulo-guia">
@@ -174,7 +175,7 @@ __CABECALHO__
 <div class="barra-consulta"><div role="tablist" aria-label="Modo de leitura" class="modos"><button type="button" role="tab" class="botao botao-forte" id="modo-guia" aria-controls="painel-guia">Guia passo a passo</button><button type="button" role="tab" class="botao" id="modo-referencia" aria-controls="painel-referencia">Referência técnica</button></div></div>
 <main class="corpo" id="conteudo" tabindex="-1"><section id="resultados" aria-label="Resultados da busca" hidden><h2>Resultados</h2><p id="contagem" role="status"></p><div id="lista-resultados"></div><button type="button" id="limpar-busca" class="botao">Limpar busca</button></section>'''+''.join(panels)+'''</main>
 <p class="status-copia" id="status-copia" role="status" aria-live="polite"></p>__RODAPE__
-<noscript><p>JavaScript está desativado. O conteúdo completo permanece disponível abaixo dos índices. Busca e abas requerem JavaScript; você também pode baixar o Markdown.</p></noscript></div><script type="module" src="guia.js"></script></body></html>'''
+<noscript><p>JavaScript está desativado. O conteúdo completo permanece disponível abaixo dos índices. Busca e abas requerem JavaScript; você também pode baixar o Markdown.</p></noscript></div><script type="module" src="../menu.js"></script><script type="module" src="guia.js"></script></body></html>'''
     header, busca, footer = shell()
     page = page.replace('__CABECALHO__', header).replace('__BUSCA__', busca).replace('__RODAPE__', footer)
     for asset in ('guia.css', 'guia.js'):
