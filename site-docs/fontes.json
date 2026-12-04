@@ -10,10 +10,20 @@
   "condicoes_abertas": []
  },
  {
+  "slug": "novidades-2-0-3",
+  "repositorio": "SEELE",
+  "fonte": "empacotar/notas/2.0.3.md",
+  "commit_base": "1082b6a0cbeb9ca7b76676561270e761b645f779",
+  "situacao": "igual",
+  "estado": "novidades",
+  "sha256": "6b91baa964d0b702bf6f1a11b1951c00066411322278e5a724e0aa8fba89cc5d",
+  "condicoes_abertas": []
+ },
+ {
   "slug": "novidades-2-0",
   "repositorio": "SEELE",
   "fonte": "empacotar/notas/2.0.0.md",
-  "commit_base": "31244dadb969285bcf137793c86101ae884dc4cf",
+  "commit_base": "8168078a2b5ab2e9f3ed5bb880f1b279e6c3411f",
   "situacao": "igual",
   "estado": "novidades",
   "sha256": "88f309aa788c363f1c18755c23aa7d639125fee23ec370bde1595a0f65284f82",
@@ -23,27 +33,37 @@
   "slug": "servidor-na-vps",
   "repositorio": "SEELE",
   "fonte": "docs/servidor-na-vps.md",
-  "commit_base": "17e3fe251d524068b39ce2fbb2628fdadb83b10d",
+  "commit_base": "56ecc0cc04c07c1ff748e4eaf51e9f7cb2fb7b20",
   "situacao": "igual",
   "estado": "atual",
-  "sha256": "d39bbd80d1d103abdd96785dcf57e63648e71dc5205226615e34fab843107460",
+  "sha256": "49acd74fd072510c0c3bc6ff95687c76ea8d4142a8474a8b6f2f85af158a61ee",
+  "condicoes_abertas": []
+ },
+ {
+  "slug": "vps-se-anuncia",
+  "repositorio": "SEELE",
+  "fonte": "docs/adr/0079-o-servidor-de-vps-se-anuncia-no-ponto.md",
+  "commit_base": "56ecc0cc04c07c1ff748e4eaf51e9f7cb2fb7b20",
+  "situacao": "igual",
+  "estado": "decisao",
+  "sha256": "89312dd7d71a738720296b6c11046b91adbe85f0f8f173a5d492b47cf697e085",
   "condicoes_abertas": []
  },
  {
   "slug": "servidor-cego",
   "repositorio": "SEELE",
   "fonte": "docs/adr/0076-o-servidor-cego.md",
-  "commit_base": "17e3fe251d524068b39ce2fbb2628fdadb83b10d",
+  "commit_base": "a7ae24cf054816f6db86d6a47f078aba616b38ea",
   "situacao": "igual",
   "estado": "proposta",
-  "sha256": "ec137ed4ef9b6b6c2f73a9eb1c3ce04bdfa769970d6e3e54d63178652115019f",
+  "sha256": "1464af70714a6f69154f94161a709456773d0863c4073efd62ccc182bd0f0e20",
   "condicoes_abertas": []
  },
  {
   "slug": "nuvem",
   "repositorio": "SEELE",
   "fonte": "docs/adr/0075-a-voz-e-a-tela-pela-nuvem-de-quem-hospeda.md",
-  "commit_base": "698053109a57de3e2d84733e5302afee4261beec",
+  "commit_base": "8168078a2b5ab2e9f3ed5bb880f1b279e6c3411f",
   "situacao": "igual",
   "estado": "proposta",
   "sha256": "5bd1bcf4e12cd70ca9418ee149c79990a13978580a5e16e7657cbc4a57f485f6",
@@ -53,7 +73,7 @@
   "slug": "webrtc",
   "repositorio": "SEELE",
   "fonte": "docs/adr/0063-a-linha-2-fala-webrtc.md",
-  "commit_base": "415517a06f95ce3e816335f00f9fa56d463ee566",
+  "commit_base": "8168078a2b5ab2e9f3ed5bb880f1b279e6c3411f",
   "situacao": "igual",
   "estado": "decisao",
   "sha256": "152354cd7d868af79104a9d9901133d4ec9ed8129fc29833c4ccb70593d28213",
@@ -80,6 +100,16 @@
   "condicoes_abertas": []
  },
  {
+  "slug": "codigo-do-servidor",
+  "repositorio": "SEELE",
+  "fonte": "docs/adr/0069-o-codigo-de-um-servidor.md",
+  "commit_base": "56ecc0cc04c07c1ff748e4eaf51e9f7cb2fb7b20",
+  "situacao": "igual",
+  "estado": "decisao",
+  "sha256": "420ca39ec524420abe34763a99c38c1cb3dd50e7d03ac72c12161736391ac9d9",
+  "condicoes_abertas": []
+ },
+ {
   "slug": "registro-assinado",
   "repositorio": "SEELE",
   "fonte": "docs/adr/0062-o-registro-assinado-no-ponto-de-encontro.md",
@@ -103,7 +133,7 @@
   "slug": "api-dos-mods",
   "repositorio": "SEELE",
   "fonte": "api/README.md",
-  "commit_base": "e0cf7762e3196df4cef012cd9ce6188f95566eb7",
+  "commit_base": "9a7f31677371225665c55996570c88e301b3b248",
   "situacao": "igual",
   "estado": "referencia",
   "sha256": "a3907cb7e2c1a26c4bf7225b939f9b18919865b88d4b6f87458b266d153e4d95",
@@ -113,10 +143,10 @@
   "slug": "decisoes",
   "repositorio": "SEELE",
   "fonte": "docs/adr/README.md",
-  "commit_base": "39914be1e876872a5f8e1fd273b4f35d3cc310d0",
+  "commit_base": "56ecc0cc04c07c1ff748e4eaf51e9f7cb2fb7b20",
   "situacao": "igual",
   "estado": "referencia",
-  "sha256": "69386b3079b64d19f26e55a640de89f33fe85ea4407d85739b108836c64619fd",
+  "sha256": "7ecbd8527242af6e8f6af28a937518b571d85b9635590cd8070c5685f72f15c5",
   "condicoes_abertas": []
  },
  {

@@ -1,5 +1,5 @@
 {
-  "_leia": "Páginas públicas do SEELE. As fontes do checkout (SEELE_RAIZ, hoje a árvore da 2.0.0) acompanham as atualizações. Páginas de versões antigas usam a revisão arquivada do arquivo e ficam nos endereços de sempre. O guia primeiros-passos vem do indexador.",
+  "_leia": "Páginas públicas do SEELE. As fontes do checkout (SEELE_RAIZ, hoje a árvore da 2.0.3) acompanham as atualizações. Páginas de versões antigas usam a revisão arquivada do arquivo e ficam nos endereços de sempre. O guia primeiros-passos vem do indexador.",
   "secoes": [
     {
       "titulo": "Começar",
@@ -11,6 +11,13 @@
           "repositorio": "indexador",
           "estado": "atual",
           "nota": "Instalar, hospedar, convidar, entrar por convite, ajustar o microfone e usar a conta na versão 2.0."
+        },
+        {
+          "slug": "novidades-2-0-3",
+          "titulo": "O que mudou na 2.0.3",
+          "fonte": "empacotar/notas/2.0.3.md",
+          "estado": "novidades",
+          "nota": "Notas publicadas da 2.0.3 (com o que a 2.0.1 e a 2.0.2 traziam): criar servidor com nome, imagem e banner, seele://nome e seele://CÓDIGO achando servidores de VPS, convites e segurança, e o Linux no atualizador."
         },
         {
           "slug": "novidades-2-0",
@@ -30,6 +37,13 @@
           "fonte": "docs/servidor-na-vps.md",
           "estado": "atual",
           "nota": "Instalar o servidor cego numa VPS com um comando, quanto custa e o caminho pelo Docker."
+        },
+        {
+          "slug": "vps-se-anuncia",
+          "titulo": "O servidor de VPS se anuncia no ponto (ADR 0079)",
+          "fonte": "docs/adr/0079-o-servidor-de-vps-se-anuncia-no-ponto.md",
+          "estado": "decisao",
+          "nota": "Decisão aceita (04/12/2026): com --anunciar, o seeled da VPS se registra no ponto de encontro, e o seele://nome e o seele://CÓDIGO o acham."
         },
         {
           "slug": "servidor-cego",
@@ -77,6 +91,13 @@
           "nota": "Decisão aceita (08/10/2026)."
         },
         {
+          "slug": "codigo-do-servidor",
+          "titulo": "O código e o nome seele:// de um servidor (ADR 0069)",
+          "fonte": "docs/adr/0069-o-codigo-de-um-servidor.md",
+          "estado": "decisao",
+          "nota": "Como o código de um servidor e o convite curto seele://CÓDIGO o acham sem carregar endereço, e como o nome seele://nome leva ao código."
+        },
+        {
           "slug": "registro-assinado",
           "titulo": "O registro assinado no ponto de encontro (ADR 0062)",
           "fonte": "docs/adr/0062-o-registro-assinado-no-ponto-de-encontro.md",
@@ -100,7 +121,7 @@
           "titulo": "A API dos MODs (contratos congelados)",
           "fonte": "api/README.md",
           "estado": "referencia",
-          "nota": "Consulte a versão de API declarada pelo MOD. A linha 2 do SEELE 2.0 aceita as APIs 8, 7 e 6."
+          "nota": "Consulte a versão de API declarada pelo MOD. A linha 2 do SEELE 2.0 aceita as APIs 8, 7 e 6; os MODs oficiais na interface da 2.0.3 são o ESTILO 5.0.1 e a MESA 5.1.0 (API 7) e o MULTIPLAYER 1.1.0 (API 8)."
         }
       ]
     },
