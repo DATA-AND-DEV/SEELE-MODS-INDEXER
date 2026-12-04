@@ -306,3 +306,19 @@ commit = "13a79ee59ab4bb2388e934e6bfd6013b016b888d"
 nivel = "oficial"
 notas = ["roda-no-servidor"]
 avaliado_em = 1793120730
+
+# 5.0.1 — delta de interface sobre 5.0.0, API 7, permissões e alcance iguais.
+# O diálogo de aparência no desenho do app 2.0 (cartões, abas na coluna do
+# diálogo largo, sem a marca de traços da 0.19). Reconferido no diff
+# 13a79ee..7fb6466: só cliente/main.js (e a fonte dele, ferramentas/estilo.js),
+# testes, laboratório e README; servidor/main.js igual; nada de rede, eval,
+# import() ou armazenamento novo. Build reprodutível; 67 testes e node --check
+# passam; a bancada mods-oficiais-na-ui do app 2.0.3 (v2.0.3) passa com
+# --estrito. Não substitui validação física no app nativo.
+
+[[versoes]]
+versao = "5.0.1"
+commit = "7fb6466f0f51039f4263d7683883fdaaae6131b3"
+nivel = "oficial"
+notas = ["roda-no-servidor"]
+avaliado_em = 1796418918

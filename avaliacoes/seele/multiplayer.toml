@@ -101,3 +101,19 @@ commit = "5fff4b0671ea45cb12ce51452187b05fd451e15d"
 nivel = "oficial"
 notas = ["roda-no-servidor", "guarda-dados-na-maquina", "fala-com-terceiro"]
 avaliado_em = 1793584949
+
+# 1.1.0 — as telas no desenho da interface 2.0 do app. Mesma API (8), mesmas
+# plataformas, poderes e permissões. Reconferida no diff 5fff4b0..1f4590c: só
+# cliente/main.js (e a fonte dele, fonte/cliente.js), testes, README e
+# DECISOES; servidor/main.js, maquina/main.js e as receitas iguais; nada de
+# rede, eval, import() ou armazenamento novo. Build reprodutível; 231 testes e
+# node --check nas três metades passam; a bancada mods-oficiais-na-ui do app
+# 2.0.3 passa com --estrito (a metade de máquina SIMULADA, como a bancada
+# diz). Mesmas notas.
+
+[[versoes]]
+versao = "1.1.0"
+commit = "1f4590cf8b12f2c5b7bd8bc8d2ff9567f1134a1f"
+nivel = "oficial"
+notas = ["roda-no-servidor", "guarda-dados-na-maquina", "fala-com-terceiro"]
+avaliado_em = 1796418918

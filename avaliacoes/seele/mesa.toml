@@ -365,3 +365,20 @@ commit = "43bd55b78caebc01a99fc0d398541992e7a54798"
 nivel = "oficial"
 notas = ["roda-no-servidor", "guarda-dados-na-maquina"]
 avaliado_em = 1793127384
+
+# 5.1.0 — a mesa no desenho do app 2.0, API 7, permissões, alcance e arquivos
+# iguais. Reconferida no diff 43bd55b..7fb34dc: só cliente/main.js (e a fonte
+# dele, ferramentas/mesa.js), testes, laboratório e README; servidor/main.js
+# igual, formato das campanhas igual (sem migração); nada de rede, eval,
+# import() ou armazenamento novo. Duas mudanças de comportamento na janela: a
+# cena criada vai à mesa vazia, e reabrir uma ficha escondida pelo app traz a
+# folha. Build reprodutível; 157 testes e node --check passam; a bancada
+# mods-oficiais-na-ui do app 2.0.3 passa com --estrito. Não substitui
+# validação física no app nativo.
+
+[[versoes]]
+versao = "5.1.0"
+commit = "7fb34dcae6daf26798e6d343aa3e0e849af25fe9"
+nivel = "oficial"
+notas = ["roda-no-servidor", "guarda-dados-na-maquina"]
+avaliado_em = 1796418918
