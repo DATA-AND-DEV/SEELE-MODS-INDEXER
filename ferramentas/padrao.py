@@ -3,6 +3,8 @@
 Fonte: SEELE-SITE, `src/componentes/Cabecalho.tsx` e `Rodape.tsx` (o padrão dos três sites). Os links para o get são
 absolutos, e o do próprio site leva `aria-current="page"`. A Chama é SVG embutido e parado: 36 px com olhos em ponto no
 cabeçalho, 44 px com o rosto completo no rodapé. O menu do celular é `menu.js` (a CSP daqui não aceita script embutido).
+O mesmo `menu.js` lê o cookie `seele_logado=1` que o get escreve com `Domain=.seele.sh` ao entrar no painel, e troca o
+«Abrir no navegador» por «Meu painel» (o HTML daqui fica o de quem não entrou: a troca é do navegador).
 
 `site/index.html` traz este mesmo HTML escrito à mão (é uma página estática); `test_padrao.py` reprova se divergirem.
 O CSS é `site/frequencia.css`.
