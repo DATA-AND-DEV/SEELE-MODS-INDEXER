@@ -84,6 +84,11 @@ a:hover { color: var(--accent-hover); }
 .proto-menu { display: none; background: transparent; border: 0; color: inherit; cursor: pointer; }
 .proto-header a:hover, .proto-footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .proto-nav a[aria-current="page"]:not(.proto-download) { color: var(--accent); }
+/* Logado no get.seele.sh (o cookie `seele_logado=1`, lido em menu.js): o «Abrir no navegador» vira a pílula
+   «Meu painel», no desenho do chip de conta do get (ContaNoCabecalho.tsx), sem nome nem foto, que moram lá. */
+.proto-header .proto-conta--logada { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 4px 12px 4px 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); white-space: nowrap; }
+.proto-header .proto-conta--logada:hover { border-color: var(--control); text-decoration: none; }
+.proto-conta__avatar { flex: none; width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 30% 25%, rgb(244 119 50 / .5), rgb(244 119 50 / .18)); border: 1px solid rgb(244 119 50 / .6); }
 .proto-footer { margin-top: 96px; border-top: 1px solid var(--line); background: var(--bg); }
 .proto-footgrid { display: grid; grid-template-columns: 2.4fr repeat(3, 1fr); gap: 24px; padding-block: 64px; }
 .proto-footgrid .proto-marca { font-size: clamp(40px, 5vw, 72px); color: var(--ink); }
@@ -104,6 +109,8 @@ a:hover { color: var(--accent-hover); }
   .proto-nav nav { display: none; position: absolute; inset: 100% 0 auto; padding: 8px var(--gutter); background: var(--bg); border-block: 1px solid var(--line); }
   .proto-nav nav.aberto { display: grid; gap: 0; }
   .proto-conta { display: none; }
+  .proto-header .proto-conta--logada { display: inline-flex; padding: 3px; gap: 0; }
+  .proto-conta--logada .proto-conta__nome { display: none; }
   .proto-footgrid { grid-template-columns: repeat(2, 1fr); padding-block: 36px; }
   .proto-footgrid > :first-child { grid-column: 1 / -1; }
 }
