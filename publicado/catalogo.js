@@ -147,6 +147,17 @@ export function cruzarRevogacoes(mods, revogacoes) {
 }
 
 /**
+ * O que aparece nas listagens: tudo, menos o MOD marcado `fora_da_lista`.
+ *
+ * A entrada continua no catálogo assinado — quem já tem o MOD continua baixando
+ * e entrando em servidor com ele, e o endereço direto (`#/mod/<id>`) continua
+ * abrindo a página. Só a lista e as contas da lateral o pulam.
+ */
+export function listaveis(mods) {
+  return mods.filter((mod) => mod.fora_da_lista !== true);
+}
+
+/**
  * Filtra por nível, por API e por busca. Campos ausentes não filtram.
  *
  * O filtro de API existe porque é o que permite ao catálogo se filtrar: o

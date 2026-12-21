@@ -20,6 +20,7 @@ import {
   acaoDeInstalar,
   avaliacaoDaVersao,
   versaoEscolhida,
+  listaveis,
 } from "./catalogo.js";
 import { criarPrevia } from "./previa.js";
 import { frase } from "./frases.js";
@@ -217,9 +218,11 @@ function telaCatalogo(estado, acoes) {
     const botao = elemento("button", "filtro", nivel ? frase("rotulos", nivel) : "Todos");
     botao.type = "button";
     botao.setAttribute("aria-pressed", String(estado.nivel === nivel));
+    // As contas são da lista que se vê: um MOD fora da lista não entra nelas.
+    const visiveis = listaveis(estado.todos);
     const conta = nivel
-      ? estado.todos.filter((m) => m.nivel === nivel).length
-      : estado.todos.length;
+      ? visiveis.filter((m) => m.nivel === nivel).length
+      : visiveis.length;
     botao.append(elemento("span", "conta", String(conta)));
     botao.addEventListener("click", () => acoes.filtrarNivel(nivel));
     grupoNivel.append(botao);

@@ -9,7 +9,7 @@
     4,
     3
   ],
-  "gerado_em": 1796420422,
+  "gerado_em": 1797888885,
   "mods": [
     {
       "id": "seele/estilo",
@@ -2119,7 +2119,8 @@
         "desde": 1793404800,
         "motivo": "incorporado-ao-produto",
         "produto": "0.19"
-      }
+      },
+      "fora_da_lista": true
     }
   ]
 }
