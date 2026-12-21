@@ -334,3 +334,33 @@ def test_a_copia_do_descontinuado_nao_aponta_para_a_avaliacao():
     m = montar([a], pronta(), 1757100000)["mods"][0]
     m["descontinuado"]["produto"] = "x"
     assert a.descontinuado["produto"] == "0.19"
+
+
+def fora_da_lista():
+    return replace(avaliacao(), fora_da_lista=True)
+
+
+def test_o_fora_da_lista_passa_para_o_mod():
+    m = montar([fora_da_lista()], pronta(), 1757100000)["mods"][0]
+    assert m["fora_da_lista"] is True
+
+
+def test_mod_listado_nao_ganha_a_chave_fora_da_lista():
+    # A forma do catálogo de quem continua listado não muda.
+    m = montar([avaliacao()], pronta(), 1757100000)["mods"][0]
+    assert "fora_da_lista" not in m
+
+
+def test_fora_da_lista_continua_no_catalogo_com_as_mesmas_versoes():
+    # Sair da lista não é sair do catálogo: o app baixa pela entrada, e o
+    # portão de MODs oficiais do publicar.sh a procura.
+    vivo = montar([avaliacao()], pronta(), 1757100000)["mods"][0]
+    fora = montar([fora_da_lista()], pronta(), 1757100000)["mods"][0]
+    assert fora["id"] == vivo["id"]
+    assert fora["versoes"] == vivo["versoes"]
+
+
+def test_append_only_aceita_o_mod_que_saiu_da_lista():
+    anterior = montar([avaliacao()], pronta(), 1757100000)
+    novo = montar([fora_da_lista()], pronta(), 1757200000)
+    conferir_append_only(novo, anterior)

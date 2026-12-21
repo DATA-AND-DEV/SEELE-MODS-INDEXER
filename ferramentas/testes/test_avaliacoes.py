@@ -223,3 +223,35 @@ def test_o_perfis_real_esta_descontinuado_e_nao_revogado():
     assert a.descontinuado == {"desde": 1793404800, "motivo": "incorporado-ao-produto", "produto": "0.19"}
     # Descontinuar não é revogar: o download segue no ar para os servidores 0.18.
     assert "seele/perfis" not in (RAIZ / "revogacoes.toml").read_text(encoding="utf-8")
+
+
+def com_linha(linha):
+    return BOM.replace("\n[[versoes]]", f"{linha}\n[[versoes]]", 1)
+
+
+def test_sem_fora_da_lista_o_mod_aparece_na_lista(tmp_path):
+    assert ler(escrever(tmp_path, BOM), LISTAS).fora_da_lista is False
+
+
+@pytest.mark.parametrize("valor", [True, False])
+def test_le_o_fora_da_lista(tmp_path, valor):
+    texto = com_linha(f"fora_da_lista = {'true' if valor else 'false'}\n")
+    assert ler(escrever(tmp_path, texto), LISTAS).fora_da_lista is valor
+
+
+@pytest.mark.parametrize("linha", ['fora_da_lista = "sim"', "fora_da_lista = 1", 'fora_da_lista = "false"'])
+def test_fora_da_lista_so_aceita_booleano(tmp_path, linha):
+    # Um MOD escondido por engano é um MOD que ninguém mais acha.
+    with pytest.raises(Recusado) as erro:
+        ler(escrever(tmp_path, com_linha(linha + "\n")), LISTAS)
+    assert erro.value.codigo == "fora-da-lista-torto"
+
+
+def test_o_perfis_sai_da_lista_e_a_mesa_fica():
+    # A decisão de 21/12/2026: o PERFIS sai das listagens já; a MESA continua
+    # listada até o Alexandre decidir (o Vinland ainda não chega à página e ao
+    # celular). Mudar isto é mudar a decisão, e não um detalhe de arquivo.
+    por_id = {a.id: a for a in ler_todas(RAIZ / "avaliacoes", LISTAS)}
+    assert por_id["seele/perfis"].fora_da_lista is True
+    assert por_id["seele/mesa"].fora_da_lista is False
+    assert [i for i, a in por_id.items() if a.fora_da_lista] == ["seele/perfis"]

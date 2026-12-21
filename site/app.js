@@ -7,7 +7,7 @@
 
 "use strict";
 
-import { cruzarRevogacoes, filtrar, ordenar } from "./catalogo.js";
+import { cruzarRevogacoes, filtrar, listaveis, ordenar } from "./catalogo.js";
 import { CONSULTANDO, carregarRevogacoes } from "./revogacoes.js";
 import { analisar, paraHash } from "./rotas.js";
 import { desenhar, desenharAviso } from "./tela.js?v=novo-design";
@@ -52,7 +52,7 @@ const acoes = {
 
 function redesenhar() {
   estado.lista = ordenar(
-    filtrar(estado.todos, { nivel: estado.nivel, busca: estado.busca }),
+    filtrar(listaveis(estado.todos), { nivel: estado.nivel, busca: estado.busca }),
     estado.ordem,
   );
   desenhar(corpo, estado, acoes);

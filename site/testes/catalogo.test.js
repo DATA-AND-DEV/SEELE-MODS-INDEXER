@@ -6,6 +6,7 @@ import {
   avaliacaoDaVersao,
   cruzarRevogacoes,
   filtrar,
+  listaveis,
   ordenar,
   versaoEscolhida,
   versaoMaisRecente,
@@ -241,3 +242,18 @@ for (const [menor, maior] of [
     ]}).versao, menor);
   });
 }
+
+test("listaveis pula o MOD fora da lista, e só ele", () => {
+  const fora = { ...MODS[0], fora_da_lista: true };
+  const ids = listaveis([fora, ...MODS.slice(1)]).map((m) => m.id);
+  assert.deepEqual(ids, MODS.slice(1).map((m) => m.id));
+  // Sem o campo (ou com false), nada muda: o catálogo de antes lista igual.
+  assert.deepEqual(listaveis(MODS).map((m) => m.id), MODS.map((m) => m.id));
+  assert.deepEqual(listaveis([{ ...MODS[0], fora_da_lista: false }]).map((m) => m.id), [MODS[0].id]);
+});
+
+test("listaveis devolve uma lista nova e não mexe no catálogo baixado", () => {
+  const lista = [{ ...MODS[0], fora_da_lista: true }];
+  listaveis(lista);
+  assert.equal(lista.length, 1);
+});

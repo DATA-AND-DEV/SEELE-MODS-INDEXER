@@ -78,6 +78,14 @@ resumo = "Um perfil por servidor: nome, pronomes, biografia, cor, avatar e banne
 # 2026-10-31T00:00:00Z.
 descontinuado = { desde = 1793404800, motivo = "incorporado-ao-produto", produto = "0.19" }
 
+# **Fora da lista, e ainda no catálogo** (pedido do Alexandre, 21/12/2026: «somem
+# da lista, quem tem continua usando»). A entrada continua assinada no
+# `catalogo.json` — o app de qualquer versão segue achando o PERFIS para baixar,
+# e o `publicar.sh` do SEELE segue o achando no portão dos MODs oficiais —, e só
+# as listagens do site (e a aba «Disponíveis» do app que souber ler o campo) o
+# pulam. O endereço direto, `#/mod/seele/perfis`, continua abrindo a página.
+fora_da_lista = true
+
 [[versoes]]
 versao = "1.0.0"
 commit = "90f0859cd0211bf875a2d0cea4ee6275dff25dda"

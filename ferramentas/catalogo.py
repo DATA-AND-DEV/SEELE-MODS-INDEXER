@@ -106,6 +106,12 @@ def montar(
         # versão some, nenhum hash muda.
         if a.descontinuado is not None:
             entrada["descontinuado"] = dict(a.descontinuado)
+        # O mesmo molde: só quando é verdade. A entrada fica inteira (versões,
+        # hashes, arquivos), e o app de qualquer versão continua achando o MOD
+        # para baixar; só as listagens (o site, e a aba «Disponíveis» do app que
+        # souber ler o campo) o pulam. Um app que não conhece o campo o ignora.
+        if a.fora_da_lista:
+            entrada["fora_da_lista"] = True
         mods.append(entrada)
 
     # `api_oferecida` não é lida pelo cliente em produção — ela existe para o

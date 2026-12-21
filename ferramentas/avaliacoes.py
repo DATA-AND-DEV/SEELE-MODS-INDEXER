@@ -63,6 +63,23 @@ class Avaliacao:
     # publicado, então não mexe em hash. É também o que o separa da revogação —
     # esta tira o download do ar, aquela só avisa.
     descontinuado: dict | None = None
+    # Também do MOD: a entrada continua no catálogo assinado (download, entrada
+    # em servidor e conferência do app seguem valendo), e só as listagens a
+    # pulam. Não é revogar nem descontinuar: é «quem tem continua usando, e
+    # quem procura não encontra na lista». O endereço direto continua abrindo.
+    fora_da_lista: bool = False
+
+
+def _fora_da_lista(bruto, identificador: str) -> bool:
+    """`fora_da_lista = true`, ou `False` quando ausente.
+
+    Só booleano de verdade: `"sim"`, `1` ou `"false"` não são uma decisão, e um
+    MOD escondido por engano é um MOD que ninguém mais acha."""
+    if bruto is None:
+        return False
+    if not isinstance(bruto, bool):
+        raise Recusado("fora-da-lista-torto", f"{identificador}: {bruto!r}")
+    return bruto
 
 
 def _descontinuado(bruto, identificador: str, listas: dict) -> dict | None:
@@ -150,6 +167,7 @@ def ler(caminho: Path, listas: dict) -> Avaliacao:
         )
 
     descontinuado = _descontinuado(cru.get("descontinuado"), identificador, listas)
+    fora_da_lista = _fora_da_lista(cru.get("fora_da_lista"), identificador)
 
     return Avaliacao(
         id=identificador,
@@ -160,6 +178,7 @@ def ler(caminho: Path, listas: dict) -> Avaliacao:
         resumo=cru.get("resumo", ""),
         versoes=versoes,
         descontinuado=descontinuado,
+        fora_da_lista=fora_da_lista,
     )
 
 
