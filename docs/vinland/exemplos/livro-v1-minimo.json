@@ -1,0 +1,12 @@
+{
+  "versao": 1,
+  "nome": "Exemplo mínimo",
+  "descricao": "Um tipo de personagem e nenhum poder.",
+  "grade": "Quadrada",
+  "dado_iniciativa": 6,
+  "alcance_max": 12,
+  "raio_max": 0,
+  "origens": [
+    { "nome": "Viajante", "modelo": 0, "altura_cm": 170, "lado": 1, "passos": 6, "vida": 10, "defesa": 10, "iniciativa": 0 }
+  ]
+}

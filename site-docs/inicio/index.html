@@ -3,35 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#14151b">
+<meta name="theme-color" content="#242F7B">
 <title>O SEELE: instalar, começar, compartilhar a tela (0.16) · Documentação do SEELE</title>
+<script src="../tema.js"></script>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../fontes.css"><link rel="stylesheet" href="../casca.css"><link rel="stylesheet" href="../estilo.css"><link rel="stylesheet" href="../docs.css"><link rel="stylesheet" href="../visual.css"><link rel="stylesheet" href="../docs-visual.css"><link rel="stylesheet" href="../frequencia.css">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../visual.css">
+<link rel="stylesheet" href="../docs-visual.css">
 </head>
 <body>
-<a class="proto-pular pular" href="#conteudo">Pular para o conteúdo</a>
-<header class="proto-header" id="topo">
-<div class="proto-nav">
-<a class="proto-marca" href="https://get.seele.sh/" aria-label="SEELE, início"><svg class="marca-chama" viewBox="0 0 64 64" width="36" height="36" aria-hidden="true" focusable="false"><g transform="translate(32 32) scale(1.148) translate(-32 -33)"><path fill="#E0560F" d="M13.5 36C13 28 17.5 22 22 17c2.5-3 3.5-6 3-10 4.5 3 7 7.5 7.5 12C34 14 38 9.5 44 6c-1 5 0 9 2.5 13 3 4.5 5 10 4 17Z"/><ellipse fill="#E0560F" cx="32" cy="42" rx="20" ry="18"/><circle fill="#1C1410" cx="25.8" cy="42.1" r="4.1"/><circle fill="#1C1410" cx="38.8" cy="42.1" r="4.1"/></g></svg><span class="dupla-nome">SEE<span>LE</span></span></a>
-<button type="button" class="proto-menu" aria-expanded="false" aria-controls="links-principais">Menu</button>
-<nav id="links-principais" aria-label="Navegação principal"><a href="https://get.seele.sh/#recursos">Recursos</a><a href="https://get.seele.sh/planos/">Planos</a><a href="https://docs.seele.sh/" aria-current="page">Docs</a><a href="https://mods.seele.sh/">Mods</a><a href="https://get.seele.sh/duvidas/">Dúvidas</a></nav>
-<a class="proto-conta" href="https://seele.sh/">Abrir no navegador</a>
-<a class="proto-download" href="https://get.seele.sh/downloads/">Baixar <span aria-hidden="true">↓</span></a>
-</div>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header id="topo">
+  <a class="marca" href="https://get.seele.sh/" aria-label="SEELE, início"><svg class="marca-chama" viewBox="0 0 64 64" width="32" height="32" aria-hidden="true" focusable="false"><g transform="translate(32 32) scale(1.148) translate(-32 -33)"><path fill="#E0560F" d="M13.5 36C13 28 17.5 22 22 17c2.5-3 3.5-6 3-10 4.5 3 7 7.5 7.5 12C34 14 38 9.5 44 6c-1 5 0 9 2.5 13 3 4.5 5 10 4 17Z"/><ellipse fill="#E0560F" cx="32" cy="42" rx="20" ry="18"/><circle fill="#1C1410" cx="25.8" cy="42.1" r="4.1"/><circle fill="#1C1410" cx="38.8" cy="42.1" r="4.1"/></g></svg><span class="dupla-nome">SEE<span>LE</span></span></a>
+  <nav id="links-principais" aria-label="Navegação principal"><a href="https://docs.seele.sh/" aria-current="page">Documentação</a><a href="https://mods.seele.sh/#/catalogo">MODs</a><a href="https://docs.seele.sh/vinland/">Vinland</a></nav>
+  <button type="button" id="tema" hidden>☼ Claro</button>
 </header>
-<div class="docs">
-<aside class="docs-lateral">
-<label class="docs-busca" for="docs-busca">Buscar na documentação<span class="docs-campo"><input id="docs-busca" type="search" placeholder="Buscar…" autocomplete="off" aria-controls="busca-resultados"><kbd aria-hidden="true">/</kbd></span></label>
-<div id="busca-resultados" role="region" aria-label="Resultados da busca" hidden><p id="busca-status" role="status" aria-live="polite"></p><ul></ul></div>
-<details class="docs-menu" open><summary>Navegar na documentação</summary><nav class="docs-nav" aria-label="Documentação"><a href="../">Visão geral</a><div class="docs-tarefas"><span class="rotulo">Por tarefa</span><a href="../primeiros-passos/#instalar">Instalar o SEELE</a><a href="../primeiros-passos/#hospedar">Hospedar um servidor</a><a href="../primeiros-passos/#entrar-num-servidor">Entrar por convite</a><a href="../servidor-na-vps/">Servidor numa VPS</a><a href="../novidades-2-0/">O que mudou na 2.0</a><a href="../mods/">Criar um MOD</a></div><ul><li><span class="rotulo">Começar</span><ul><li><a href="../primeiros-passos/">Primeiros passos no SEELE 2.0</a></li><li><a href="../novidades-2-0-3/">O que mudou na 2.0.3</a></li><li><a href="../novidades-2-0/">O que mudou na 2.0</a></li></ul></li><li><span class="rotulo">Servidor sempre no ar</span><ul><li><a href="../servidor-na-vps/">Servidor cego numa VPS</a></li><li><a href="../vps-se-anuncia/">O servidor de VPS se anuncia no ponto (ADR 0079)</a></li><li><a href="../servidor-cego/">Como funciona o servidor cego (ADR 0076)</a></li></ul></li><li><span class="rotulo">Conexão, voz e vídeo</span><ul><li><a href="../nuvem/">A nuvem de voz e tela, opcional (ADR 0075)</a></li><li><a href="../webrtc/">A linha 2 fala WebRTC (ADR 0063)</a></li></ul></li><li><span class="rotulo">Identidade e permissões</span><ul><li><a href="../identidade/">A identidade é uma por máquina (ADR 0061)</a></li><li><a href="../codigo/">O código de uma pessoa (ADR 0060)</a></li><li><a href="../codigo-do-servidor/">O código e o nome seele:// de um servidor (ADR 0069)</a></li><li><a href="../registro-assinado/">O registro assinado no ponto de encontro (ADR 0062)</a></li><li><a href="../cargos/">Cargos e permissões (ADR 0064)</a></li></ul></li><li><span class="rotulo">MODs</span><ul><li><a href="../api-dos-mods/">A API dos MODs (contratos congelados)</a></li></ul></li><li><span class="rotulo">Arquitetura</span><ul><li><a href="../decisoes/">As decisões de arquitetura (índice dos ADRs)</a></li></ul></li><li><details><summary>Referências (históricas, 1.2)</summary><ul><li><a href="../primeiros-passos-1-2/">Primeiros passos no SEELE 1.2.0</a></li></ul></details></li><li><details><summary>Referências (históricas, 0.19)</summary><ul><li><a href="../usar-a-0-19/">Usar o SEELE 0.19</a></li><li><a href="../como-se-faz-um-mod/">Como se faz um MOD (por dentro)</a></li></ul></details></li><li><details><summary>Referências (históricas, 0.18)</summary><ul><li><a href="../usar-a-0-18/">Usar o SEELE 0.18 (histórico)</a></li></ul></details></li><li><details><summary>Referências (históricas, até a 0.17.3)</summary><ul><li><a href="../usar-a-0-17/">Usar o SEELE até a 0.17.3 (histórico)</a></li><li><a href="../novidades-0-17/">A 0.17: o que mudou e a compatibilidade</a></li></ul></details></li><li><details open><summary>Referências (históricas, escritas para a 0.16)</summary><ul><li><a href="../inicio/" aria-current="page">O SEELE: instalar, começar, compartilhar a tela (0.16)</a></li><li><a href="../windows/">Windows (0.16)</a></li><li><a href="../homebrew/">Instalar pelo Homebrew (0.16)</a></li><li><a href="../versoes-lado-a-lado/">Versões lado a lado (0.16)</a></li><li><a href="../glossario/">Glossário</a></li><li><a href="../alcance-pela-internet/">Alcançar de fora (a linha 1)</a></li><li><a href="../ponto-de-encontro/">O ponto de encontro</a></li><li><a href="../atualizacao/">Assinatura e atualização (0.16)</a></li></ul></details></li></ul></nav></details></aside>
-<main id="conteudo" tabindex="-1" class="painel docs-artigo"><h1>O SEELE: instalar, começar, compartilhar a tela (0.16)</h1><aside class="painel aviso" aria-label="De onde vem esta página"><p><strong>HISTÓRICO.</strong> Registro de uma versão anterior. Confira a versão e a nota desta página antes de aplicar os passos à versão que você usa. Escrito para a 0.16 (08/10/2026). A 0.17 muda o transporte (WebRTC, Servidor 2.0) e os endereços; para o que mudou, veja «A 0.17».</p><details><summary>Fonte e revisão</summary><p class="docs-origem">SEELE/README.md · igual ao commit fec5e0c448b4 · sha256 da785281ddde</p></details></aside><p>&lt;img src=&quot;docs/imagens/marca-cartela.png&quot; alt=&quot;SEELE — dois nós e uma ligação&quot; width=&quot;440&quot;&gt;</p>
+<main id="conteudo" tabindex="-1">
+<a class="voltar" href="../"><span aria-hidden="true">←</span> Documentação</a>
+<div class="leitura">
+<article class="docs-artigo">
+  <span class="categoria">REFERÊNCIAS (HISTÓRICAS, ESCRITAS PARA A 0.16)</span>
+  <h1>O SEELE: instalar, começar, compartilhar a tela (0.16)</h1>
+  <aside class="painel aviso" aria-label="De onde vem esta página"><p><strong>HISTÓRICO.</strong> Registro de uma versão anterior. Confira a versão e a nota desta página antes de aplicar os passos à versão que você usa. Escrito para a 0.16 (08/10/2026). A 0.17 muda o transporte (WebRTC, Servidor 2.0) e os endereços; para o que mudou, veja «A 0.17».</p><details><summary>Fonte e revisão</summary><p class="docs-origem">SEELE/README.md · igual ao commit fec5e0c448b4 · sha256 da785281ddde</p></details></aside>
+<details class="sumario"><summary>Nesta página</summary><nav id="docs-sumario" aria-label="Nesta página"><a href="#como-e-por-dentro">Como é por dentro</a><a href="#a-interface">A interface</a><a href="#alcancar-de-fora">Alcançar de fora</a><a href="#instalar">Instalar</a><a href="#um-arquivo-tudo-dentro">Um arquivo, tudo dentro</a><a href="#so-o-servidor-numa-linha">Só o servidor, numa linha</a><a href="#comecar">Começar</a><a href="#fechar-o-servidor">Fechar o servidor</a><a href="#o-dono-do-servidor">O dono do servidor</a><a href="#compartilhar-a-tela">Compartilhar a tela</a><a href="#a-prova-que-veio-antes-do-codigo">A prova que veio antes do código</a><a href="#em-que-pe-esta">Em que pé está</a><a href="#o-repositorio">O repositório</a><a href="#licenca">Licença</a></nav></details>
+  <p>&lt;img src=&quot;docs/imagens/marca-cartela.png&quot; alt=&quot;SEELE — dois nós e uma ligação&quot; width=&quot;440&quot;&gt;</p>
 <p><strong>Voz e texto auto-hospedados. O servidor é seu.</strong></p>
 <p>Você sobe um servidor na sua máquina. Seus amigos conectam nele. Não existe serviço no meio e não existe cadastro em lugar nenhum: quem hospeda decide quem entra, e a conversa não passa por ninguém.</p>
 <p>Não é um clone de Discord com tema escuro. É a suposição oposta — e a estética vem daí: densidade de informação e hierarquia de console, não superfície amigável.</p>
 <p>A marca diz o sistema inteiro: <strong>dois nós e uma ligação.</strong> O cheio é quem hospeda, o vazio é quem chega, a diagonal é o enlace.</p>
 <p>---</p>
-<h3 id="como-e-por-dentro">Como é por dentro</h3>
+<h2 id="como-e-por-dentro" tabindex="-1">Como é por dentro</h2>
 <div class="codigo"><div class="codigo-topo"><span>text</span><button type="button" class="copiar botao">Copiar código</button></div><pre tabindex="0"><code>                        SEELE.app (desktop)
                                  │
                    ┌─────────────┘
@@ -43,9 +46,9 @@
                  seeled</code></pre></div>
 <p>Um <strong>servidor</strong> é uma instância: o banco dele, as contas dele, os canais dele. Dentro dele há <strong>salas de voz</strong> e <strong>canais de texto</strong>. Quem entra é uma <strong>pessoa</strong>, e a qualidade da conexão de cada uma aparece como <strong>sinal</strong> — um número de 0 a 100 sempre visível, que é a diferença de caráter em relação a um cliente de conversa comum.</p>
 <p><strong>A regra mais importante do projeto</strong> é que toda a lógica mora em <code>seele-core</code>, e as interfaces só traduzem evento em pixel e entrada em comando. Não é convenção: <code>cargo xtask check-deps</code> quebra o build se uma casca tentar enxergar o protocolo direto.</p>
-<div class="tabela" tabindex="0" role="region" aria-label="Tabela de referência"><table><thead><tr><th scope="col"></th><th scope="col"></th></tr></thead><tbody><tr><td>Transporte</td><td>QUIC (<code>quinn</code>), TLS 1.3 obrigatório, uma porta <strong>UDP</strong></td></tr><tr><td>Confiança</td><td>TOFU — o cliente fixa a chave no primeiro contato, modelo SSH</td></tr><tr><td>Voz</td><td>Opus 48 kHz mono, quadros de 20 ms, DTX, jitter buffer adaptativo</td></tr><tr><td>Identidade</td><td>par de chaves Ed25519, guardado em disco</td></tr><tr><td>Persistência</td><td>SQLite com migrações embutidas, no próprio binário</td></tr><tr><td>Alcance</td><td>rede local, IPv6, porta no roteador por UPnP, e furo de NAT</td></tr></tbody></table></div>
+<div class="tabela" tabindex="0" role="region" aria-label="Tabela 1"><table><thead><tr><th scope="col"></th><th scope="col"></th></tr></thead><tbody><tr><td>Transporte</td><td>QUIC (<code>quinn</code>), TLS 1.3 obrigatório, uma porta <strong>UDP</strong></td></tr><tr><td>Confiança</td><td>TOFU — o cliente fixa a chave no primeiro contato, modelo SSH</td></tr><tr><td>Voz</td><td>Opus 48 kHz mono, quadros de 20 ms, DTX, jitter buffer adaptativo</td></tr><tr><td>Identidade</td><td>par de chaves Ed25519, guardado em disco</td></tr><tr><td>Persistência</td><td>SQLite com migrações embutidas, no próprio binário</td></tr><tr><td>Alcance</td><td>rede local, IPv6, porta no roteador por UPnP, e furo de NAT</td></tr></tbody></table></div>
 <p>---</p>
-<h3 id="a-interface">A interface</h3>
+<h2 id="a-interface" tabindex="-1">A interface</h2>
 <p>Tauri sobre o mesmo núcleo, e é a única casca do produto — o cliente de terminal saiu no ADR 0039.</p>
 <p><strong>No celular, o SEELE ainda não roda.</strong> O caminho decidido é o navegador: uma página instalável na Tela de Início, sem app nativo e sem loja, que só entra em servidores e nunca hospeda (ADR 0057).</p>
 <p><strong>HOSPEDAR AQUI</strong> sobe um servidor dentro do próprio app e entra nele: quem só quer clicar nunca precisa abrir um terminal. Ele vive enquanto a janela estiver aberta, e o link de convite aparece no topo, pronto para copiar. Quem prefere um servidor que sobrevive à janela instala o <code>seeled</code> e o roda como daemon.</p>
@@ -59,9 +62,9 @@
 <p>Nenhuma informação é transmitida só por cor. O sinal vem sempre com o número ao lado, e o mudo tem marcador de texto além da cor — a regra está em <code>specs/06-clientes-gui.md</code> e vale em toda a superfície.</p>
 <p>Quando o enlace cai, a interface <strong>não fecha e não mostra um spinner</strong>: ela esmaece, conta cinco minutos, lista as tentativas de reconexão, e o histórico continua ali para leitura. Quem entrou num túnel volta para a mesma sala.</p>
 <p><strong>Capturas:</strong> as que estavam aqui eram retratos do cliente de terminal, gerados por um exemplo daquele crate. Saíram com ele. As da interface gráfica ainda não existem, e prometer imagem que não há é pior que não ter seção de imagem.</p>
-<h3 id="alcancar-de-fora">Alcançar de fora</h3>
+<h2 id="alcancar-de-fora" tabindex="-1">Alcançar de fora</h2>
 <p>Um servidor em casa está atrás de um roteador, e a internet não o alcança sozinha. O SEELE sobe uma escada de quatro degraus e põe <strong>todos</strong> os endereços que encontrar no convite — nunca só o melhor:</p>
-<div class="tabela" tabindex="0" role="region" aria-label="Tabela de referência"><table><thead><tr><th scope="col">degrau</th><th scope="col">como</th></tr></thead><tbody><tr><td>1</td><td>o endereço direto, quando a máquina já tem um IPv4 público</td></tr><tr><td>2</td><td>IPv6 nativo, quando as duas pontas o têm</td></tr><tr><td>3</td><td>uma porta pedida ao roteador por UPnP</td></tr><tr><td>4</td><td><strong>furo de NAT</strong>, com um ponto de encontro apresentando as duas pontas</td></tr></tbody></table></div>
+<div class="tabela" tabindex="0" role="region" aria-label="Tabela 2 · degrau / como"><table><thead><tr><th scope="col">degrau</th><th scope="col">como</th></tr></thead><tbody><tr><td>1</td><td>o endereço direto, quando a máquina já tem um IPv4 público</td></tr><tr><td>2</td><td>IPv6 nativo, quando as duas pontas o têm</td></tr><tr><td>3</td><td>uma porta pedida ao roteador por UPnP</td></tr><tr><td>4</td><td><strong>furo de NAT</strong>, com um ponto de encontro apresentando as duas pontas</td></tr></tbody></table></div>
 <p>O ponto de encontro não vê nada do que é dito: ele apresenta dois endereços um ao outro, e guarda em memória, no <strong>quarto</strong>, onde cada anfitrião disse morar — o servidor e a escuta de avisos, cada endereço valendo 60 segundos desde o último registro dele —, e quem volta pela lista pergunta ao quarto antes de tentar. O TLS vai de cada pessoa até o servidor de quem hospeda, e o ponto de encontro não está nele. Quem hospeda recebe a voz e o texto em claro, como diz a specs/08. Cada endereço da resposta tem a sua barreira:</p>
 <ul><li>o do <strong>servidor</strong> é conferido pela impressão digital, dentro do TLS, antes de</li></ul>
 <p>  qualquer convite ou senha sair;</p>
@@ -70,11 +73,11 @@
 <p><strong>O que sobra num servidor guardado</strong>, que continua no <code>SEELE-ENC/1</code> (o <code>SEELE-ENC/2</code>, o registro assinado do ADR 0062, é da sala pessoal): quem toma as duas marcas do anfitrião no quarto — os nomes, tirados da impressão digital, sob os quais o servidor e a escuta se registram —, ou só a da escuta saindo pelo mesmo IP público que ele, recebe pelo <code>LEVE</code> o IP, a porta e o instante de quem tenta chegar. O conteúdo, o convite, a senha e o apelido não saem: o TLS recusa o servidor errado. <code>seele-encontro</code> é o programa, e o <a href="../ponto-de-encontro/">`docs/ponto-de-encontro.md`</a> diz o que ele guarda, o que um ponto hostil consegue e quando as marcas ficam livres.</p>
 <p>O degrau 4 foi exercitado entre duas máquinas em redes diferentes — uma em casa atrás de CGNAT, outra numa rede móvel — e o convite passa a carregar o bilhete que abre o caminho. O ADR 0022 conta a escada inteira, e por que o degrau 5 (retransmitir pelo servidor) está fora de escopo por decisão.</p>
 <p>---</p>
-<h3 id="instalar">Instalar</h3>
-<h3 id="um-arquivo-tudo-dentro">Um arquivo, tudo dentro</h3>
+<h2 id="instalar" tabindex="-1">Instalar</h2>
+<h2 id="um-arquivo-tudo-dentro" tabindex="-1">Um arquivo, tudo dentro</h2>
 <p>Na aba <strong>Releases</strong>, um instalador por sistema: <code>.dmg</code> no macOS (Apple Silicon) e <code>.exe</code> no Windows. Cada um traz as duas coisas — o app gráfico e o <code>seeled</code> —, então quem instala não precisa decidir nada antes de entender a diferença. Linux e Mac Intel ainda não têm pacote: neles se compila do código, como está mais abaixo.</p>
 <p><strong>Nada é assinado.</strong> No macOS o sistema vai dizer que *não consegue verificar se o app contém malware*, e o botão que ele oferece é &quot;Mover para o Lixo&quot;. Não é detecção de nada: é a ausência de notarização, que exige conta paga da Apple. A saída é uma linha, <code>xattr -dr com.apple.quarantine /Applications/SEELE.app</code>, ou, depois da primeira tentativa de abrir, <strong>Ajustes do Sistema</strong> → <strong>Privacidade e Segurança</strong> → <strong>Abrir Mesmo Assim</strong> (*Open Anyway*), o caminho do macOS 15, que tirou o atalho do botão direito. No Windows o SmartScreen avisa e o caminho é <strong>Mais informações</strong> → <strong>Executar assim mesmo</strong>. As notas de release explicam cada caso.</p>
-<h3 id="so-o-servidor-numa-linha">Só o servidor, numa linha</h3>
+<h2 id="so-o-servidor-numa-linha" tabindex="-1">Só o servidor, numa linha</h2>
 <p><strong>macOS e Linux:</strong></p>
 <div class="codigo"><div class="codigo-topo"><span>sh</span><button type="button" class="copiar botao">Copiar código</button></div><pre tabindex="0"><code>curl -fsSL https://raw.githubusercontent.com/DATA-AND-DEV/SEELE/main/install.sh | sh</code></pre></div>
 <p><strong>Windows</strong>, num PowerShell:</p>
@@ -89,7 +92,7 @@ cargo build --release --bin seeled</code></pre></div>
 <div class="codigo"><div class="codigo-topo"><span>sh</span><button type="button" class="copiar botao">Copiar código</button></div><pre tabindex="0"><code>sudo ln -sf /Applications/SEELE.app/Contents/MacOS/seeled /usr/local/bin/</code></pre></div>
 <p>No Windows ele fica na pasta do programa e ainda não entra no <code>PATH</code> — ver <code>docs/pendencias.md</code>.</p>
 <p>---</p>
-<h3 id="comecar">Começar</h3>
+<h2 id="comecar" tabindex="-1">Começar</h2>
 <p>Numa máquina:</p>
 <div class="codigo"><div class="codigo-topo"><span>sh</span><button type="button" class="copiar botao">Copiar código</button></div><pre tabindex="0"><code>seeled 0.0.0.0:8383</code></pre></div>
 <p>Ele imprime o link para usar na outra máquina, com a impressão digital do certificado dentro:</p>
@@ -101,7 +104,7 @@ cargo build --release --bin seeled</code></pre></div>
 <p>  0.16, QUIC — também UDP). É o erro de firewall mais comum aqui, porque a   regra que se escreve de cabeça é sempre TCP.</p>
 <ul><li><strong>Fones dos dois lados.</strong> Não há cancelamento de eco, e sem fones haverá</li></ul>
 <p>  realimentação.</p>
-<h3 id="fechar-o-servidor">Fechar o servidor</h3>
+<h2 id="fechar-o-servidor" tabindex="-1">Fechar o servidor</h2>
 <p>Por padrão qualquer um que alcance a porta entra — o certo para rede local, e o <code>seeled</code> avisa em voz alta ao subir assim. Para fechar:</p>
 <div class="codigo"><div class="codigo-topo"><span>sh</span><button type="button" class="copiar botao">Copiar código</button></div><pre tabindex="0"><code>seeled convite rafa        # link de uso único, vale sete dias
 seeled senha &quot;a senha&quot;    # ou um segredo para o grupo todo</code></pre></div>
@@ -116,12 +119,12 @@ seeled senha &quot;a senha&quot;    # ou um segredo para o grupo todo</code></pr
 <p>  endereço que a pessoa não escolheu (o que o ponto de encontro devolveu, um   alternativo do convite), o link que discorda da chave fixada ali é   <strong>recusado</strong>, no aperto de mão e antes do <code>Hello</code>. O <code>192.168.0.7</code> de uma casa é   o de outra, e quem atende ali pode ser outro servidor (o adendo de 2026-09-29   ao ADR 0003). A frase da recusa diz o remédio: confirmar o link com quem o   mandou; para um servidor da lista, colar de novo o link dele, ou removê-lo da   lista.</p>
 <p>Do outro lado, a pessoa abre o SEELE, aperta <strong>CONECTAR</strong> e cola o link.</p>
 <p>A senha do servidor nunca viaja no link, e isso é decisão registrada: senha vale para sempre, convite gasto não vale nada.</p>
-<h3 id="o-dono-do-servidor">O dono do servidor</h3>
+<h2 id="o-dono-do-servidor" tabindex="-1">O dono do servidor</h2>
 <p>Desde a 0.17, <strong>quem entra primeiro não vira dono</strong> (ADR 0064). O dono é declarado pela máquina que hospeda, pela impressão da chave dele — a mesma que a portaria mostra:</p>
 <div class="codigo"><div class="codigo-topo"><span>sh</span><button type="button" class="copiar botao">Copiar código</button></div><pre tabindex="0"><code>seeled --proprietario 3cbcfb0212da738f…   # a impressão inteira, 64 hexadecimais</code></pre></div>
 <p>Sem a declaração, ninguém tem a autoridade de dono, e o <code>seeled</code> diz isso ao subir. A sala pessoal declara a pessoa dona dela.</p>
 <p>---</p>
-<h3 id="compartilhar-a-tela">Compartilhar a tela</h3>
+<h2 id="compartilhar-a-tela" tabindex="-1">Compartilhar a tela</h2>
 <p>Numa sala de voz, <strong>COMPARTILHAR</strong> — no rodapé, ou ao lado do palco vazio — abre a caixa que escolhe o que sai desta máquina e até onde ele sobe:</p>
 <ul><li><strong>o que mostrar</strong> — uma JANELA ou um MONITOR, cada um com o tamanho ao lado;</li><li><strong>RESOLUÇÃO</strong>, 540p, 720p ou 1080p, e <strong>QUADROS</strong>, 30 ou 60 por segundo. A</li></ul>
 <p>  caixa nasce em 720p a 60, e as duas trocas valem durante a transmissão, sem   parar e recomeçar;</p>
@@ -131,7 +134,7 @@ seeled senha &quot;a senha&quot;    # ou um segredo para o grupo todo</code></pr
 <p><strong>O vídeo é H.264.</strong> Quem transmite codifica pelo codificador do sistema — VideoToolbox no macOS, Media Foundation no Windows (ADR 0041) — e cai para o OpenH264, em software, quando ele recusa. O OpenH264 é o <strong>módulo do Cisco, baixado no primeiro uso</strong>: sem ele a caixa não compartilha, e pede para baixá-lo antes de qualquer outra escolha, dizendo tamanho e origem. O arquivo é conferido por SHA-256 e fica nesta máquina nas atualizações seguintes. Ele não vem no instalador por licença, e não por tamanho: a cobertura de patente do H.264 acompanha o binário que o Cisco distribui, e pô-lo dentro do nosso <code>.dmg</code> nos faria distribuidor sem ela. Há módulo publicado para o macOS em Apple Silicon e para o Windows x86-64; o Linux não compartilha tela, por decisão — o portal do sistema pediria <code>pipewire</code>, e o binário deixaria de ser autocontido. Tudo isso mora em <code>crates/seele-video</code>.</p>
 <p><strong>Quem leva a imagem até quem assiste é o servidor</strong>, como já faz com a voz. A <strong>MALHA</strong>, em CONFIGURAÇÕES, deixa a tela vir de outra pessoa: quem assiste recebe direto de um par, e o servidor reassume sozinho quando o par falha ou sai. São dois consentimentos, porque são duas perguntas — emprestar a sua subida é quanto da sua internet você gasta pelos outros; aceitar ser servido é aceitar que o seu endereço seja entregue a quem te serve. Sem escolher nada, você não participa, e a tela vem do servidor.</p>
 <p><strong>Entre duas máquinas Windows a tela não aparece.</strong> É regressão, e está aberta como pendência 33 em <code>docs/pendencias.md</code>: os quatro suspeitos foram eliminados por medida, e o que sobra exige sessão gráfica para investigar.</p>
-<h3 id="a-prova-que-veio-antes-do-codigo">A prova que veio antes do código</h3>
+<h2 id="a-prova-que-veio-antes-do-codigo" tabindex="-1">A prova que veio antes do código</h2>
 <p>O desenho está em <code>docs/superpowers/specs/2026-08-22-compartilhamento-de-tela-design.md</code>, e a prova em <code>spikes/tela-no-transporte/</code>. A pergunta que ela respondeu é a que mais importa: <strong>quando alguém compartilha a tela e a subida da casa não dá conta, o que sobra da voz?</strong> Um par QUIC inteiro num processo, com um cano de 2000 kbps no meio, carga com forma de vídeo e sem codec:</p>
 <div class="codigo"><div class="codigo-topo"><span>text</span><button type="button" class="copiar botao">Copiar código</button></div><pre tabindex="0"><code>cenário                        perda   p50 ms   p95 ms   vídeo kbps
 voz sozinha                    0.00%     21.7     22.9            0
@@ -147,7 +150,7 @@ teto em 60% do caminho         0.00%     23.1     78.9         1280
 <p>A regra de aceite da v1 é uma frase: <strong>a voz nunca cede à tela.</strong> Quem baixa resolução e quem para é o vídeo.</p>
 <p>O que ficava de fora da primeira versão está enumerado com motivo na spec — doze itens, entre eles câmera, gravação e controle remoto. Três entraram depois: os 60 quadros, por medida (ADR 0040), o codificador do sistema (ADR 0041) e o som da tela.</p>
 <p>---</p>
-<h3 id="em-que-pe-esta">Em que pé está</h3>
+<h2 id="em-que-pe-esta" tabindex="-1">Em que pé está</h2>
 <p><strong>2.703 testes automáticos passando</strong> (<code>cargo test --workspace</code>, medidos em 07/10/2026). O que eles cobrem:</p>
 <ul><li>dois clientes conversando por texto e voz sintética através do servidor</li><li>pipeline de áudio sob 5% de perda induzida, e soak de dez minutos em tempo</li></ul>
 <p>  simulado</p>
@@ -159,22 +162,45 @@ teto em 60% do caminho         0.00%     23.1     78.9         1280
 <p>Ainda <strong>não</strong> verificado: voz por microfone real entre duas máquinas, com as duas pessoas se ouvindo. É a última validação que falta, e <code>docs/teste-duas-maquinas.md</code> é o roteiro dela.</p>
 <p>O que está frouxo está em <code>docs/pendencias.md</code>, com nome e motivo.</p>
 <p>---</p>
-<h3 id="o-repositorio">O repositório</h3>
-<div class="tabela" tabindex="0" role="region" aria-label="Tabela de referência"><table><thead><tr><th scope="col">onde</th><th scope="col">o quê</th></tr></thead><tbody><tr><td><code>specs/</code></td><td>a fonte de verdade, escrita antes do código</td></tr><tr><td><code>api/</code></td><td>as versões congeladas da API de MODs, e o que muda em cada uma</td></tr><tr><td><code>crates/seele-proto</code></td><td>tipos do protocolo, serialização, versionamento</td></tr><tr><td><code>crates/seele-audio</code></td><td>codec, jitter buffer, mixer, deriva de clock, simulador de rede</td></tr><tr><td><code>crates/seele-video</code></td><td>o compartilhamento de tela: captura e codec H.264</td></tr><tr><td><code>crates/seele-core</code></td><td>o núcleo: sessão, estado, voz. Tudo que pensa</td></tr><tr><td><code>crates/seele-server</code></td><td><code>seeled</code>, o servidor</td></tr><tr><td><code>crates/seele-encontro</code></td><td>o ponto de encontro do furo de NAT</td></tr><tr><td><code>crates/seele-ffi</code></td><td>a superfície que as cascas gráficas falam</td></tr><tr><td><code>crates/seele-lancador</code></td><td>as versões lado a lado: resolver, instalar e iniciar outra versão (ADR 0046)</td></tr><tr><td><code>crates/seele-conformance</code></td><td>os testes que sobem cliente e servidor de verdade, os únicos que veem os dois lados</td></tr><tr><td><code>apps/seele-app</code></td><td>o cliente desktop, Tauri</td></tr><tr><td><code>apps/seele-instalador</code></td><td>o instalador do Windows (ADR 0043)</td></tr><tr><td><code>xtask</code></td><td>os guardas do repositório, como <code>cargo xtask check-deps</code> e <code>check-api</code></td></tr><tr><td><code>empacotar/</code></td><td>o que monta e publica uma versão, e as notas de cada uma</td></tr><tr><td><code>fuzz/</code></td><td>os alvos de fuzz do protocolo, com as sementes</td></tr><tr><td><code>tools/</code></td><td>a casca carregada num navegador, e os roteiros que a exercitam</td></tr><tr><td><code>design/marca/</code></td><td>a marca, e o gerador de todos os tamanhos dela</td></tr><tr><td><code>docs/adr/</code></td><td>por que cada decisão difícil foi tomada assim</td></tr><tr><td><code>docs/pendencias.md</code></td><td>o que está quebrado e ainda não foi consertado</td></tr><tr><td><code>docs/superpowers/</code></td><td>os planos e as especificações em andamento, a caminho da 1.0</td></tr><tr><td><code>spikes/</code></td><td>provas de conceito, com a pergunta e o número que a respondeu</td></tr></tbody></table></div>
+<h2 id="o-repositorio" tabindex="-1">O repositório</h2>
+<div class="tabela" tabindex="0" role="region" aria-label="Tabela 3 · onde / o quê"><table><thead><tr><th scope="col">onde</th><th scope="col">o quê</th></tr></thead><tbody><tr><td><code>specs/</code></td><td>a fonte de verdade, escrita antes do código</td></tr><tr><td><code>api/</code></td><td>as versões congeladas da API de MODs, e o que muda em cada uma</td></tr><tr><td><code>crates/seele-proto</code></td><td>tipos do protocolo, serialização, versionamento</td></tr><tr><td><code>crates/seele-audio</code></td><td>codec, jitter buffer, mixer, deriva de clock, simulador de rede</td></tr><tr><td><code>crates/seele-video</code></td><td>o compartilhamento de tela: captura e codec H.264</td></tr><tr><td><code>crates/seele-core</code></td><td>o núcleo: sessão, estado, voz. Tudo que pensa</td></tr><tr><td><code>crates/seele-server</code></td><td><code>seeled</code>, o servidor</td></tr><tr><td><code>crates/seele-encontro</code></td><td>o ponto de encontro do furo de NAT</td></tr><tr><td><code>crates/seele-ffi</code></td><td>a superfície que as cascas gráficas falam</td></tr><tr><td><code>crates/seele-lancador</code></td><td>as versões lado a lado: resolver, instalar e iniciar outra versão (ADR 0046)</td></tr><tr><td><code>crates/seele-conformance</code></td><td>os testes que sobem cliente e servidor de verdade, os únicos que veem os dois lados</td></tr><tr><td><code>apps/seele-app</code></td><td>o cliente desktop, Tauri</td></tr><tr><td><code>apps/seele-instalador</code></td><td>o instalador do Windows (ADR 0043)</td></tr><tr><td><code>xtask</code></td><td>os guardas do repositório, como <code>cargo xtask check-deps</code> e <code>check-api</code></td></tr><tr><td><code>empacotar/</code></td><td>o que monta e publica uma versão, e as notas de cada uma</td></tr><tr><td><code>fuzz/</code></td><td>os alvos de fuzz do protocolo, com as sementes</td></tr><tr><td><code>tools/</code></td><td>a casca carregada num navegador, e os roteiros que a exercitam</td></tr><tr><td><code>design/marca/</code></td><td>a marca, e o gerador de todos os tamanhos dela</td></tr><tr><td><code>docs/adr/</code></td><td>por que cada decisão difícil foi tomada assim</td></tr><tr><td><code>docs/pendencias.md</code></td><td>o que está quebrado e ainda não foi consertado</td></tr><tr><td><code>docs/superpowers/</code></td><td>os planos e as especificações em andamento, a caminho da 1.0</td></tr><tr><td><code>spikes/</code></td><td>provas de conceito, com a pergunta e o número que a respondeu</td></tr></tbody></table></div>
 <p>As ADRs são o melhor lugar para entender o projeto de verdade: cada uma diz o que foi decidido, o que foi descartado, e o que custa voltar atrás. O código as cita mais de mil vezes, e não por formalidade — quando um comentário explica por que uma linha é daquele jeito, a razão inteira está numa delas.</p>
 <p>---</p>
-<h3 id="licenca">Licença</h3>
+<h2 id="licenca" tabindex="-1">Licença</h2>
 <p>Ainda não definida, mas o que a segurava saiu do caminho.</p>
 <p>A interface carregava vocabulário e citações vindos de uma obra de terceiro, e definir direitos com isso dentro era o tipo de decisão que se toma errado. Uma avaliação de usabilidade mostrou que aquele vocabulário também cobrava um preço de quem chegava, e as duas razões apontaram para o mesmo lugar: os nomes passaram a ser o que as coisas são, e a marca passou a ser dois nós e uma ligação. O que saiu, de onde, e por quê está nos ADRs 0033, 0034 e 0035.</p>
-<p>Fica a estética inteira, que nunca foi o problema: mono, laranja sobre quase-preto, canto reto, sem sombra.</p></main><aside class="docs-sumario"><details open><summary>Nesta página</summary><nav id="docs-sumario" aria-label="Nesta página"></nav></details></aside>
+<p>Fica a estética inteira, que nunca foi o problema: mono, laranja sobre quase-preto, canto reto, sem sombra.</p>
+</article>
+<aside class="painel relacionados">
+  <div class="ferramentas" role="search">
+  <input type="search" id="docs-busca" aria-label="Buscar nos guias" placeholder="Buscar nos guias"
+         autocomplete="off" aria-controls="busca-resultados" aria-keyshortcuts="/">
+  <button type="button" id="limpar-busca" hidden>Limpar</button>
 </div>
-<footer class="proto-footer">
-<div class="proto-footgrid">
-<div><a class="proto-marca" href="https://get.seele.sh/" aria-label="SEELE, início"><svg class="marca-chama" viewBox="0 0 64 64" width="44" height="44" aria-hidden="true" focusable="false"><g transform="translate(32 32) scale(1.148) translate(-32 -33)"><path fill="#E0560F" d="M13.5 36C13 28 17.5 22 22 17c2.5-3 3.5-6 3-10 4.5 3 7 7.5 7.5 12C34 14 38 9.5 44 6c-1 5 0 9 2.5 13 3 4.5 5 10 4 17Z"/><ellipse fill="#E0560F" cx="32" cy="42" rx="20" ry="18"/><ellipse fill="#FFF8EF" cx="25.5" cy="43" rx="4.4" ry="5.2"/><circle fill="#1C1410" cx="25.8" cy="42.1" r="2.3"/><circle fill="#FFF8EF" cx="24.926" cy="41.134" r=".782"/><ellipse fill="#FFF8EF" cx="38.5" cy="43" rx="4.4" ry="5.2"/><circle fill="#1C1410" cx="38.8" cy="42.1" r="2.3"/><circle fill="#FFF8EF" cx="37.926" cy="41.134" r=".782"/></g></svg><span class="dupla-nome">SEE<span>LE</span></span></a><p>Voz, tela e mensagens em grupo.</p></div>
-<div><h2>Produto</h2><a href="https://get.seele.sh/downloads/">Downloads</a><a href="https://seele.sh/">SEELE no navegador</a><a href="https://get.seele.sh/planos/">Planos</a><a href="https://get.seele.sh/servidor-na-vps/">Servidor na VPS</a><a href="https://get.seele.sh/empresas/">Empresas</a></div><div><h2>Projeto</h2><a href="https://docs.seele.sh/">Documentação</a><a href="https://mods.seele.sh/">Catálogo de Mods</a><a href="https://get.seele.sh/premium/">Premium (em breve)</a><a href="https://get.seele.sh/#apoie">Apoie o SEELE</a><a href="https://get.seele.sh/video/seele-em-2min.mp4">Vídeo da versão anterior</a></div><div><h2>Ajuda</h2><a href="https://get.seele.sh/duvidas/">Dúvidas</a><a href="https://get.seele.sh/conta/">Conta</a><a href="https://get.seele.sh/privacidade/">Privacidade</a><a href="mailto:contact@seele.sh">Escreva para o SEELE</a></div>
+<p id="busca-status" role="status"></p>
+<nav id="busca-resultados" aria-label="Resultados da busca" hidden><ul></ul></nav>
+  <h2>Continue lendo</h2>
+  <a class="atalho" href="../windows/">Windows (0.16)<span aria-hidden="true">→</span></a><a class="atalho" href="../homebrew/">Instalar pelo Homebrew (0.16)<span aria-hidden="true">→</span></a><a class="atalho" href="../versoes-lado-a-lado/">Versões lado a lado (0.16)<span aria-hidden="true">→</span></a><a class="atalho" href="../glossario/">Glossário<span aria-hidden="true">→</span></a><a class="atalho" href="../alcance-pela-internet/">Alcançar de fora (a linha 1)<span aria-hidden="true">→</span></a><a class="atalho" href="../ponto-de-encontro/">O ponto de encontro<span aria-hidden="true">→</span></a><a class="atalho" href="../atualizacao/">Assinatura e atualização (0.16)<span aria-hidden="true">→</span></a><a class="atalho" href="../">Todos os guias<span aria-hidden="true">→</span></a>
+</aside>
 </div>
-<div class="proto-creditos"><span>SEELE 2.0 · AGPL-3.0-only</span></div>
+</main>
+<footer class="rodape">
+  <div class="distribuir">
+    <span>SEELE 2.0 · AGPL-3.0-only</span>
+    <nav class="linha" aria-label="Acessar o SEELE">
+      <a class="proto-conta" href="https://seele.sh/">Abrir no navegador</a>
+      <a href="https://get.seele.sh/downloads/">Baixar <span aria-hidden="true">↓</span></a>
+    </nav>
+  </div>
+  <div class="distribuir">
+    <details><summary>Mais sobre o SEELE</summary>
+      <nav class="institucional" aria-label="Links institucionais"><div><h2>Produto</h2><a href="https://get.seele.sh/downloads/">Downloads</a><a href="https://seele.sh/">SEELE no navegador</a><a href="https://get.seele.sh/planos/">Planos</a><a href="https://get.seele.sh/servidor-na-vps/">Servidor na VPS</a><a href="https://get.seele.sh/empresas/">Empresas</a></div><div><h2>Projeto</h2><a href="https://docs.seele.sh/">Documentação</a><a href="https://mods.seele.sh/">Catálogo de Mods</a><a href="https://get.seele.sh/premium/">Premium (em breve)</a><a href="https://get.seele.sh/#apoie">Apoie o SEELE</a><a href="https://get.seele.sh/video/seele-em-2min.mp4">Vídeo da versão anterior</a></div><div><h2>Ajuda</h2><a href="https://get.seele.sh/duvidas/">Dúvidas</a><a href="https://get.seele.sh/conta/">Conta</a><a href="https://get.seele.sh/privacidade/">Privacidade</a><a href="mailto:contact@seele.sh">Escreva para o SEELE</a></div></nav>
+      <a href="https://get.seele.sh/#recursos">Recursos do SEELE</a>
+    </details>
+
+  </div>
 </footer>
-<script type="module" src="../menu.js"></script><script type="module" src="../docs.js"></script>
+<script type="module" src="../menu.js"></script>
+<script type="module" src="../docs.js"></script>
 </body>
 </html>

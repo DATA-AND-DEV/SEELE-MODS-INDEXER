@@ -1,10 +1,6 @@
-// O menu do cabeçalho comum no celular (o mesmo do get.seele.sh): alterna .aberto, e Esc fecha
-// e devolve o foco ao botão. Arquivo próprio, e não <script> embutido, porque a CSP daqui só
-// aceita script-src 'self'.
-//
-// E a conta: o get.seele.sh escreve, ao entrar no painel, o cookie NÃO secreto
+// A conta: o get.seele.sh escreve, ao entrar no painel, o cookie NÃO secreto
 // `seele_logado=1` com `Domain=.seele.sh` (`src/conta/sessao.ts` do SEELE-SITE,
-// o `INDICADOR`), e o tira ao sair. Com ele, o «Abrir no navegador» do cabeçalho
+// o `INDICADOR`), e o tira ao sair. Com ele, o «Abrir no navegador» do rodapé
 // vira «Meu painel», como o cabeçalho do get faz. Ele não carrega e-mail nem
 // token, e forjá-lo só faz aparecer um link: o painel continua exigindo a sessão
 // de verdade, que mora no IndexedDB do get, fora do alcance daqui.
@@ -22,9 +18,9 @@ export function estaLogado(cookies) {
   });
 }
 
-/** Troca o link da conta do cabeçalho por «Meu painel» quando há o indicador. */
+/** Troca o link da conta do rodapé por «Meu painel» quando há o indicador. */
 export function mostrarAConta(doc) {
-  const conta = doc.querySelector('.proto-header .proto-conta');
+  const conta = doc.querySelector('.rodape .proto-conta');
   if (!conta || !estaLogado(doc.cookie)) return false;
   conta.href = PAINEL;
   conta.classList.add('proto-conta--logada');
@@ -41,25 +37,3 @@ export function mostrarAConta(doc) {
 }
 
 if (typeof document !== 'undefined') mostrarAConta(document);
-
-const botao = typeof document !== 'undefined' ? document.querySelector('.proto-menu') : null;
-const menu = typeof document !== 'undefined' ? document.getElementById('links-principais') : null;
-if (botao && menu) {
-  botao.addEventListener('click', () => {
-    const aberto = menu.classList.toggle('aberto');
-    botao.setAttribute('aria-expanded', String(aberto));
-  });
-  menu.addEventListener('click', (evento) => {
-    if (evento.target.closest('a')) {
-      menu.classList.remove('aberto');
-      botao.setAttribute('aria-expanded', 'false');
-    }
-  });
-  document.addEventListener('keydown', (evento) => {
-    if (evento.key === 'Escape' && menu.classList.contains('aberto')) {
-      menu.classList.remove('aberto');
-      botao.setAttribute('aria-expanded', 'false');
-      botao.focus();
-    }
-  });
-}

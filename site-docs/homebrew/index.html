@@ -3,36 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#14151b">
+<meta name="theme-color" content="#242F7B">
 <title>Instalar pelo Homebrew (0.16) · Documentação do SEELE</title>
+<script src="../tema.js"></script>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../fontes.css"><link rel="stylesheet" href="../casca.css"><link rel="stylesheet" href="../estilo.css"><link rel="stylesheet" href="../docs.css"><link rel="stylesheet" href="../visual.css"><link rel="stylesheet" href="../docs-visual.css"><link rel="stylesheet" href="../frequencia.css">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../visual.css">
+<link rel="stylesheet" href="../docs-visual.css">
 </head>
 <body>
-<a class="proto-pular pular" href="#conteudo">Pular para o conteúdo</a>
-<header class="proto-header" id="topo">
-<div class="proto-nav">
-<a class="proto-marca" href="https://get.seele.sh/" aria-label="SEELE, início"><svg class="marca-chama" viewBox="0 0 64 64" width="36" height="36" aria-hidden="true" focusable="false"><g transform="translate(32 32) scale(1.148) translate(-32 -33)"><path fill="#E0560F" d="M13.5 36C13 28 17.5 22 22 17c2.5-3 3.5-6 3-10 4.5 3 7 7.5 7.5 12C34 14 38 9.5 44 6c-1 5 0 9 2.5 13 3 4.5 5 10 4 17Z"/><ellipse fill="#E0560F" cx="32" cy="42" rx="20" ry="18"/><circle fill="#1C1410" cx="25.8" cy="42.1" r="4.1"/><circle fill="#1C1410" cx="38.8" cy="42.1" r="4.1"/></g></svg><span class="dupla-nome">SEE<span>LE</span></span></a>
-<button type="button" class="proto-menu" aria-expanded="false" aria-controls="links-principais">Menu</button>
-<nav id="links-principais" aria-label="Navegação principal"><a href="https://get.seele.sh/#recursos">Recursos</a><a href="https://get.seele.sh/planos/">Planos</a><a href="https://docs.seele.sh/" aria-current="page">Docs</a><a href="https://mods.seele.sh/">Mods</a><a href="https://get.seele.sh/duvidas/">Dúvidas</a></nav>
-<a class="proto-conta" href="https://seele.sh/">Abrir no navegador</a>
-<a class="proto-download" href="https://get.seele.sh/downloads/">Baixar <span aria-hidden="true">↓</span></a>
-</div>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header id="topo">
+  <a class="marca" href="https://get.seele.sh/" aria-label="SEELE, início"><svg class="marca-chama" viewBox="0 0 64 64" width="32" height="32" aria-hidden="true" focusable="false"><g transform="translate(32 32) scale(1.148) translate(-32 -33)"><path fill="#E0560F" d="M13.5 36C13 28 17.5 22 22 17c2.5-3 3.5-6 3-10 4.5 3 7 7.5 7.5 12C34 14 38 9.5 44 6c-1 5 0 9 2.5 13 3 4.5 5 10 4 17Z"/><ellipse fill="#E0560F" cx="32" cy="42" rx="20" ry="18"/><circle fill="#1C1410" cx="25.8" cy="42.1" r="4.1"/><circle fill="#1C1410" cx="38.8" cy="42.1" r="4.1"/></g></svg><span class="dupla-nome">SEE<span>LE</span></span></a>
+  <nav id="links-principais" aria-label="Navegação principal"><a href="https://docs.seele.sh/" aria-current="page">Documentação</a><a href="https://mods.seele.sh/#/catalogo">MODs</a><a href="https://docs.seele.sh/vinland/">Vinland</a></nav>
+  <button type="button" id="tema" hidden>☼ Claro</button>
 </header>
-<div class="docs">
-<aside class="docs-lateral">
-<label class="docs-busca" for="docs-busca">Buscar na documentação<span class="docs-campo"><input id="docs-busca" type="search" placeholder="Buscar…" autocomplete="off" aria-controls="busca-resultados"><kbd aria-hidden="true">/</kbd></span></label>
-<div id="busca-resultados" role="region" aria-label="Resultados da busca" hidden><p id="busca-status" role="status" aria-live="polite"></p><ul></ul></div>
-<details class="docs-menu" open><summary>Navegar na documentação</summary><nav class="docs-nav" aria-label="Documentação"><a href="../">Visão geral</a><div class="docs-tarefas"><span class="rotulo">Por tarefa</span><a href="../primeiros-passos/#instalar">Instalar o SEELE</a><a href="../primeiros-passos/#hospedar">Hospedar um servidor</a><a href="../primeiros-passos/#entrar-num-servidor">Entrar por convite</a><a href="../servidor-na-vps/">Servidor numa VPS</a><a href="../novidades-2-0/">O que mudou na 2.0</a><a href="../mods/">Criar um MOD</a></div><ul><li><span class="rotulo">Começar</span><ul><li><a href="../primeiros-passos/">Primeiros passos no SEELE 2.0</a></li><li><a href="../novidades-2-0-3/">O que mudou na 2.0.3</a></li><li><a href="../novidades-2-0/">O que mudou na 2.0</a></li></ul></li><li><span class="rotulo">Servidor sempre no ar</span><ul><li><a href="../servidor-na-vps/">Servidor cego numa VPS</a></li><li><a href="../vps-se-anuncia/">O servidor de VPS se anuncia no ponto (ADR 0079)</a></li><li><a href="../servidor-cego/">Como funciona o servidor cego (ADR 0076)</a></li></ul></li><li><span class="rotulo">Conexão, voz e vídeo</span><ul><li><a href="../nuvem/">A nuvem de voz e tela, opcional (ADR 0075)</a></li><li><a href="../webrtc/">A linha 2 fala WebRTC (ADR 0063)</a></li></ul></li><li><span class="rotulo">Identidade e permissões</span><ul><li><a href="../identidade/">A identidade é uma por máquina (ADR 0061)</a></li><li><a href="../codigo/">O código de uma pessoa (ADR 0060)</a></li><li><a href="../codigo-do-servidor/">O código e o nome seele:// de um servidor (ADR 0069)</a></li><li><a href="../registro-assinado/">O registro assinado no ponto de encontro (ADR 0062)</a></li><li><a href="../cargos/">Cargos e permissões (ADR 0064)</a></li></ul></li><li><span class="rotulo">MODs</span><ul><li><a href="../api-dos-mods/">A API dos MODs (contratos congelados)</a></li></ul></li><li><span class="rotulo">Arquitetura</span><ul><li><a href="../decisoes/">As decisões de arquitetura (índice dos ADRs)</a></li></ul></li><li><details><summary>Referências (históricas, 1.2)</summary><ul><li><a href="../primeiros-passos-1-2/">Primeiros passos no SEELE 1.2.0</a></li></ul></details></li><li><details><summary>Referências (históricas, 0.19)</summary><ul><li><a href="../usar-a-0-19/">Usar o SEELE 0.19</a></li><li><a href="../como-se-faz-um-mod/">Como se faz um MOD (por dentro)</a></li></ul></details></li><li><details><summary>Referências (históricas, 0.18)</summary><ul><li><a href="../usar-a-0-18/">Usar o SEELE 0.18 (histórico)</a></li></ul></details></li><li><details><summary>Referências (históricas, até a 0.17.3)</summary><ul><li><a href="../usar-a-0-17/">Usar o SEELE até a 0.17.3 (histórico)</a></li><li><a href="../novidades-0-17/">A 0.17: o que mudou e a compatibilidade</a></li></ul></details></li><li><details open><summary>Referências (históricas, escritas para a 0.16)</summary><ul><li><a href="../inicio/">O SEELE: instalar, começar, compartilhar a tela (0.16)</a></li><li><a href="../windows/">Windows (0.16)</a></li><li><a href="../homebrew/" aria-current="page">Instalar pelo Homebrew (0.16)</a></li><li><a href="../versoes-lado-a-lado/">Versões lado a lado (0.16)</a></li><li><a href="../glossario/">Glossário</a></li><li><a href="../alcance-pela-internet/">Alcançar de fora (a linha 1)</a></li><li><a href="../ponto-de-encontro/">O ponto de encontro</a></li><li><a href="../atualizacao/">Assinatura e atualização (0.16)</a></li></ul></details></li></ul></nav></details></aside>
-<main id="conteudo" tabindex="-1" class="painel docs-artigo"><h1>Instalar pelo Homebrew (0.16)</h1><aside class="painel aviso" aria-label="De onde vem esta página"><p><strong>HISTÓRICO.</strong> Registro de uma versão anterior. Confira a versão e a nota desta página antes de aplicar os passos à versão que você usa. Escrito antes da 0.17 (31/08/2026).</p><details><summary>Fonte e revisão</summary><p class="docs-origem">SEELE/docs/homebrew.md · igual ao commit 75f182408fe0 · sha256 933175c687cc</p></details></aside><h3 id="o-que-isto-resolve-e-o-que-nao-resolve">O que isto resolve, e o que não resolve</h3>
+<main id="conteudo" tabindex="-1">
+<a class="voltar" href="../"><span aria-hidden="true">←</span> Documentação</a>
+<div class="leitura">
+<article class="docs-artigo">
+  <span class="categoria">REFERÊNCIAS (HISTÓRICAS, ESCRITAS PARA A 0.16)</span>
+  <h1>Instalar pelo Homebrew (0.16)</h1>
+  <aside class="painel aviso" aria-label="De onde vem esta página"><p><strong>HISTÓRICO.</strong> Registro de uma versão anterior. Confira a versão e a nota desta página antes de aplicar os passos à versão que você usa. Escrito antes da 0.17 (31/08/2026).</p><details><summary>Fonte e revisão</summary><p class="docs-origem">SEELE/docs/homebrew.md · igual ao commit 75f182408fe0 · sha256 933175c687cc</p></details></aside>
+<details class="sumario"><summary>Nesta página</summary><nav id="docs-sumario" aria-label="Nesta página"><a href="#o-que-isto-resolve-e-o-que-nao-resolve">O que isto resolve, e o que não resolve</a><a href="#onde-a-formula-mora">Onde a fórmula mora</a><a href="#como-a-formula-e-gerada">Como a fórmula é gerada</a><a href="#a-versao-conferida">A versão, conferida</a><a href="#o-que-conferir-antes-do-primeiro-tap">O que conferir antes do primeiro tap</a></nav></details>
+  <h2 id="o-que-isto-resolve-e-o-que-nao-resolve" tabindex="-1">O que isto resolve, e o que não resolve</h2>
 <p><strong>Resolve o alerta do macOS para o <code>seeled</code>.</strong> Um binário instalado pelo <code>brew</code> não recebe o atributo <code>com.apple.quarantine</code> — é o navegador que o põe, e o <code>brew</code> não é navegador. Sem o atributo, o Gatekeeper não tem o que reclamar.</p>
 <p>Hoje o <code>install.sh</code> já contorna isso na unha, na linha 150:</p>
 <div class="codigo"><div class="codigo-topo"><span>sh</span><button type="button" class="copiar botao">Copiar código</button></div><pre tabindex="0"><code>xattr -d com.apple.quarantine &quot;$BIN/seeled&quot; 2&gt;/dev/null || true</code></pre></div>
 <p>Um contorno que funciona e que a pessoa tem de confiar que é inofensivo, num script que ela acabou de baixar da rede. Com a fórmula, ele deixa de ser necessário em vez de ser automatizado.</p>
 <p><strong>Não resolve o alerta do aplicativo gráfico.</strong> Um <code>cask</code> aplica quarentena por padrão, então o <code>.app</code> continuaria abrindo com aviso. Ali o conserto é <strong>notarização</strong> — Apple Developer Program, US$ 99/ano — e ela conserta *todos* os caminhos de instalação de uma vez, inclusive o download direto. Publicar um cask sem notarizar seria trocar um contorno por outro, com mais peças para manter.</p>
 <p><strong>Não substitui o <code>install.sh</code> no Linux nem no Windows.</strong> O Homebrew existe nos dois primeiros, e no Linux ele não traz vantagem de assinatura nenhuma — lá o problema que o <code>xattr</code> resolve não existe.</p>
-<h3 id="onde-a-formula-mora">Onde a fórmula mora</h3>
+<h2 id="onde-a-formula-mora" tabindex="-1">Onde a fórmula mora</h2>
 <p>Num <strong>tap</strong>, que é um repositório <code>homebrew-seele</code> da mesma organização:</p>
 <div class="codigo"><div class="codigo-topo"><span>texto</span><button type="button" class="copiar botao">Copiar código</button></div><pre tabindex="0"><code>DATA-AND-DEV/homebrew-seele
 └── Formula/
@@ -41,30 +44,53 @@
 <p>Quem instala:</p>
 <div class="codigo"><div class="codigo-topo"><span>sh</span><button type="button" class="copiar botao">Copiar código</button></div><pre tabindex="0"><code>brew tap DATA-AND-DEV/seele
 brew install seeled</code></pre></div>
-<h3 id="como-a-formula-e-gerada">Como a fórmula é gerada</h3>
+<h2 id="como-a-formula-e-gerada" tabindex="-1">Como a fórmula é gerada</h2>
 <p><strong>Ela não é escrita à mão.</strong> Uma fórmula carrega a versão e a soma SHA256 de cada pacote, e as três mudam a cada release. Escrita à mão, ela nasce certa e fica errada no release seguinte — e erra <strong>calada</strong>: o <code>brew install</code> baixa, confere a soma, e falha com uma mensagem sobre integridade que parece adulteração e é desatualização.</p>
 <div class="codigo"><div class="codigo-topo"><span>sh</span><button type="button" class="copiar botao">Copiar código</button></div><pre tabindex="0"><code>empacotar/publicar.sh 0.7.0          # monta entrega/ e gera SHA256SUMS
 empacotar/homebrew.sh  0.7.0 &gt; seeled.rb</code></pre></div>
 <p>O <code>homebrew.sh</code> lê <code>entrega/SHA256SUMS</code>, que o <code>publicar.sh</code> acabou de gerar, e emite a fórmula. Um pacote que não foi montado — o <code>publicar.sh</code> aceita <code>--pular</code> — simplesmente não ganha bloco, o que é o estado certo para um release sem macOS.</p>
 <p>O passo que falta automatizar é o commit no tap. Ele não está no <code>publicar.sh</code> de propósito: escrever num segundo repositório a partir de um script de release é o tipo de coisa que se faz com credencial de escrita ampla, e a decisão de dar essa credencial ao release é de quem hospeda o projeto, não deste documento.</p>
-<h3 id="a-versao-conferida">A versão, conferida</h3>
+<h2 id="a-versao-conferida" tabindex="-1">A versão, conferida</h2>
 <p>O <code>test do</code> da fórmula roda <code>seeled --versao</code> e compara com a versão que a fórmula declara. É o que a instalação promete: <strong>este</strong> binário, e não outro — um pacote da arquitetura errada não chega a executar, e um montado do commit errado responde um número que não bate.</p>
 <p>Isso só passou a ser possível quando a pendência 30 fechou. Antes, o <code>seeled</code> não tinha <code>--versao</code> e o teste se contentava com <code>--ajuda</code>, que prova que o binário roda e não prova qual build é.</p>
-<h3 id="o-que-conferir-antes-do-primeiro-tap">O que conferir antes do primeiro tap</h3>
+<h2 id="o-que-conferir-antes-do-primeiro-tap" tabindex="-1">O que conferir antes do primeiro tap</h2>
 <ul><li><code>brew install --build-from-source</code> <strong>não</strong> vai funcionar: a fórmula instala um</li></ul>
 <p>  binário pronto, e compilar o <code>seeled</code> da fonte arrasta <code>libopus</code> e o resto. Se   alguém quiser build da fonte, é <code>cargo build --release --bin seeled</code>, que o   próprio <code>install.sh</code> sugere quando a plataforma não tem pacote;</p>
 <ul><li><code>brew audit --strict</code> reclama de <code>license :cannot_represent</code>. É verdade e é</li></ul>
 <p>  proposital: a licença do projeto ainda não foi definida (ver o README), e   declarar uma que não foi decidida seria pior que declarar que não se sabe;</p>
 <ul><li>o tap precisa do diretório <code>Formula/</code>. Um <code>.rb</code> na raiz funciona em versões</li></ul>
-<p>  antigas do Homebrew e não é mais o caminho documentado.</p></main><aside class="docs-sumario"><details open><summary>Nesta página</summary><nav id="docs-sumario" aria-label="Nesta página"></nav></details></aside>
+<p>  antigas do Homebrew e não é mais o caminho documentado.</p>
+</article>
+<aside class="painel relacionados">
+  <div class="ferramentas" role="search">
+  <input type="search" id="docs-busca" aria-label="Buscar nos guias" placeholder="Buscar nos guias"
+         autocomplete="off" aria-controls="busca-resultados" aria-keyshortcuts="/">
+  <button type="button" id="limpar-busca" hidden>Limpar</button>
 </div>
-<footer class="proto-footer">
-<div class="proto-footgrid">
-<div><a class="proto-marca" href="https://get.seele.sh/" aria-label="SEELE, início"><svg class="marca-chama" viewBox="0 0 64 64" width="44" height="44" aria-hidden="true" focusable="false"><g transform="translate(32 32) scale(1.148) translate(-32 -33)"><path fill="#E0560F" d="M13.5 36C13 28 17.5 22 22 17c2.5-3 3.5-6 3-10 4.5 3 7 7.5 7.5 12C34 14 38 9.5 44 6c-1 5 0 9 2.5 13 3 4.5 5 10 4 17Z"/><ellipse fill="#E0560F" cx="32" cy="42" rx="20" ry="18"/><ellipse fill="#FFF8EF" cx="25.5" cy="43" rx="4.4" ry="5.2"/><circle fill="#1C1410" cx="25.8" cy="42.1" r="2.3"/><circle fill="#FFF8EF" cx="24.926" cy="41.134" r=".782"/><ellipse fill="#FFF8EF" cx="38.5" cy="43" rx="4.4" ry="5.2"/><circle fill="#1C1410" cx="38.8" cy="42.1" r="2.3"/><circle fill="#FFF8EF" cx="37.926" cy="41.134" r=".782"/></g></svg><span class="dupla-nome">SEE<span>LE</span></span></a><p>Voz, tela e mensagens em grupo.</p></div>
-<div><h2>Produto</h2><a href="https://get.seele.sh/downloads/">Downloads</a><a href="https://seele.sh/">SEELE no navegador</a><a href="https://get.seele.sh/planos/">Planos</a><a href="https://get.seele.sh/servidor-na-vps/">Servidor na VPS</a><a href="https://get.seele.sh/empresas/">Empresas</a></div><div><h2>Projeto</h2><a href="https://docs.seele.sh/">Documentação</a><a href="https://mods.seele.sh/">Catálogo de Mods</a><a href="https://get.seele.sh/premium/">Premium (em breve)</a><a href="https://get.seele.sh/#apoie">Apoie o SEELE</a><a href="https://get.seele.sh/video/seele-em-2min.mp4">Vídeo da versão anterior</a></div><div><h2>Ajuda</h2><a href="https://get.seele.sh/duvidas/">Dúvidas</a><a href="https://get.seele.sh/conta/">Conta</a><a href="https://get.seele.sh/privacidade/">Privacidade</a><a href="mailto:contact@seele.sh">Escreva para o SEELE</a></div>
+<p id="busca-status" role="status"></p>
+<nav id="busca-resultados" aria-label="Resultados da busca" hidden><ul></ul></nav>
+  <h2>Continue lendo</h2>
+  <a class="atalho" href="../inicio/">O SEELE: instalar, começar, compartilhar a tela (0.16)<span aria-hidden="true">→</span></a><a class="atalho" href="../windows/">Windows (0.16)<span aria-hidden="true">→</span></a><a class="atalho" href="../versoes-lado-a-lado/">Versões lado a lado (0.16)<span aria-hidden="true">→</span></a><a class="atalho" href="../glossario/">Glossário<span aria-hidden="true">→</span></a><a class="atalho" href="../alcance-pela-internet/">Alcançar de fora (a linha 1)<span aria-hidden="true">→</span></a><a class="atalho" href="../ponto-de-encontro/">O ponto de encontro<span aria-hidden="true">→</span></a><a class="atalho" href="../atualizacao/">Assinatura e atualização (0.16)<span aria-hidden="true">→</span></a><a class="atalho" href="../">Todos os guias<span aria-hidden="true">→</span></a>
+</aside>
 </div>
-<div class="proto-creditos"><span>SEELE 2.0 · AGPL-3.0-only</span></div>
+</main>
+<footer class="rodape">
+  <div class="distribuir">
+    <span>SEELE 2.0 · AGPL-3.0-only</span>
+    <nav class="linha" aria-label="Acessar o SEELE">
+      <a class="proto-conta" href="https://seele.sh/">Abrir no navegador</a>
+      <a href="https://get.seele.sh/downloads/">Baixar <span aria-hidden="true">↓</span></a>
+    </nav>
+  </div>
+  <div class="distribuir">
+    <details><summary>Mais sobre o SEELE</summary>
+      <nav class="institucional" aria-label="Links institucionais"><div><h2>Produto</h2><a href="https://get.seele.sh/downloads/">Downloads</a><a href="https://seele.sh/">SEELE no navegador</a><a href="https://get.seele.sh/planos/">Planos</a><a href="https://get.seele.sh/servidor-na-vps/">Servidor na VPS</a><a href="https://get.seele.sh/empresas/">Empresas</a></div><div><h2>Projeto</h2><a href="https://docs.seele.sh/">Documentação</a><a href="https://mods.seele.sh/">Catálogo de Mods</a><a href="https://get.seele.sh/premium/">Premium (em breve)</a><a href="https://get.seele.sh/#apoie">Apoie o SEELE</a><a href="https://get.seele.sh/video/seele-em-2min.mp4">Vídeo da versão anterior</a></div><div><h2>Ajuda</h2><a href="https://get.seele.sh/duvidas/">Dúvidas</a><a href="https://get.seele.sh/conta/">Conta</a><a href="https://get.seele.sh/privacidade/">Privacidade</a><a href="mailto:contact@seele.sh">Escreva para o SEELE</a></div></nav>
+      <a href="https://get.seele.sh/#recursos">Recursos do SEELE</a>
+    </details>
+
+  </div>
 </footer>
-<script type="module" src="../menu.js"></script><script type="module" src="../docs.js"></script>
+<script type="module" src="../menu.js"></script>
+<script type="module" src="../docs.js"></script>
 </body>
 </html>

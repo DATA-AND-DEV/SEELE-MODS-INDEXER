@@ -3,32 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#14151b">
+<meta name="theme-color" content="#242F7B">
 <title>A identidade é uma por máquina (ADR 0061) · Documentação do SEELE</title>
+<script src="../tema.js"></script>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../fontes.css"><link rel="stylesheet" href="../casca.css"><link rel="stylesheet" href="../estilo.css"><link rel="stylesheet" href="../docs.css"><link rel="stylesheet" href="../visual.css"><link rel="stylesheet" href="../docs-visual.css"><link rel="stylesheet" href="../frequencia.css">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../visual.css">
+<link rel="stylesheet" href="../docs-visual.css">
 </head>
 <body>
-<a class="proto-pular pular" href="#conteudo">Pular para o conteúdo</a>
-<header class="proto-header" id="topo">
-<div class="proto-nav">
-<a class="proto-marca" href="https://get.seele.sh/" aria-label="SEELE, início"><svg class="marca-chama" viewBox="0 0 64 64" width="36" height="36" aria-hidden="true" focusable="false"><g transform="translate(32 32) scale(1.148) translate(-32 -33)"><path fill="#E0560F" d="M13.5 36C13 28 17.5 22 22 17c2.5-3 3.5-6 3-10 4.5 3 7 7.5 7.5 12C34 14 38 9.5 44 6c-1 5 0 9 2.5 13 3 4.5 5 10 4 17Z"/><ellipse fill="#E0560F" cx="32" cy="42" rx="20" ry="18"/><circle fill="#1C1410" cx="25.8" cy="42.1" r="4.1"/><circle fill="#1C1410" cx="38.8" cy="42.1" r="4.1"/></g></svg><span class="dupla-nome">SEE<span>LE</span></span></a>
-<button type="button" class="proto-menu" aria-expanded="false" aria-controls="links-principais">Menu</button>
-<nav id="links-principais" aria-label="Navegação principal"><a href="https://get.seele.sh/#recursos">Recursos</a><a href="https://get.seele.sh/planos/">Planos</a><a href="https://docs.seele.sh/" aria-current="page">Docs</a><a href="https://mods.seele.sh/">Mods</a><a href="https://get.seele.sh/duvidas/">Dúvidas</a></nav>
-<a class="proto-conta" href="https://seele.sh/">Abrir no navegador</a>
-<a class="proto-download" href="https://get.seele.sh/downloads/">Baixar <span aria-hidden="true">↓</span></a>
-</div>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header id="topo">
+  <a class="marca" href="https://get.seele.sh/" aria-label="SEELE, início"><svg class="marca-chama" viewBox="0 0 64 64" width="32" height="32" aria-hidden="true" focusable="false"><g transform="translate(32 32) scale(1.148) translate(-32 -33)"><path fill="#E0560F" d="M13.5 36C13 28 17.5 22 22 17c2.5-3 3.5-6 3-10 4.5 3 7 7.5 7.5 12C34 14 38 9.5 44 6c-1 5 0 9 2.5 13 3 4.5 5 10 4 17Z"/><ellipse fill="#E0560F" cx="32" cy="42" rx="20" ry="18"/><circle fill="#1C1410" cx="25.8" cy="42.1" r="4.1"/><circle fill="#1C1410" cx="38.8" cy="42.1" r="4.1"/></g></svg><span class="dupla-nome">SEE<span>LE</span></span></a>
+  <nav id="links-principais" aria-label="Navegação principal"><a href="https://docs.seele.sh/" aria-current="page">Documentação</a><a href="https://mods.seele.sh/#/catalogo">MODs</a><a href="https://docs.seele.sh/vinland/">Vinland</a></nav>
+  <button type="button" id="tema" hidden>☼ Claro</button>
 </header>
-<div class="docs">
-<aside class="docs-lateral">
-<label class="docs-busca" for="docs-busca">Buscar na documentação<span class="docs-campo"><input id="docs-busca" type="search" placeholder="Buscar…" autocomplete="off" aria-controls="busca-resultados"><kbd aria-hidden="true">/</kbd></span></label>
-<div id="busca-resultados" role="region" aria-label="Resultados da busca" hidden><p id="busca-status" role="status" aria-live="polite"></p><ul></ul></div>
-<details class="docs-menu" open><summary>Navegar na documentação</summary><nav class="docs-nav" aria-label="Documentação"><a href="../">Visão geral</a><div class="docs-tarefas"><span class="rotulo">Por tarefa</span><a href="../primeiros-passos/#instalar">Instalar o SEELE</a><a href="../primeiros-passos/#hospedar">Hospedar um servidor</a><a href="../primeiros-passos/#entrar-num-servidor">Entrar por convite</a><a href="../servidor-na-vps/">Servidor numa VPS</a><a href="../novidades-2-0/">O que mudou na 2.0</a><a href="../mods/">Criar um MOD</a></div><ul><li><span class="rotulo">Começar</span><ul><li><a href="../primeiros-passos/">Primeiros passos no SEELE 2.0</a></li><li><a href="../novidades-2-0-3/">O que mudou na 2.0.3</a></li><li><a href="../novidades-2-0/">O que mudou na 2.0</a></li></ul></li><li><span class="rotulo">Servidor sempre no ar</span><ul><li><a href="../servidor-na-vps/">Servidor cego numa VPS</a></li><li><a href="../vps-se-anuncia/">O servidor de VPS se anuncia no ponto (ADR 0079)</a></li><li><a href="../servidor-cego/">Como funciona o servidor cego (ADR 0076)</a></li></ul></li><li><span class="rotulo">Conexão, voz e vídeo</span><ul><li><a href="../nuvem/">A nuvem de voz e tela, opcional (ADR 0075)</a></li><li><a href="../webrtc/">A linha 2 fala WebRTC (ADR 0063)</a></li></ul></li><li><span class="rotulo">Identidade e permissões</span><ul><li><a href="../identidade/" aria-current="page">A identidade é uma por máquina (ADR 0061)</a></li><li><a href="../codigo/">O código de uma pessoa (ADR 0060)</a></li><li><a href="../codigo-do-servidor/">O código e o nome seele:// de um servidor (ADR 0069)</a></li><li><a href="../registro-assinado/">O registro assinado no ponto de encontro (ADR 0062)</a></li><li><a href="../cargos/">Cargos e permissões (ADR 0064)</a></li></ul></li><li><span class="rotulo">MODs</span><ul><li><a href="../api-dos-mods/">A API dos MODs (contratos congelados)</a></li></ul></li><li><span class="rotulo">Arquitetura</span><ul><li><a href="../decisoes/">As decisões de arquitetura (índice dos ADRs)</a></li></ul></li><li><details><summary>Referências (históricas, 1.2)</summary><ul><li><a href="../primeiros-passos-1-2/">Primeiros passos no SEELE 1.2.0</a></li></ul></details></li><li><details><summary>Referências (históricas, 0.19)</summary><ul><li><a href="../usar-a-0-19/">Usar o SEELE 0.19</a></li><li><a href="../como-se-faz-um-mod/">Como se faz um MOD (por dentro)</a></li></ul></details></li><li><details><summary>Referências (históricas, 0.18)</summary><ul><li><a href="../usar-a-0-18/">Usar o SEELE 0.18 (histórico)</a></li></ul></details></li><li><details><summary>Referências (históricas, até a 0.17.3)</summary><ul><li><a href="../usar-a-0-17/">Usar o SEELE até a 0.17.3 (histórico)</a></li><li><a href="../novidades-0-17/">A 0.17: o que mudou e a compatibilidade</a></li></ul></details></li><li><details><summary>Referências (históricas, escritas para a 0.16)</summary><ul><li><a href="../inicio/">O SEELE: instalar, começar, compartilhar a tela (0.16)</a></li><li><a href="../windows/">Windows (0.16)</a></li><li><a href="../homebrew/">Instalar pelo Homebrew (0.16)</a></li><li><a href="../versoes-lado-a-lado/">Versões lado a lado (0.16)</a></li><li><a href="../glossario/">Glossário</a></li><li><a href="../alcance-pela-internet/">Alcançar de fora (a linha 1)</a></li><li><a href="../ponto-de-encontro/">O ponto de encontro</a></li><li><a href="../atualizacao/">Assinatura e atualização (0.16)</a></li></ul></details></li></ul></nav></details></aside>
-<main id="conteudo" tabindex="-1" class="painel docs-artigo"><h1>A identidade é uma por máquina (ADR 0061)</h1><aside class="painel aviso" aria-label="De onde vem esta página"><p><strong>DECISÃO ACEITA.</strong> Registro da decisão de arquitetura e das suas emendas. Decisão aceita (08/10/2026).</p><details><summary>Fonte e revisão</summary><p class="docs-origem">SEELE/docs/adr/0061-a-identidade-e-uma-por-maquina.md · igual ao commit 5f84b7708a87 · sha256 5500225c26f4</p></details></aside><p>Status: <strong>aceito</strong>. Decidido por quem responde pelo projeto em 2026-10-08, em dois tempos:</p>
+<main id="conteudo" tabindex="-1">
+<a class="voltar" href="../"><span aria-hidden="true">←</span> Documentação</a>
+<div class="leitura">
+<article class="docs-artigo">
+  <span class="categoria">IDENTIDADE E PERMISSÕES</span>
+  <h1>A identidade é uma por máquina (ADR 0061)</h1>
+  <aside class="painel aviso" aria-label="De onde vem esta página"><p><strong>DECISÃO ACEITA.</strong> Registro da decisão de arquitetura e das suas emendas. Decisão aceita (08/10/2026).</p><details><summary>Fonte e revisão</summary><p class="docs-origem">SEELE/docs/adr/0061-a-identidade-e-uma-por-maquina.md · igual ao commit 5f84b7708a87 · sha256 5500225c26f4</p></details></aside>
+<details class="sumario"><summary>Nesta página</summary><nav id="docs-sumario" aria-label="Nesta página"><a href="#contexto">Contexto</a><a href="#decisao">Decisão</a><a href="#o-contrato-da-variavel">O contrato da variável</a><a href="#a-condicao-a-0-15-2-so-assina-desafios-de-exatamente-32-bytes">A condição: a 0.15.2 só assina desafios de exatamente 32 bytes</a><a href="#alternativas">Alternativas</a><a href="#consequencias">Consequências</a><a href="#custo-de-reverter">Custo de reverter</a></nav></details>
+  <p>Status: <strong>aceito</strong>. Decidido por quem responde pelo projeto em 2026-10-08, em dois tempos:</p>
 <ul><li>a direção: a identidade é uma por máquina, e os dados são por linha;</li><li>a linha legada: a opção (a), e a regra dos 32 bytes.</li></ul>
 <p>A regra é <strong>condição</strong>: a 0.15.2 não sai sem ela. Data: 2026-10-08 Sobre o spec-mestre da 0.16 (<code>docs/superpowers/specs/2026-10-08-0.16-design.md</code>, §1, «O que a atualização para a 0.16 precisa fazer na primeira abertura»), e a spec da sala pessoal («Uma chave para todas as versões»). <strong>Emenda o ADR 0017 e o ADR 0046.</strong></p>
-<h3 id="contexto">Contexto</h3>
+<h2 id="contexto" tabindex="-1">Contexto</h2>
 <p>O ADR 0017 pôs a identidade em <code>$SEELE_HOME</code>, ou em <code>$XDG_CONFIG_HOME/seele</code>, ou em <code>~/.config/seele</code>. A identidade é uma por pasta de dados, e o <code>$SEELE_HOME</code> vem primeiro de propósito: é ele que deixa duas pessoas numa máquina, e os testes das duas pontas de uma conversa dependem disso.</p>
 <p>O ADR 0046, com a emenda das duas numerações, deu <strong>uma pasta de dados por linha</strong> de servidor (<code>dados/servidor-0.15</code>). O launcher abre cada versão com o <code>$SEELE_HOME</code> apontando para a pasta da linha dela. A primeira abertura da 0.16 <strong>copia</strong> a identidade junto com os dados da 0.15, para que a pessoa seja a mesma nas duas linhas.</p>
 <p>Isso não basta para a sala pessoal, por dois motivos:</p>
@@ -36,7 +39,7 @@
 <p>  existir ganha uma chave nova, e a pessoa aparece como outra nos servidores   dela (spec-mestre, §1).</p>
 <ul><li><strong>O código é a chave</strong> (ADR 0060). Uma identidade por pasta faria o código</li></ul>
 <p>  mudar com a versão aberta. Um número de telefone que muda quando se troca de   versão não é um número de telefone.</p>
-<h3 id="decisao">Decisão</h3>
+<h2 id="decisao" tabindex="-1">Decisão</h2>
 <ol><li><strong>A identidade é lida de uma pasta da identidade.</strong> A ordem é:</li></ol>
 <p>   <code>$SEELE_IDENTIDADE</code>, e então a do ADR 0017 (<code>$SEELE_HOME</code>,    <code>$XDG_CONFIG_HOME/seele</code>, <code>~/.config/seele</code>).</p>
 <ol><li><strong>O launcher sempre põe <code>$SEELE_IDENTIDADE</code></strong> na pasta principal desta</li></ol>
@@ -47,7 +50,7 @@
 <p>   pino diz «este servidor é o mesmo de ontem», e os servidores de uma linha só    aparecem nela. Os pinos <code>@CÓDIGO</code> só existem na linha 1.</p>
 <ol><li><strong>A linha legada também lê <code>$SEELE_IDENTIDADE</code>, e as cópias acabam.</strong> É a</li></ol>
 <p>   opção (a) do dono: «uma por máquina» é literal, e há um arquivo só. A 0.15.2    aprende a variável, e a primeira abertura da 0.16 deixa de copiar a    <code>identity.key</code> para <code>dados/servidor-0.15</code>. O resto da cópia dos dados fica    como está.</p>
-<h3 id="o-contrato-da-variavel">O contrato da variável</h3>
+<h2 id="o-contrato-da-variavel" tabindex="-1">O contrato da variável</h2>
 <p>É o que a 0.15.2, a 0.16 e o launcher seguem, e ele não muda depois de publicado.</p>
 <ul><li><strong>O nome:</strong> <code>SEELE_IDENTIDADE</code>.</li><li><strong>O valor:</strong> o caminho absoluto de uma <strong>pasta</strong>, e não do arquivo. A chave é</li></ul>
 <p>  <code>&lt;pasta&gt;/identity.key</code>, no formato do ADR 0017: 32 bytes crus, em modo <code>0600</code>,   criada nesse modo, e reportada, nunca substituída, se estiver corrompida.</p>
@@ -60,7 +63,7 @@
 <p>  Assim, uma versão aberta por outra versão continua apontando para o mesmo   arquivo.</p>
 <ul><li><strong>Onde se lê, hoje.</strong> Na <code>linha/0.15</code> e na 0.16, a <code>identity.key</code> é lida em</li></ul>
 <p>  produção em dois lugares, os dois em <code>crates/seele-ffi/src/lib.rs</code>:   <code>impressao_desta_maquina</code> e o <code>connect</code>. Os dois passam a pedir a pasta da   identidade.</p>
-<h3 id="a-condicao-a-0-15-2-so-assina-desafios-de-exatamente-32-bytes">A condição: a 0.15.2 só assina desafios de exatamente 32 bytes</h3>
+<h2 id="a-condicao-a-0-15-2-so-assina-desafios-de-exatamente-32-bytes" tabindex="-1">A condição: a 0.15.2 só assina desafios de exatamente 32 bytes</h2>
 <p>A linha legada assina com a mesma chave que a linha 1, e isso abria dois ataques:</p>
 <ul><li><strong>O que o cliente da 0.15 assina.</strong> O nonce cru que o servidor mandar, de até</li></ul>
 <p>  256 bytes (<code>linha/0.15:crates/seele-core/src/client.rs</code>, <code>signing_key.sign(&amp;nonce)</code>;   <code>MAX_PROOF_LEN = 256</code>). É o oráculo que o S2 fechou na linha 1.</p>
@@ -71,7 +74,7 @@
 <p><strong>A medida, decidida:</strong> todo servidor 0.15 manda exatamente 32 bytes (<code>NONCE_LEN = 32</code>, <code>linha/0.15:crates/seele-server/src/session.rs</code>). A 0.15.2 <strong>só assina desafios de exatamente 32 bytes</strong>, e continua falando com todo servidor 0.15 de verdade. Nenhum domínio que a chave assina na linha 1 cabe em 32 bytes:</p>
 <ul><li>a prova do S2 tem 89;</li><li>o CertificateVerify tem 130 ou 146;</li><li>um <code>TBSCertificate</code> tem centenas;</li><li>o <code>MORO2</code> leva o rótulo de 17 bytes e a chave de 32, e já passa de 32 antes dos outros campos.</li></ul>
 <p>Quem escreve é a frente do launcher, dona da <code>linha/0.15</code>, com o teste e a prova por reversão. <strong>A 0.15.2 não sai sem ela.</strong></p>
-<h3 id="alternativas">Alternativas</h3>
+<h2 id="alternativas" tabindex="-1">Alternativas</h2>
 <ol><li>**A opção (b): a 0.15.2 fica como está, e o launcher planta a identidade da</li></ol>
 <p>   máquina em <code>dados/servidor-0.15</code>, sem nunca sobrescrever uma diferente.**    Recusada pelo dono em favor da (a). Duas cópias da mesma chave são duas    coisas que podem divergir, e a tela teria de explicar uma divergência que um    arquivo só não tem como produzir.</p>
 <ol><li><strong>Uma chave por linha, sem cópia.</strong> A pessoa seria outra em cada linha: o</li></ol>
@@ -80,21 +83,44 @@
 <p>   antes de atualizar, e erra em quem abre uma linha antes da cópia. Ela também    não resolve a próxima linha: quando houver um Servidor 2.0, a linha 1 vai    para o depósito com uma pasta própria, e o código da pessoa mudaria.</p>
 <ol><li><strong>Mudar o <code>$SEELE_HOME</code> em vez de criar uma variável nova.</strong> Recusada: o</li></ol>
 <p>   <code>$SEELE_HOME</code> é o que separa as pastas de dados, e é o que os testes usam    para ter duas pessoas.</p>
-<h3 id="consequencias">Consequências</h3>
+<h2 id="consequencias" tabindex="-1">Consequências</h2>
 <ul><li>O código da pessoa é o mesmo em toda versão que o launcher abrir.</li><li>O risco residual que a spec de 23/09 aceitava («um build até a 0.15 rodando</li></ul>
 <p>  com a mesma <code>identity.key</code> continua assinando nonce cru, e isso só acontece   reinstalando uma versão antiga por cima») <strong>deixa de ser raro</strong>: a linha   legada é exatamente isso, e vive para sempre (ADR 0046). É por isso que a   regra dos 32 bytes é condição, e não melhoria.</p>
 <ul><li><strong>Quem faz o quê:</strong></li></ul>
 <p>  - a frente do launcher (F6): o <code>Lancamento</code> de toda versão passa     <code>SEELE_IDENTIDADE</code>, a primeira abertura da 0.16 deixa de copiar a chave, e     a 0.15.2 lê a variável e só assina desafios de 32 bytes;   - a frente da sala (F7, tarefa 4b): a 0.16 lê a pasta da identidade, e a casca     passa à FFI a pasta da identidade separada da pasta de dados.</p>
-<h3 id="custo-de-reverter">Custo de reverter</h3>
-<p><strong>Médio.</strong> Voltar a uma chave por pasta faz a pessoa ser outra em alguma linha e muda o código dela. A regra dos 32 bytes da 0.15.2 não precisa reverter: ela não quebra servidor 0.15 nenhum.</p></main><aside class="docs-sumario"><details open><summary>Nesta página</summary><nav id="docs-sumario" aria-label="Nesta página"></nav></details></aside>
+<h2 id="custo-de-reverter" tabindex="-1">Custo de reverter</h2>
+<p><strong>Médio.</strong> Voltar a uma chave por pasta faz a pessoa ser outra em alguma linha e muda o código dela. A regra dos 32 bytes da 0.15.2 não precisa reverter: ela não quebra servidor 0.15 nenhum.</p>
+</article>
+<aside class="painel relacionados">
+  <div class="ferramentas" role="search">
+  <input type="search" id="docs-busca" aria-label="Buscar nos guias" placeholder="Buscar nos guias"
+         autocomplete="off" aria-controls="busca-resultados" aria-keyshortcuts="/">
+  <button type="button" id="limpar-busca" hidden>Limpar</button>
 </div>
-<footer class="proto-footer">
-<div class="proto-footgrid">
-<div><a class="proto-marca" href="https://get.seele.sh/" aria-label="SEELE, início"><svg class="marca-chama" viewBox="0 0 64 64" width="44" height="44" aria-hidden="true" focusable="false"><g transform="translate(32 32) scale(1.148) translate(-32 -33)"><path fill="#E0560F" d="M13.5 36C13 28 17.5 22 22 17c2.5-3 3.5-6 3-10 4.5 3 7 7.5 7.5 12C34 14 38 9.5 44 6c-1 5 0 9 2.5 13 3 4.5 5 10 4 17Z"/><ellipse fill="#E0560F" cx="32" cy="42" rx="20" ry="18"/><ellipse fill="#FFF8EF" cx="25.5" cy="43" rx="4.4" ry="5.2"/><circle fill="#1C1410" cx="25.8" cy="42.1" r="2.3"/><circle fill="#FFF8EF" cx="24.926" cy="41.134" r=".782"/><ellipse fill="#FFF8EF" cx="38.5" cy="43" rx="4.4" ry="5.2"/><circle fill="#1C1410" cx="38.8" cy="42.1" r="2.3"/><circle fill="#FFF8EF" cx="37.926" cy="41.134" r=".782"/></g></svg><span class="dupla-nome">SEE<span>LE</span></span></a><p>Voz, tela e mensagens em grupo.</p></div>
-<div><h2>Produto</h2><a href="https://get.seele.sh/downloads/">Downloads</a><a href="https://seele.sh/">SEELE no navegador</a><a href="https://get.seele.sh/planos/">Planos</a><a href="https://get.seele.sh/servidor-na-vps/">Servidor na VPS</a><a href="https://get.seele.sh/empresas/">Empresas</a></div><div><h2>Projeto</h2><a href="https://docs.seele.sh/">Documentação</a><a href="https://mods.seele.sh/">Catálogo de Mods</a><a href="https://get.seele.sh/premium/">Premium (em breve)</a><a href="https://get.seele.sh/#apoie">Apoie o SEELE</a><a href="https://get.seele.sh/video/seele-em-2min.mp4">Vídeo da versão anterior</a></div><div><h2>Ajuda</h2><a href="https://get.seele.sh/duvidas/">Dúvidas</a><a href="https://get.seele.sh/conta/">Conta</a><a href="https://get.seele.sh/privacidade/">Privacidade</a><a href="mailto:contact@seele.sh">Escreva para o SEELE</a></div>
+<p id="busca-status" role="status"></p>
+<nav id="busca-resultados" aria-label="Resultados da busca" hidden><ul></ul></nav>
+  <h2>Continue lendo</h2>
+  <a class="atalho" href="../codigo/">O código de uma pessoa (ADR 0060)<span aria-hidden="true">→</span></a><a class="atalho" href="../codigo-do-servidor/">O código e o nome seele:// de um servidor (ADR 0069)<span aria-hidden="true">→</span></a><a class="atalho" href="../registro-assinado/">O registro assinado no ponto de encontro (ADR 0062)<span aria-hidden="true">→</span></a><a class="atalho" href="../cargos/">Cargos e permissões (ADR 0064)<span aria-hidden="true">→</span></a><a class="atalho" href="../">Todos os guias<span aria-hidden="true">→</span></a>
+</aside>
 </div>
-<div class="proto-creditos"><span>SEELE 2.0 · AGPL-3.0-only</span></div>
+</main>
+<footer class="rodape">
+  <div class="distribuir">
+    <span>SEELE 2.0 · AGPL-3.0-only</span>
+    <nav class="linha" aria-label="Acessar o SEELE">
+      <a class="proto-conta" href="https://seele.sh/">Abrir no navegador</a>
+      <a href="https://get.seele.sh/downloads/">Baixar <span aria-hidden="true">↓</span></a>
+    </nav>
+  </div>
+  <div class="distribuir">
+    <details><summary>Mais sobre o SEELE</summary>
+      <nav class="institucional" aria-label="Links institucionais"><div><h2>Produto</h2><a href="https://get.seele.sh/downloads/">Downloads</a><a href="https://seele.sh/">SEELE no navegador</a><a href="https://get.seele.sh/planos/">Planos</a><a href="https://get.seele.sh/servidor-na-vps/">Servidor na VPS</a><a href="https://get.seele.sh/empresas/">Empresas</a></div><div><h2>Projeto</h2><a href="https://docs.seele.sh/">Documentação</a><a href="https://mods.seele.sh/">Catálogo de Mods</a><a href="https://get.seele.sh/premium/">Premium (em breve)</a><a href="https://get.seele.sh/#apoie">Apoie o SEELE</a><a href="https://get.seele.sh/video/seele-em-2min.mp4">Vídeo da versão anterior</a></div><div><h2>Ajuda</h2><a href="https://get.seele.sh/duvidas/">Dúvidas</a><a href="https://get.seele.sh/conta/">Conta</a><a href="https://get.seele.sh/privacidade/">Privacidade</a><a href="mailto:contact@seele.sh">Escreva para o SEELE</a></div></nav>
+      <a href="https://get.seele.sh/#recursos">Recursos do SEELE</a>
+    </details>
+
+  </div>
 </footer>
-<script type="module" src="../menu.js"></script><script type="module" src="../docs.js"></script>
+<script type="module" src="../menu.js"></script>
+<script type="module" src="../docs.js"></script>
 </body>
 </html>

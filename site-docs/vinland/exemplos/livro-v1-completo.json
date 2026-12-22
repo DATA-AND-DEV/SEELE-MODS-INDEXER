@@ -1,0 +1,25 @@
+{
+  "versao": 1,
+  "nome": "Exemplo completo",
+  "descricao": "Três tipos de personagem e seis poderes.",
+  "grade": "Hexagonal",
+  "metros_por_casa": 2,
+  "dado_iniciativa": 10,
+  "alcance_max": 20,
+  "raio_max": 4,
+  "origens": [
+    { "nome": "Viajante", "modelo": 0, "altura_cm": 170, "lado": 1, "passos": 6, "vida": 12, "defesa": 11, "iniciativa": 1, "escuro": false },
+    { "nome": "Mineira", "modelo": 3, "altura_cm": 130, "lado": 1, "passos": 5, "vida": 16, "defesa": 13, "iniciativa": 0, "escuro": true },
+    { "nome": "Colosso de pedra", "modelo": 6, "altura_cm": 260, "lado": 2, "passos": 4, "vida": 30, "defesa": 15, "iniciativa": -2, "escuro": false }
+  ],
+  "poderes": [
+    { "nome": "Golpe", "efeito": "Ferir", "dados": "1d8+2", "alcance": 1 },
+    { "nome": "Chuva de faíscas", "efeito": "Ferir", "dados": "2d6", "alcance": 10, "raio": 2,
+      "opcoes": { "forma": "Circulo", "tipo": 0, "tempo": 1, "usos": 2, "longo": false } },
+    { "nome": "Sopro quente", "efeito": "Ferir", "dados": "3d4", "alcance": 4, "raio": 3,
+      "opcoes": { "forma": "Cone", "usos": 1, "longo": true } },
+    { "nome": "Curativo", "efeito": "Curar", "dados": "1d6+1", "alcance": 1, "opcoes": { "tempo": 2, "usos": 3 } },
+    { "nome": "Casca", "efeito": "Proteger", "dados": "2d4", "alcance": 1 },
+    { "nome": "Sorte do dia", "efeito": "Narrar", "dados": "1d20", "alcance": 0 }
+  ]
+}

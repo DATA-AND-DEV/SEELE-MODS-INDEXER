@@ -3,33 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#14151b">
+<meta name="theme-color" content="#242F7B">
 <title>A API dos MODs (contratos congelados) · Documentação do SEELE</title>
+<script src="../tema.js"></script>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../fontes.css"><link rel="stylesheet" href="../casca.css"><link rel="stylesheet" href="../estilo.css"><link rel="stylesheet" href="../docs.css"><link rel="stylesheet" href="../visual.css"><link rel="stylesheet" href="../docs-visual.css"><link rel="stylesheet" href="../frequencia.css">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../visual.css">
+<link rel="stylesheet" href="../docs-visual.css">
 </head>
 <body>
-<a class="proto-pular pular" href="#conteudo">Pular para o conteúdo</a>
-<header class="proto-header" id="topo">
-<div class="proto-nav">
-<a class="proto-marca" href="https://get.seele.sh/" aria-label="SEELE, início"><svg class="marca-chama" viewBox="0 0 64 64" width="36" height="36" aria-hidden="true" focusable="false"><g transform="translate(32 32) scale(1.148) translate(-32 -33)"><path fill="#E0560F" d="M13.5 36C13 28 17.5 22 22 17c2.5-3 3.5-6 3-10 4.5 3 7 7.5 7.5 12C34 14 38 9.5 44 6c-1 5 0 9 2.5 13 3 4.5 5 10 4 17Z"/><ellipse fill="#E0560F" cx="32" cy="42" rx="20" ry="18"/><circle fill="#1C1410" cx="25.8" cy="42.1" r="4.1"/><circle fill="#1C1410" cx="38.8" cy="42.1" r="4.1"/></g></svg><span class="dupla-nome">SEE<span>LE</span></span></a>
-<button type="button" class="proto-menu" aria-expanded="false" aria-controls="links-principais">Menu</button>
-<nav id="links-principais" aria-label="Navegação principal"><a href="https://get.seele.sh/#recursos">Recursos</a><a href="https://get.seele.sh/planos/">Planos</a><a href="https://docs.seele.sh/" aria-current="page">Docs</a><a href="https://mods.seele.sh/">Mods</a><a href="https://get.seele.sh/duvidas/">Dúvidas</a></nav>
-<a class="proto-conta" href="https://seele.sh/">Abrir no navegador</a>
-<a class="proto-download" href="https://get.seele.sh/downloads/">Baixar <span aria-hidden="true">↓</span></a>
-</div>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header id="topo">
+  <a class="marca" href="https://get.seele.sh/" aria-label="SEELE, início"><svg class="marca-chama" viewBox="0 0 64 64" width="32" height="32" aria-hidden="true" focusable="false"><g transform="translate(32 32) scale(1.148) translate(-32 -33)"><path fill="#E0560F" d="M13.5 36C13 28 17.5 22 22 17c2.5-3 3.5-6 3-10 4.5 3 7 7.5 7.5 12C34 14 38 9.5 44 6c-1 5 0 9 2.5 13 3 4.5 5 10 4 17Z"/><ellipse fill="#E0560F" cx="32" cy="42" rx="20" ry="18"/><circle fill="#1C1410" cx="25.8" cy="42.1" r="4.1"/><circle fill="#1C1410" cx="38.8" cy="42.1" r="4.1"/></g></svg><span class="dupla-nome">SEE<span>LE</span></span></a>
+  <nav id="links-principais" aria-label="Navegação principal"><a href="https://docs.seele.sh/" aria-current="page">Documentação</a><a href="https://mods.seele.sh/#/catalogo">MODs</a><a href="https://docs.seele.sh/vinland/">Vinland</a></nav>
+  <button type="button" id="tema" hidden>☼ Claro</button>
 </header>
-<div class="docs">
-<aside class="docs-lateral">
-<label class="docs-busca" for="docs-busca">Buscar na documentação<span class="docs-campo"><input id="docs-busca" type="search" placeholder="Buscar…" autocomplete="off" aria-controls="busca-resultados"><kbd aria-hidden="true">/</kbd></span></label>
-<div id="busca-resultados" role="region" aria-label="Resultados da busca" hidden><p id="busca-status" role="status" aria-live="polite"></p><ul></ul></div>
-<details class="docs-menu" open><summary>Navegar na documentação</summary><nav class="docs-nav" aria-label="Documentação"><a href="../">Visão geral</a><div class="docs-tarefas"><span class="rotulo">Por tarefa</span><a href="../primeiros-passos/#instalar">Instalar o SEELE</a><a href="../primeiros-passos/#hospedar">Hospedar um servidor</a><a href="../primeiros-passos/#entrar-num-servidor">Entrar por convite</a><a href="../servidor-na-vps/">Servidor numa VPS</a><a href="../novidades-2-0/">O que mudou na 2.0</a><a href="../mods/">Criar um MOD</a></div><ul><li><span class="rotulo">Começar</span><ul><li><a href="../primeiros-passos/">Primeiros passos no SEELE 2.0</a></li><li><a href="../novidades-2-0-3/">O que mudou na 2.0.3</a></li><li><a href="../novidades-2-0/">O que mudou na 2.0</a></li></ul></li><li><span class="rotulo">Servidor sempre no ar</span><ul><li><a href="../servidor-na-vps/">Servidor cego numa VPS</a></li><li><a href="../vps-se-anuncia/">O servidor de VPS se anuncia no ponto (ADR 0079)</a></li><li><a href="../servidor-cego/">Como funciona o servidor cego (ADR 0076)</a></li></ul></li><li><span class="rotulo">Conexão, voz e vídeo</span><ul><li><a href="../nuvem/">A nuvem de voz e tela, opcional (ADR 0075)</a></li><li><a href="../webrtc/">A linha 2 fala WebRTC (ADR 0063)</a></li></ul></li><li><span class="rotulo">Identidade e permissões</span><ul><li><a href="../identidade/">A identidade é uma por máquina (ADR 0061)</a></li><li><a href="../codigo/">O código de uma pessoa (ADR 0060)</a></li><li><a href="../codigo-do-servidor/">O código e o nome seele:// de um servidor (ADR 0069)</a></li><li><a href="../registro-assinado/">O registro assinado no ponto de encontro (ADR 0062)</a></li><li><a href="../cargos/">Cargos e permissões (ADR 0064)</a></li></ul></li><li><span class="rotulo">MODs</span><ul><li><a href="../api-dos-mods/" aria-current="page">A API dos MODs (contratos congelados)</a></li></ul></li><li><span class="rotulo">Arquitetura</span><ul><li><a href="../decisoes/">As decisões de arquitetura (índice dos ADRs)</a></li></ul></li><li><details><summary>Referências (históricas, 1.2)</summary><ul><li><a href="../primeiros-passos-1-2/">Primeiros passos no SEELE 1.2.0</a></li></ul></details></li><li><details><summary>Referências (históricas, 0.19)</summary><ul><li><a href="../usar-a-0-19/">Usar o SEELE 0.19</a></li><li><a href="../como-se-faz-um-mod/">Como se faz um MOD (por dentro)</a></li></ul></details></li><li><details><summary>Referências (históricas, 0.18)</summary><ul><li><a href="../usar-a-0-18/">Usar o SEELE 0.18 (histórico)</a></li></ul></details></li><li><details><summary>Referências (históricas, até a 0.17.3)</summary><ul><li><a href="../usar-a-0-17/">Usar o SEELE até a 0.17.3 (histórico)</a></li><li><a href="../novidades-0-17/">A 0.17: o que mudou e a compatibilidade</a></li></ul></details></li><li><details><summary>Referências (históricas, escritas para a 0.16)</summary><ul><li><a href="../inicio/">O SEELE: instalar, começar, compartilhar a tela (0.16)</a></li><li><a href="../windows/">Windows (0.16)</a></li><li><a href="../homebrew/">Instalar pelo Homebrew (0.16)</a></li><li><a href="../versoes-lado-a-lado/">Versões lado a lado (0.16)</a></li><li><a href="../glossario/">Glossário</a></li><li><a href="../alcance-pela-internet/">Alcançar de fora (a linha 1)</a></li><li><a href="../ponto-de-encontro/">O ponto de encontro</a></li><li><a href="../atualizacao/">Assinatura e atualização (0.16)</a></li></ul></details></li></ul></nav></details></aside>
-<main id="conteudo" tabindex="-1" class="painel docs-artigo"><h1>A API dos MODs (contratos congelados)</h1><aside class="painel aviso" aria-label="De onde vem esta página"><p><strong>REFERÊNCIA TÉCNICA.</strong> Texto de referência do repositório SEELE. Consulte a versão de API declarada pelo MOD. A linha 2 do SEELE 2.0 aceita as APIs 8, 7 e 6; os MODs oficiais na interface da 2.0.3 são o ESTILO 5.0.1 e a MESA 5.1.0 (API 7) e o MULTIPLAYER 1.1.0 (API 8).</p><details><summary>Fonte e revisão</summary><p class="docs-origem">SEELE/api/README.md · igual ao commit 9a7f31677371 · sha256 a3907cb7e2c1</p></details></aside><p>Um arquivo por versão, e <strong>nenhum deles é editado depois de publicado</strong>.</p>
+<main id="conteudo" tabindex="-1">
+<a class="voltar" href="../"><span aria-hidden="true">←</span> Documentação</a>
+<div class="leitura">
+<article class="docs-artigo">
+  <span class="categoria">MODS</span>
+  <h1>A API dos MODs (contratos congelados)</h1>
+  <aside class="painel aviso" aria-label="De onde vem esta página"><p><strong>REFERÊNCIA TÉCNICA.</strong> Texto de referência do repositório SEELE. Consulte a versão de API declarada pelo MOD. A linha 2 do SEELE 2.0 aceita as APIs 8, 7 e 6; os MODs oficiais na interface da 2.0.3 são o ESTILO 5.0.1 e a MESA 5.1.0 (API 7) e o MULTIPLAYER 1.1.0 (API 8).</p><details><summary>Fonte e revisão</summary><p class="docs-origem">SEELE/api/README.md · igual ao commit 9a7f31677371 · sha256 a3907cb7e2c1</p></details></aside>
+<details class="sumario"><summary>Nesta página</summary><nav id="docs-sumario" aria-label="Nesta página"><a href="#registro-do-congelamento-da-api-7">Registro do congelamento da API 7</a><a href="#o-que-muda-para-quem-escreve-mod-nesta-versao">O que muda para quem escreve MOD nesta versão</a><a href="#publicar-a-versao-seguinte">Publicar a versão seguinte</a><a href="#por-que-congelado">Por que congelado</a><a href="#quando-congelar-passa-a-doer">Quando congelar passa a doer</a><a href="#a-api-6">A API 6</a><a href="#a-api-7-0-17">A API 7 (0.17)</a><a href="#a-api-8">A API 8</a><a href="#os-quatro-blocos">Os quatro blocos</a><a href="#o-unico-freio-da-liberdade-total-e-por-que-ele-existe">O único freio da «liberdade total», e por que ele existe</a><a href="#o-lado-direito-nao-e-um-caminho-de-codigo">O lado direito não é um caminho de código</a></nav></details>
+  <p>Um arquivo por versão, e <strong>nenhum deles é editado depois de publicado</strong>.</p>
 <p><code>api/congeladas.sha256</code> guarda o SHA-256 de cada um, e o teste <code>a_api_publicada_nao_se_edita</code> (em <code>crates/seele-conformance</code>) reprova o <code>cargo test</code> — e com ele o portão da publicação — quando os bytes de uma versão listada mudam ou quando aparece uma <code>vN.json</code> fora da lista. Mudar o que uma versão promete é publicar a seguinte, e nunca editar esta — a v3 e a v4, editadas antes de o guarda existir, ficaram congeladas como estão, com a história no comentário da lista.</p>
-<h3 id="registro-do-congelamento-da-api-7">Registro do congelamento da API 7</h3>
+<h2 id="registro-do-congelamento-da-api-7" tabindex="-1">Registro do congelamento da API 7</h2>
 <p>A 0.17.1 publicou ajustes nas descrições da apresentação de perfis e dos controles sobre capas em <code>v7.json</code> (commit <code>944924e4</code>), sem atualizar a soma congelada. A 0.17.3 reconcilia o registro com esses bytes já publicados na 0.17.1 e mantidos na 0.17.2. Não modifica novamente <code>v7.json</code>, não acrescenta capacidades de MOD e não muda as APIs aceitas. A divergência histórica não autoriza novas emendas em uma versão congelada; mudanças futuras seguem a regra de versionamento abaixo.</p>
-<h3 id="o-que-muda-para-quem-escreve-mod-nesta-versao">O que muda para quem escreve MOD nesta versão</h3>
+<h2 id="o-que-muda-para-quem-escreve-mod-nesta-versao" tabindex="-1">O que muda para quem escreve MOD nesta versão</h2>
 <p><strong>Nada disto está num <code>vN.json</code>.</strong> A superfície congelada é a mesma, e um MOD das APIs 3, 4 e 5 carrega como carregava (<code>APIS_ACEITAS = [5, 4, 3]</code>, em <code>crates/seele-proto/src/mods.rs</code>, na v0.15.0 e aqui). O que muda, na versão depois da 0.15.0, é o executor da metade de janela e o som, e quem escreve MOD precisa saber disso para o MOD rodar igual nas duas.</p>
 <p><strong>Emendado em 15/10/2026 — o corte da API 6 (0.16).</strong> Isto vale para a linha 0.15. No app 0.16, <code>APIS_ACEITAS = [6]</code>: um MOD das APIs 3, 4 e 5 é recusado pelo nome, e roda no Servidor 0.15, pelo launcher.</p>
 <ul><li><strong>Na metade de janela, <code>console</code> existe, em qualquer API.</strong> <code>console.log</code>,</li></ul>
@@ -46,7 +49,7 @@
 <p>  política da janela, e o contrato de <code>tocando</code> ficou escrito:   - <strong><code>tocando</code> vale quando muda.</strong> Um som que a pessoa pausou não volta     sozinho no redesenho seguinte que o declare <code>tocando: true</code>.   - <strong>A exceção é o som que terminou:</strong> <code>tocando: true</code> sobre um som cujo     último aviso foi <code>terminou</code> toca de novo, do começo, como o <code>&lt;audio&gt;</code>     fazia até a 0.15.0. Repetição explícita (<code>repetir</code>) é decisão da API 6.   - <strong>No fim, o MOD recebe só <code>terminou</code>.</strong> O <code>&lt;audio&gt;</code> dizia <code>pausada</code>     antes dele.   - <strong>O botão é do produto.</strong> No lugar dos controles do <code>&lt;audio&gt;</code>, o produto     desenha um TOCAR/PAUSAR ao lado do som (num cartão, nenhum).   - <strong>Fora da tela, a declaração não liga o som.</strong> Um <code>tocando: true</code> num som     cujo lugar saiu da tela — uma página fechada, um cartão que o SEELE não     desenha agora — é recusado (<code>recusada</code>, com o motivo «o lugar deste som     saiu da tela…»), e um som que tocava ali é pausado (<code>pausada</code>).</p>
 <ul><li><strong>O som decodificado tem teto.</strong> O WebAudio guarda o som inteiro em</li></ul>
 <p>  <code>float32</code>, e por isso há um teto além do de bytes: 64 MiB de som de pé por   região, por superfície, por contribuição e nos cartões de um MOD — pouco   menos de três minutos de som estéreo a 48 kHz, ou o dobro em mono. <strong>E o MOD   inteiro tem um teto, somando todos esses lugares: 128 MiB de som   decodificado de pé</strong> — pouco menos de seis minutos em estéreo, ou doze em   mono. Acima de qualquer um dos dois, o som chega ao MOD como <code>recusada</code>, com   os números no <code>porque</code>, como a mídia acima do teto de bytes, e o <code>seele.log</code>   registra a recusa com o id do MOD. O que um lugar solta — a página que   fecha, o som que sai da declaração — volta para a conta do MOD.</p>
-<h3 id="publicar-a-versao-seguinte">Publicar a versão seguinte</h3>
+<h2 id="publicar-a-versao-seguinte" tabindex="-1">Publicar a versão seguinte</h2>
 <p>O guarda trata como publicada toda versão até <code>MOD_API_VERSION</code> (<code>crates/seele-proto/src/mods.rs</code>), e não só as que já saíram numa release: é esse número que diz o que o build oferece. Por isso a ordem dos passos importa.</p>
 <ol><li><code>api/vN.json</code> e a linha dela em <code>api/congeladas.sha256</code> entram no mesmo</li></ol>
 <p>   commit. Uma <code>vN.json</code> fora da lista reprova, e a reprovação dá a linha.</p>
@@ -56,16 +59,16 @@
 <p>   existe, e não desde que a versão sai: a vN que não os escreve, ou que    promete um nome sem despachante, reprova ainda em construção.</p>
 <ol><li><code>MOD_API_VERSION</code> e <code>APIS_ACEITAS</code> sobem por último, quando a vN está pronta</li></ol>
 <p>   para sair, porque daí em diante ela está congelada, mesmo antes da release.    Uma edição depois disso reprova como edição de versão publicada, e a mudança    vai para a versão N+1. Subir antes faz de cada ajuste que a vN ainda pedir    uma versão nova.</p>
-<h3 id="por-que-congelado">Por que congelado</h3>
+<h2 id="por-que-congelado" tabindex="-1">Por que congelado</h2>
 <p>O ADR 0045 decidiu que a API de MOD é uma <strong>fachada</strong> e não uma projeção do protocolo. A diferença é a que importa quando alguém renomeia um campo:</p>
 <ul><li>projeção: o nome muda por dentro, a API muda junto, <strong>todo MOD quebra</strong>;</li><li>fachada: o nome muda por dentro, o build fica vermelho, e o conserto é o</li></ul>
 <p>  <strong>mapeamento</strong> — o nome que o MOD escreve nunca mudou.</p>
 <p><code>cargo xtask check-api</code> é quem cobra isso, e a pergunta que ele faz é <strong>«todo nome deste arquivo ainda aponta para alguma coisa?»</strong>. Nunca o contrário: um guarda na outra direção arrastaria a API atrás do protocolo, e seria a projeção de novo com outro nome.</p>
 <p>É a mesma disciplina das migrações do servidor — *«Append only once shipped»* mais <code>no_migration_contains_a_down_step</code> —, aplicada a um segundo lugar onde ela vale pelo mesmo motivo.</p>
-<h3 id="quando-congelar-passa-a-doer">Quando congelar passa a doer</h3>
+<h2 id="quando-congelar-passa-a-doer" tabindex="-1">Quando congelar passa a doer</h2>
 <p><strong>Quando existe MOD de terceiro no mundo</strong>, e não antes. Enquanto o indexador não publica, este arquivo ainda se mexe. Depois, não: editar uma versão publicada é quebrar o MOD de todo mundo, que é a razão pela qual esta porta não fecha.</p>
 <p>É isto que torna «liberdade total na v1» — o pedido do dono — construível sem adivinhação: a superfície cresce enquanto ninguém depende dela, e fecha antes de publicar em vez de antes de existir.</p>
-<h3 id="a-api-6">A API 6</h3>
+<h2 id="a-api-6" tabindex="-1">A API 6</h2>
 <p><code>api/v6.json</code> <strong>congelou no corte</strong> (15/10/2026; tarefa 13 do plano da F3): <code>MOD_API_VERSION = 6</code> e <code>APIS_ACEITAS = [6]</code>, e a linha dela em <code>congeladas.sha256</code> só muda por uma emenda da D-api-8, antes da publicação. Depois que a 0.16 sair, o que vier vai para a v7. Até o corte ela esteve em construção, com a linha acompanhando cada edição.</p>
 <p><strong>Emendado em 15/10/2026 — a primeira emenda depois do congelamento (D-api-8), antes da publicação.</strong> A auditoria do <code>v6.json</code> contra o produto (<code>docs/superpowers/sdd/2026-10-08-0.16/F3/auditoria-do-v6/</code>) achou promessas que o produto não entregava, e a regra da D-api-8 é uma só: o <code>v6.json</code> diz o que o produto entrega, e nada além. A emenda corrigiu dez textos que descreviam outra coisa que o código faz, tirou o que não se entrega na 0.16 (o <code>MessageEdited</code>, a folha expansível, a tira do palco e o «DE ONDE?» no celular, a pinça, a área mínima e o toque longo na tela), disse o teto real das mídias de uma superfície e o alcance da redução de mídia, e escreveu a lista fechada das recusas inteira, com a fronteira que a faz valer (o genérico <code>falhou</code>, as da ponte, as do <code>arquivo</code>, e a <code>forma-desconhecida</code>). A linha do v6 em <code>congeladas.sha256</code> foi refeita no mesmo commit.</p>
 <p><strong>Emendado em 16/10/2026 — a segunda emenda (D-api-8), antes da publicação.</strong> Cada emenda é um commit só, e só escreve o que já foi entregue. Esta escreveu:</p>
@@ -81,7 +84,7 @@
 <p>A linha do v6 em <code>congeladas.sha256</code> foi refeita no mesmo commit.</p>
 <p><strong>Emendado em 16/10/2026 — a terceira emenda (D-api-8), antes da publicação, no mesmo commit da entrega.</strong> Uma montagem com o que não coube ou não serve rejeitava com o genérico <code>falhou</code>, e quantos e por quê iam só ao <code>seele.log</code>. A emenda escreveu a recusa <code>nos-recusados</code>, que leva <code>recusados</code> (a conta) e <code>amostra</code> (até oito: o motivo, e a <code>chave</code>, a forma, a propriedade, o tipo ou a classe), no <code>montar</code>, no <code>atualizar</code> e no <code>classes</code> de uma superfície. E o evento <code>contribuicao</code> passou a levar a mesma amostra: uma forma que a API não tem conta em todo ponto (sumia calada fora do cartão), e o <code>classes</code>, que é de superfície, conta numa contribuição. A entrega e o texto vão juntos porque o guarda da lista fechada amarra a janela ao contrato nos dois sentidos.</p>
 <p><strong>Emendado em 20/10/2026 — a quarta e última emenda (D-api-10), no fim do passo 7 da auditoria.</strong> Cada prova do passo 7 foi revertida contra o produto, e o que ele achou foi consertado no produto sempre que deu; esta emenda escreve só o que pedia texto. O <code>listarNaBarra</code> vale na aba SERVIDOR do celular (o texto ainda dizia a gaveta SALAS, de antes do rascunho §11). O <code>ponto-desconhecido</code> leva <code>pontoPedido</code> (o que veio, cortado em 64) e <code>pontos</code> (os que a API tem), entregues em <code>021876f8</code>. E <code>estilos</code> e <code>classes</code>, na lista da 6, são rótulos sem efeito (<code>compatibilidade.rotulos</code>): nenhum manifesto declara capacidade — ela vem com a <code>api</code> —, e nada pergunta por eles; o estilo vale onde a forma monta, e o <code>superficie-classes</code> pede <code>superficies</code>. Depois desta, a v6 só muda na API 7.</p>
-<h3 id="a-api-7-0-17">A API 7 (0.17)</h3>
+<h2 id="a-api-7-0-17" tabindex="-1">A API 7 (0.17)</h2>
 <p><strong>A v6 saiu na v0.16.0 (<code>8faa3379b</code>) e está congelada de vez.</strong> O <code>cargo xtask check-api</code> também confere <code>congeladas.sha256</code> desde a 0.17, e o <code>a_v6_da_arvore_e_a_publicada</code> prende o hash publicado.</p>
 <p><strong>A 7 é um alargamento da 6</strong> (E8 da 0.17; ADR 0063, e o ADR 0064 dos cargos): a v6 inteira, mais o que os cargos pedem.</p>
 <ul><li><strong><code>manifesto.permissoes</code></strong> (<code>Manifest::permissoes</code>, <code>cargos::PermissaoDeclarada</code>):</li></ul>
@@ -107,7 +110,7 @@
 <ul><li><strong>os tetos que o produto aplica são números</strong>, conferidos contra as</li></ul>
 <p>  constantes da casca: <code>contribuicoes.teto</code> (as contribuições sem alvo de pé,   por MOD), <code>contribuicoes.alvos-por-ponto</code> e cada <code>superficies.limites</code>.</p>
 <p><strong>O <code>ok</code> de <code>mundo.tema</code> quer dizer «a forma é válida e o tema foi publicado», e não «aplicado».</strong> O servidor confere a forma — as chaves, os valores, o <code>modo</code>, as regiões — e publica; os pares de contraste são de cada janela, que conhece a paleta do produto e as cores que deriva dela, e cada uma conta ao MOD pelo evento <code>tema</code>: <code>aplicado</code>, ou <code>recusado</code> com os pares e a região.</p>
-<h3 id="a-api-8">A API 8</h3>
+<h2 id="a-api-8" tabindex="-1">A API 8</h2>
 <p><strong>A 8 é um alargamento da 7</strong> (ADR 0058, acréscimo): a v7 inteira, mais a declaração de onde o MOD roda e do que ele pode fazer além do que a API dá. A <code>api/v8.json</code> é escrita por inteiro, sem <code>extends</code>, como a v6 e a v7. <strong>A linha dela já está em <code>congeladas.sha256</code></strong> (o <code>check-api</code> a exige desde o commit que cria a versão) e é refeita a cada emenda da v8, até a release: só então ela congela, como a v7 fez.</p>
 <ul><li><strong><code>manifesto.plataformas</code></strong> (<code>Manifest::plataformas</code>, <code>Plataforma</code>):</li></ul>
 <p>  <code>[&quot;app&quot;, &quot;navegador&quot;]</code>.   - <strong>Ausente quer dizer as duas</strong> (<code>plataformas_efetivas</code>). Escrita e vazia é     recusada (<code>PlataformasVazias</code>), e repetir uma plataforma também     (<code>PlataformaRepetida</code>).   - Declarar exige <code>&quot;api&quot;: 8</code>. Um manifesto da 7 ou da 6 com a chave é recusado     com <code>PlataformasPedemApiNova</code>, e não ignorado.   - <strong>O celular é navegador.</strong> Um MOD só do <code>app</code> não carrega nele.   - Existe para o MOD de servidor de jogo, que só faz sentido onde há um     servidor para hospedá-lo.</p>
@@ -126,7 +129,7 @@
 <p>  com a 7: um manifesto da 8 <strong>com</strong> <code>plataformas</code>, <code>poderes</code> ou <code>maquina</code> é recusado como <code>Malformed</code>   (<code>deny_unknown_fields</code>), e <strong>sem</strong> ela como <code>ApiTooNew</code>. O catálogo não pode   oferecer a uma 0.18 uma versão da 8; o indexador tem de escrever a <code>api</code> que o   <code>mod.json</code> declara.</p>
 <ul><li><strong>O indexador</strong> (repositório <code>SEELE-MODS-INDEXER</code>) precisa aceitar a 8 antes</li></ul>
 <p>  de um MOD da 8 ser publicado. A cópia do número dele neste repositório é   <code>apps/seele-app/testes/api-do-indexador.json</code>.</p>
-<h3 id="os-quatro-blocos">Os quatro blocos</h3>
+<h2 id="os-quatro-blocos" tabindex="-1">Os quatro blocos</h2>
 <ul><li><strong><code>reads</code></strong> — o que um MOD lê do domínio.</li><li><strong><code>moments</code></strong> — quando ele é chamado. São eventos do <code>ServerMessage</code>, com os</li></ul>
 <p>  nomes que o fio já usa: um relatório de defeito que diz <code>MessageReceived</code>   acha o mesmo nome no protocolo, sem intermediário. <strong>Da v1 à v5, só 5 dos 21   momentos são entregues.</strong> A v1 lista 21, a v2 à v5 os herdam pelo <code>extends</code>,   e <code>momento_de</code> (<code>crates/seele-server/src/mods/despacho.rs</code>), o único   despachante de momentos do servidor, tem braço só para <code>PersonJoined</code>,   <code>PersonLeft</code>, <code>MessageReceived</code>, <code>MessageEdited</code> e <code>MessageRemoved</code> — e o   <code>MessageEdited</code> nem esse entrega, porque nada o emite: o produto não edita   mensagem, e a v6 não o lista (a emenda de 15/10). Os outros 16 nunca   foram entregues: um MOD que espera por <code>ChannelCreated</code> espera para sempre,   sem erro. A v1 não se edita, e por isso a v6 lista só o que é entregue: da   API 6 em diante, <code>moments</code> e <code>eventos</code> são escritos por inteiro em cada versão   e não se herdam nem se somam pelo <code>extends</code>, e o que a versão lista é tudo o   que ela promete. O <code>cargo xtask check-api</code> reprova a versão que não os escreve   e a que lista um nome sem despachante.</p>
 <ul><li><strong><code>actions</code></strong> — o que ele manda o servidor fazer. São verbos do</li></ul>
@@ -135,7 +138,7 @@
 <p>  servidor, e <strong>arquivos numa pasta que é dele</strong>, em <code>mods/&lt;autor&gt;/&lt;nome&gt;/dados/</code>.</p>
 <ul><li><strong><code>world</code></strong> — o que não está no protocolo e não é do MOD: <strong>rede de saída</strong>,</li></ul>
 <p>  relógio e registro.</p>
-<h3 id="o-unico-freio-da-liberdade-total-e-por-que-ele-existe">O único freio da «liberdade total», e por que ele existe</h3>
+<h2 id="o-unico-freio-da-liberdade-total-e-por-que-ele-existe" tabindex="-1">O único freio da «liberdade total», e por que ele existe</h2>
 <p>O pedido do dono foi liberdade total desde a v1, e é o que está construído em todo o resto. <strong>O disco é a exceção, e ela é de uma linha:</strong> um MOD lê e escreve na pasta dele, e não na máquina.</p>
 <p>O motivo não é gosto. É o que fica ao lado da pasta <code>mods/</code>, hoje:</p>
 <div class="codigo"><div class="codigo-topo"><span>texto</span><button type="button" class="copiar botao">Copiar código</button></div><pre tabindex="0"><code>identity.key   conhecidos   pins   seele.db   anexos   seele.log</code></pre></div>
@@ -144,16 +147,39 @@
 <p><strong>O que a pasta própria entrega mesmo assim:</strong> volume de verdade — um MOD com milhares de imagens não cabe num KV com teto —, importar e exportar, e uma pasta que quem hospeda abre no Finder para ver o que o MOD guardou.</p>
 <p><strong>A saída, para o caso que ela não cobre:</strong> falar com outro programa da máquina — OBS, um jogo, um bot que já roda ali — é o único uso que pede o disco inteiro, e ele entra, se entrar, como <strong>capacidade declarada no manifesto e mostrada em separado na tela de aceite</strong>, pelo caminho que o <code>reach</code> já foi desenhado para fazer. Quem instala lê «este MOD lê o seu disco inteiro» como uma linha própria, e não escondida dentro de «este MOD roda no servidor».</p>
 <p><strong>O escopo é conferido pelo mesmo código que o <code>mod://</code> usa</strong> — <code>inner_path</code>, no <code>seele-proto</code>, que reconstrói o caminho por componentes e recusa <code>..</code> em vez de resolver. Aquela função ganhou testes próprios depois de a prova por reversão mostrar que ela não guardava nada; é por isso que ela é o alvo do mapeamento aqui, e não uma segunda cópia da mesma ideia.</p>
-<h3 id="o-lado-direito-nao-e-um-caminho-de-codigo">O lado direito não é um caminho de código</h3>
-<p>O valor de cada nome é o <strong>símbolo</strong> que o <code>check-api</code> procura no repositório. Ele é textual de propósito: um resolvedor de verdade exigiria o compilador, e o que este guarda tem de pegar — um rename — muda o texto. O custo é que ele acha o símbolo em qualquer lugar do repositório, e não exatamente onde o mapeamento diz. É um guarda contra desaparecimento, e não contra mudança de lugar.</p></main><aside class="docs-sumario"><details open><summary>Nesta página</summary><nav id="docs-sumario" aria-label="Nesta página"></nav></details></aside>
+<h2 id="o-lado-direito-nao-e-um-caminho-de-codigo" tabindex="-1">O lado direito não é um caminho de código</h2>
+<p>O valor de cada nome é o <strong>símbolo</strong> que o <code>check-api</code> procura no repositório. Ele é textual de propósito: um resolvedor de verdade exigiria o compilador, e o que este guarda tem de pegar — um rename — muda o texto. O custo é que ele acha o símbolo em qualquer lugar do repositório, e não exatamente onde o mapeamento diz. É um guarda contra desaparecimento, e não contra mudança de lugar.</p>
+</article>
+<aside class="painel relacionados">
+  <div class="ferramentas" role="search">
+  <input type="search" id="docs-busca" aria-label="Buscar nos guias" placeholder="Buscar nos guias"
+         autocomplete="off" aria-controls="busca-resultados" aria-keyshortcuts="/">
+  <button type="button" id="limpar-busca" hidden>Limpar</button>
 </div>
-<footer class="proto-footer">
-<div class="proto-footgrid">
-<div><a class="proto-marca" href="https://get.seele.sh/" aria-label="SEELE, início"><svg class="marca-chama" viewBox="0 0 64 64" width="44" height="44" aria-hidden="true" focusable="false"><g transform="translate(32 32) scale(1.148) translate(-32 -33)"><path fill="#E0560F" d="M13.5 36C13 28 17.5 22 22 17c2.5-3 3.5-6 3-10 4.5 3 7 7.5 7.5 12C34 14 38 9.5 44 6c-1 5 0 9 2.5 13 3 4.5 5 10 4 17Z"/><ellipse fill="#E0560F" cx="32" cy="42" rx="20" ry="18"/><ellipse fill="#FFF8EF" cx="25.5" cy="43" rx="4.4" ry="5.2"/><circle fill="#1C1410" cx="25.8" cy="42.1" r="2.3"/><circle fill="#FFF8EF" cx="24.926" cy="41.134" r=".782"/><ellipse fill="#FFF8EF" cx="38.5" cy="43" rx="4.4" ry="5.2"/><circle fill="#1C1410" cx="38.8" cy="42.1" r="2.3"/><circle fill="#FFF8EF" cx="37.926" cy="41.134" r=".782"/></g></svg><span class="dupla-nome">SEE<span>LE</span></span></a><p>Voz, tela e mensagens em grupo.</p></div>
-<div><h2>Produto</h2><a href="https://get.seele.sh/downloads/">Downloads</a><a href="https://seele.sh/">SEELE no navegador</a><a href="https://get.seele.sh/planos/">Planos</a><a href="https://get.seele.sh/servidor-na-vps/">Servidor na VPS</a><a href="https://get.seele.sh/empresas/">Empresas</a></div><div><h2>Projeto</h2><a href="https://docs.seele.sh/">Documentação</a><a href="https://mods.seele.sh/">Catálogo de Mods</a><a href="https://get.seele.sh/premium/">Premium (em breve)</a><a href="https://get.seele.sh/#apoie">Apoie o SEELE</a><a href="https://get.seele.sh/video/seele-em-2min.mp4">Vídeo da versão anterior</a></div><div><h2>Ajuda</h2><a href="https://get.seele.sh/duvidas/">Dúvidas</a><a href="https://get.seele.sh/conta/">Conta</a><a href="https://get.seele.sh/privacidade/">Privacidade</a><a href="mailto:contact@seele.sh">Escreva para o SEELE</a></div>
+<p id="busca-status" role="status"></p>
+<nav id="busca-resultados" aria-label="Resultados da busca" hidden><ul></ul></nav>
+  <h2>Continue lendo</h2>
+  <a class="atalho" href="../mods/">Criar um MOD<span aria-hidden="true">→</span></a><a class="atalho" href="../">Todos os guias<span aria-hidden="true">→</span></a>
+</aside>
 </div>
-<div class="proto-creditos"><span>SEELE 2.0 · AGPL-3.0-only</span></div>
+</main>
+<footer class="rodape">
+  <div class="distribuir">
+    <span>SEELE 2.0 · AGPL-3.0-only</span>
+    <nav class="linha" aria-label="Acessar o SEELE">
+      <a class="proto-conta" href="https://seele.sh/">Abrir no navegador</a>
+      <a href="https://get.seele.sh/downloads/">Baixar <span aria-hidden="true">↓</span></a>
+    </nav>
+  </div>
+  <div class="distribuir">
+    <details><summary>Mais sobre o SEELE</summary>
+      <nav class="institucional" aria-label="Links institucionais"><div><h2>Produto</h2><a href="https://get.seele.sh/downloads/">Downloads</a><a href="https://seele.sh/">SEELE no navegador</a><a href="https://get.seele.sh/planos/">Planos</a><a href="https://get.seele.sh/servidor-na-vps/">Servidor na VPS</a><a href="https://get.seele.sh/empresas/">Empresas</a></div><div><h2>Projeto</h2><a href="https://docs.seele.sh/">Documentação</a><a href="https://mods.seele.sh/">Catálogo de Mods</a><a href="https://get.seele.sh/premium/">Premium (em breve)</a><a href="https://get.seele.sh/#apoie">Apoie o SEELE</a><a href="https://get.seele.sh/video/seele-em-2min.mp4">Vídeo da versão anterior</a></div><div><h2>Ajuda</h2><a href="https://get.seele.sh/duvidas/">Dúvidas</a><a href="https://get.seele.sh/conta/">Conta</a><a href="https://get.seele.sh/privacidade/">Privacidade</a><a href="mailto:contact@seele.sh">Escreva para o SEELE</a></div></nav>
+      <a href="https://get.seele.sh/#recursos">Recursos do SEELE</a>
+    </details>
+
+  </div>
 </footer>
-<script type="module" src="../menu.js"></script><script type="module" src="../docs.js"></script>
+<script type="module" src="../menu.js"></script>
+<script type="module" src="../docs.js"></script>
 </body>
 </html>

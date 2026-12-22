@@ -1,0 +1,22 @@
+{
+  "versao": 1,
+  "nome": "Geada de exemplo",
+  "evento": "projetil",
+  "arco_m": 0.8,
+  "visual": [
+    { "bloco": "carga",    "forma": "prisma",  "cor": "gelo",    "escala": 0.6 },
+    { "bloco": "rastro",   "forma": "fagulha", "cor": "gelo",    "escala": 0.3, "quantidade": 5 },
+    { "bloco": "nucleo",   "forma": "prisma",  "cor": "norte",   "escala": 0.5 },
+    { "bloco": "orbita",   "forma": "folha",   "cor": "neblina", "escala": 0.4, "quantidade": 4 },
+    { "bloco": "onda",     "forma": "anel",    "cor": "gelo",    "escala": 1.3 },
+    { "bloco": "explosao", "forma": "estrela", "cor": "norte",   "escala": 1.5, "quantidade": 8 },
+    { "bloco": "pulso",    "forma": "arco",    "cor": "violeta", "escala": 0.9 }
+  ],
+  "som": {
+    "inicio":  { "amostra": "sopro",  "tom": 1.1,  "volume": 0.7 },
+    "laco":    { "amostra": "ave",    "tom": 0.9,  "volume": 0.4 },
+    "impacto": { "amostra": "trinco", "tom": 0.8,  "volume": 1 },
+    "variacao_tom": 0.05,
+    "variacao_volume": 0.1
+  }
+}

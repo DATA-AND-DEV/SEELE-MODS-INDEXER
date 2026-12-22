@@ -1,48 +1,118 @@
-import indice from './busca-indice.js';
-const campo = document.querySelector('#docs-busca');
-const resultados = document.querySelector('#busca-resultados');
-const lista = resultados.querySelector('ul');
-const status = document.querySelector('#busca-status');
-const raiz = new URL('./', import.meta.url);
-const normalizar = texto => texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-const itens = indice.map(item => ({...item, busca: normalizar(item.titulo + ' ' + item.texto)}));
-campo.addEventListener('input', () => {
-  const termos = normalizar(campo.value.trim()).split(/\s+/).filter(Boolean);
-  resultados.hidden = !termos.length;
+const campo = document.querySelector("#docs-busca");
+const resultados = document.querySelector("#busca-resultados");
+const lista = resultados?.querySelector("ul");
+const status = document.querySelector("#busca-status");
+const limpar = document.querySelector("#limpar-busca");
+const raiz = new URL("./", import.meta.url);
+const normalizar = texto => texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+let indice;
+
+async function pesquisar() {
+  const consulta = campo.value;
+  const termos = normalizar(consulta.trim()).split(/\s+/).filter(Boolean);
+  resultados.hidden = true;
+  limpar.hidden = !consulta;
   lista.replaceChildren();
+  status.textContent = "";
   if (!termos.length) return;
-  const encontrados = itens.filter(item => termos.every(termo => item.busca.includes(termo)));
-  status.textContent = encontrados.length ? `${encontrados.length} resultados` : 'Nenhum resultado. Tente outro termo.';
+
+  // Evita carregar a íntegra da biblioteca para quem só quer ler uma página.
+  if (!indice) {
+    try {
+      const modulo = await import("./busca-indice.js");
+      indice = modulo.default.map(item => ({
+        ...item,
+        nome: normalizar(item.titulo),
+        busca: normalizar(item.titulo + " " + item.texto),
+      }));
+    } catch {
+      if (campo.value === consulta) status.textContent = "Não foi possível carregar a busca. Consulte os guias por assunto.";
+      return;
+    }
+    if (campo.value !== consulta) return;
+    lista.replaceChildren();
+  }
+  const relevancia = item => termos.filter(termo => item.nome.includes(termo)).length;
+  const encontrados = indice.filter(item => termos.every(termo => item.busca.includes(termo)))
+    .sort((a, b) => relevancia(b) - relevancia(a));
+  const total = encontrados.length;
+  status.textContent = total ? (total === 1 ? "1 resultado" : `${total} resultados`)
+    : "Nenhum guia encontrado. Tente outra palavra.";
   for (const item of encontrados) {
-    const li = document.createElement('li');
-    const link = document.createElement('a');
+    const li = document.createElement("li");
+    const link = document.createElement("a");
     link.href = new URL(item.url, raiz).href;
     link.textContent = item.titulo;
-    const estado = document.createElement('small');
+    const estado = document.createElement("small");
     estado.textContent = item.estado;
-    li.append(link, estado); lista.append(li);
+    link.append(estado);
+    li.append(link);
+    lista.append(li);
   }
-});
-document.addEventListener('keydown', evento => {
-  if (evento.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) {evento.preventDefault(); campo.focus();}
-  if (evento.key === 'Escape') {campo.value = ''; campo.dispatchEvent(new Event('input')); campo.focus();}
-  if (evento.key === 'ArrowDown' && document.activeElement === campo) {evento.preventDefault(); lista.querySelector('a')?.focus();}
-  if (evento.key === 'ArrowDown' && lista.contains(document.activeElement)) {evento.preventDefault(); document.activeElement.parentElement.nextElementSibling?.querySelector('a')?.focus();}
-  if (evento.key === 'ArrowUp' && lista.contains(document.activeElement)) {evento.preventDefault(); const anterior = document.activeElement.parentElement.previousElementSibling?.querySelector('a'); (anterior || campo).focus();}
-});
-const sumario = document.querySelector('#docs-sumario');
-let numero = 0;
-for (const titulo of document.querySelectorAll('.docs-artigo h2, .docs-artigo h3')) {
-  if (!titulo.id) titulo.id = `secao-${++numero}`;
-  const link = document.createElement('a');link.href = '#' + titulo.id;link.textContent = titulo.textContent;sumario.append(link);
+  resultados.hidden = !total;
 }
-if (matchMedia('(max-width: 800px)').matches) {document.querySelector('.docs-menu').open = false; document.querySelector('.docs-sumario details').open = false;}
 
-for (const botao of document.querySelectorAll('.copiar')) {
-  botao.addEventListener('click', async () => {
-    const codigo = botao.closest('.codigo')?.querySelector('code');
+function limparBusca() {
+  campo.value = "";
+  pesquisar();
+  campo.focus();
+}
+
+if (campo) {
+  campo.addEventListener("input", pesquisar);
+  limpar.addEventListener("click", limparBusca);
+  document.addEventListener("keydown", evento => {
+    if (evento.ctrlKey || evento.metaKey || evento.altKey) return;
+    const ativo = document.activeElement;
+    if (evento.key === "/" && !ativo.matches("input, textarea, select, [contenteditable]")) {
+      evento.preventDefault();
+      campo.focus();
+    } else if (evento.key === "Escape" && (ativo === campo || ativo === limpar || lista.contains(ativo))) {
+      evento.preventDefault();
+      limparBusca();
+    } else if (evento.key === "ArrowDown" && ativo === campo && !resultados.hidden) {
+      evento.preventDefault();
+      lista.querySelector("a")?.focus();
+    } else if (evento.key === "ArrowDown" && lista.contains(ativo)) {
+      evento.preventDefault();
+      ativo.parentElement.nextElementSibling?.querySelector("a")?.focus();
+    } else if (evento.key === "ArrowUp" && lista.contains(ativo)) {
+      evento.preventDefault();
+      (ativo.parentElement.previousElementSibling?.querySelector("a") || campo).focus();
+    }
+  });
+  window.addEventListener("pageshow", () => { if (campo.value) pesquisar(); });
+}
+
+// Inclusive ao seguir um endereço antigo para uma seção que agora é expansível.
+function revelar(hash) {
+  const alvo = document.getElementById(hash.slice(1));
+  const grupo = alvo?.closest("details");
+  if (!grupo) return;
+  grupo.open = true;
+  const foco = alvo === grupo ? grupo.querySelector("summary") : alvo;
+  foco.focus({ preventScroll: true });
+  foco.scrollIntoView({ block: "start" });
+}
+if (location.hash) revelar(location.hash);
+window.addEventListener("hashchange", () => revelar(location.hash));
+for (const link of document.querySelectorAll('a[href^="#"]')) {
+  link.addEventListener("click", evento => {
+    if (!evento.metaKey && !evento.ctrlKey && !evento.shiftKey && !evento.altKey && link.hash === location.hash) {
+      revelar(link.hash);
+    }
+  });
+}
+
+for (const botao of document.querySelectorAll(".copiar")) {
+  botao.addEventListener("click", async () => {
+    const codigo = botao.closest(".codigo")?.querySelector("code");
     if (!codigo) return;
-    try {await navigator.clipboard.writeText(codigo.textContent); botao.textContent = 'Copiado';}
-    catch {botao.textContent = 'Selecione o código para copiar';}
+    try {
+      await navigator.clipboard.writeText(codigo.textContent);
+      botao.textContent = "Copiado";
+    } catch {
+      botao.textContent = "Selecione o código para copiar";
+    }
   });
 }

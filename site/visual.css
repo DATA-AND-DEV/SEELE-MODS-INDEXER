@@ -1,39 +1,238 @@
-/* Identidade compartilhada pelo produto, documentação, catálogo e portal de empresas. */
-@font-face{font-family:Inter;src:url("fontes/inter-latin.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap}
-@font-face{font-family:"Inter Tight";src:url("fontes/inter-tight-latin.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap}
-@font-face{font-family:"JetBrains Mono";src:url("fontes/jetbrains-mono-latin.woff2") format("woff2");font-style:normal;font-weight:400 800;font-display:swap}
-:root{color-scheme:dark;--web-fundo:#101114;--web-texto:#F1F0EB;--web-suave:#B4B4B8;--web-rotulo:#A3A3A9;--web-acento:#FF924E;--web-linha:#343438;--web-linha-forte:#56565A;--web-painel:#191A1D;--web-corpo:Inter,system-ui,sans-serif;--web-titulo:"Inter Tight",Inter,sans-serif;--web-mono:"JetBrains Mono",monospace;--web-raio:16px;--web-pilula:999px;--site-largura:1200px;--site-margem:32px;--site-linha:var(--web-linha);--site-linha-forte:var(--web-linha-forte);--site-texto-suave:var(--web-suave);--site-rotulo:var(--web-rotulo);--seele-negro-absoluto:var(--web-fundo);--seele-negro-painel:#151619;--seele-laranja-nerv:var(--web-acento);--seele-osso:var(--web-texto);--seele-osso-apagado:var(--web-suave);--seele-rotulo-painel:var(--web-rotulo);--seele-linha:var(--web-linha);--seele-linha-forte:var(--web-linha-forte);--seele-display:var(--web-titulo);--seele-mono:var(--web-mono);--seele-raio:var(--web-raio)}
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-padding-top:100px;scroll-behavior:smooth}
-body{margin:0;background:var(--web-fundo);color:var(--web-texto);font:16px/1.6 var(--web-corpo);-webkit-font-smoothing:antialiased}
-a{color:var(--web-acento);text-decoration:none}a:hover{color:#FFA070}
-button,input,select{font:inherit}button,a,input,select,summary{-webkit-tap-highlight-color:transparent}
-:focus-visible{outline:2px solid var(--web-acento);outline-offset:4px}
-::selection{background:var(--web-acento);color:#1A0A04}
-*{scrollbar-width:thin;scrollbar-color:rgba(244,119,50,.45) transparent}
-[hidden]{display:none!important}
-.seele-pagina,.pagina{background-color:var(--web-fundo);background-image:radial-gradient(rgba(255,255,255,.04) 1px,transparent 1px);background-size:6px 6px}
-.cabecalho{position:relative;top:auto;display:flex;align-items:center;gap:24px;min-height:86px;height:auto;width:100%;max-width:1240px;margin:auto;padding:22px 32px;border:0;background:transparent;line-height:1.6}
-.cabecalho__marca{display:flex;align-items:center;gap:10px;text-decoration:none;flex:0 0 auto}
-.cabecalho__marca svg{width:30px;height:30px}.cabecalho__nome{font:700 19px/1 var(--web-titulo);letter-spacing:.02em;color:var(--web-texto)}
-.cabecalho__sub{display:inline;font:12px var(--web-mono);color:var(--web-acento);letter-spacing:0}
-.cabecalho__nav{display:flex;align-items:center;gap:2px;margin:0;letter-spacing:0;font:14px/1.6 var(--web-corpo)}
-.cabecalho__link{color:#C9C3B8;padding:8px 12px;border-radius:var(--web-pilula);white-space:nowrap}
-.cabecalho__link:hover,.cabecalho__link[aria-current=page]{background:rgba(255,255,255,.06);color:var(--web-texto)}
-.cabecalho__acao,.web-botao{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 20px;border:1px solid var(--web-linha-forte);border-radius:var(--web-pilula);background:rgba(255,255,255,.04);color:var(--web-texto);font:500 14px/1.4 var(--web-corpo);letter-spacing:0;text-decoration:none;cursor:pointer}
-.cabecalho__acao{margin-left:auto;background:var(--web-acento);border-color:var(--web-acento);color:#1A0A04;font-weight:600}
-.cabecalho__acao:hover,.web-botao--forte:hover{background:#FF8A4A;border-color:#FF8A4A;color:#1A0A04}
-.web-botao:hover{background:rgba(255,255,255,.08);color:var(--web-texto)}.web-botao--forte{background:var(--web-acento);border-color:var(--web-acento);color:#1A0A04;font-weight:600}
-.web-painel{background:var(--web-painel);border:1px solid var(--web-linha);border-radius:var(--web-raio)}
-.web-rotulo,.seele-rotulo,.rotulo{font:400 11px/1.7 var(--web-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--web-rotulo)}
-.web-titulo{font-family:var(--web-titulo);font-weight:700;letter-spacing:-.05em;line-height:1.05}
-.rodape{max-width:1240px;margin:100px auto 0;padding:28px 32px 40px;width:100%;background:transparent;border-top:1px solid var(--web-linha);gap:24px;font:12px/1.6 var(--web-mono)}
-.rodape__nome,.rodape__sub{font:600 13px var(--web-mono);color:var(--web-texto);letter-spacing:0}.rodape__dominio,.rodape__link{color:var(--web-suave)}.rodape__atalhos{font:12px/1.6 var(--web-corpo);letter-spacing:0;gap:16px}.rodape__marca{gap:10px}
-@media(max-width:900px){.cabecalho{flex-wrap:wrap;gap:12px 16px;padding:18px 24px}.cabecalho__nav{order:3;flex:1 1 100%;width:100%;min-width:0;margin:0;padding:4px 0;gap:2px;border:0;overflow:visible;flex-wrap:wrap}.cabecalho__acao{order:1}.cabecalho__link{padding:8px 10px;font-size:13px}.rodape{margin-top:64px;padding:24px}}
-@media(max-width:540px){:root{--site-margem:20px}.cabecalho{padding:18px 20px}.cabecalho__nav{gap:0}.cabecalho__link{font-size:12px;padding:8px 9px}.cabecalho__acao{min-height:40px;padding:0 18px}.rodape{padding:24px 20px}.web-botao{min-height:48px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+/* A documentação e o catálogo usam as mesmas fontes, todas locais. */
+@font-face { font-family: Inter; src: url("fontes/inter-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Inter Tight"; src: url("fontes/inter-tight-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("fontes/jetbrains-mono-latin.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
 
-.cabecalho__marca img,.cabecalho__marca svg { width: 32px; height: 32px; image-rendering: pixelated; }
-.rodape__marca img,.rodape__marca svg { width: 24px; height: 24px; image-rendering: pixelated; }
-.cabecalho__acao { border-radius: 7px; background: #f4f2e9; color: #151519; border-color: transparent; }
-.cabecalho__acao:hover { background: var(--web-acento); color: #151519; }
+:root {
+  color-scheme: dark;
+  --fundo: var(--seele-ramal-fundo);
+  --painel: var(--seele-ramal-painel);
+  --texto: var(--seele-ramal-texto);
+  --secundario: var(--seele-ramal-secundario);
+  --linha: var(--seele-ramal-filete);
+  --azul: var(--seele-ramal-trilho);
+  --creme: var(--seele-ramal-trilho-texto);
+  --acao: var(--seele-ramal-acao);
+  --tinta: var(--seele-ramal-acao-texto);
+  --link: var(--seele-ramal-marca-canal);
+  --borda: var(--seele-ramal-forte);
+  --raio: var(--seele-raio-cartao);
+  --alerta: var(--seele-ramal-alerta);
+  --largura: min(90%, 1200px);
+}
+:root[data-tema="claro"] { color-scheme: light; }
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-padding: 16px; }
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font: 16px/1.55 Inter, sans-serif;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3, h4 {
+  margin: 0 0 14px;
+  font-family: "Inter Tight", Inter, sans-serif;
+  font-weight: 700;
+  letter-spacing: -.032em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(36px, 4vw, 56px); }
+h2 { font-size: 28px; }
+h3 { font-size: 23px; }
+p { margin: 0 0 18px; max-width: 66ch; color: var(--secundario); }
+article h2 { margin-top: 32px; }
+article h3 { margin-top: 24px; }
+article p, li { line-height: 1.7; }
+li { margin-bottom: 9px; }
+ul, ol { padding-inline-start: 1.6em; }
+code, pre, small, .categoria { font: 14px/1.5 "JetBrains Mono", monospace; }
+small { color: var(--secundario); }
+.categoria { display: block; color: var(--link); margin-bottom: 14px; }
+pre { white-space: break-spaces; overflow-wrap: anywhere; tab-size: 2; }
+.codigo {
+  margin: 16px 0;
+  background: var(--painel);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  padding: 16px;
+}
+.codigo-topo { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.codigo-topo span { color: var(--secundario); font: 14px/1.5 "JetBrains Mono", monospace; }
+.codigo .copiar { font-size: 14px; }
+hr { margin: 16px 0; border: 0; border-top: 1px solid var(--linha); }
+table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.6; }
+th, td { text-align: left; vertical-align: top; padding: 10px; border-bottom: 1px solid var(--linha); }
+th { background: var(--seele-ramal-campo); }
+.tabela { max-width: 100%; overflow-x: auto; }
+
+a, button, summary, select, input { font: inherit; color: inherit; cursor: pointer; min-height: 44px; }
+a, button {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  gap: 9px;
+  font-weight: 600;
+  max-width: 100%;
+}
+button, input, select, .acao, .contorno {
+  background: var(--seele-ramal-campo);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 9px 15px;
+  min-width: 0;
+  max-width: 100%;
+}
+input { cursor: text; }
+input::placeholder { color: var(--secundario); opacity: 1; }
+button:hover { background: var(--seele-ramal-pressionado); }
+a:hover, summary:hover, button.acao:hover { text-decoration: underline; text-underline-offset: 4px; }
+:focus-visible { outline: 3px solid var(--seele-ramal-foco); outline-offset: 3px; }
+main:focus { outline: none; }
+.pular {
+  position: absolute;
+  top: 12px;
+  left: 5%;
+  background: var(--painel);
+  color: var(--texto);
+  transform: translateY(-200%);
+  padding: 10px;
+  z-index: 2;
+}
+.pular:focus { transform: none; }
+.somente-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.voltar, article a, .painel a { color: var(--link); }
+.voltar { margin-bottom: 20px; }
+article :is(p, li, td) a, .painel p a {
+  display: inline;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.acao, button.acao:hover {
+  background: var(--acao);
+  color: var(--tinta);
+  border-color: var(--tinta);
+  justify-content: center;
+}
+.atalho {
+  display: flex;
+  justify-content: space-between;
+  padding: 18px 12px;
+  border-radius: var(--raio);
+  font-size: 15px;
+  border-bottom: 1px solid var(--linha);
+}
+.atalho:hover, .atual {
+  background: var(--seele-ramal-selecao);
+  color: var(--seele-ramal-selecao-texto);
+}
+.atalho span[aria-hidden] { flex: none; }
+
+#topo, #links-principais, .linha, .distribuir, .ferramentas, .rodape nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.distribuir { justify-content: space-between; }
+#topo {
+  background: var(--azul);
+  color: var(--creme);
+  padding: 14px max(5vw, calc(50% - 600px));
+  gap: 42px;
+}
+#topo :focus-visible, .chamada :focus-visible { outline-color: var(--creme); }
+.marca { font: 780 26px "Inter Tight", sans-serif; letter-spacing: -1px; gap: 8px; }
+.dupla-nome span { font-weight: 510; }
+#links-principais { gap: 6px; }
+#links-principais a, #tema { font-size: 15px; padding: 9px 16px; border-radius: var(--raio); }
+#tema { margin-left: auto; background: none; border-color: var(--creme); }
+#tema:hover, #links-principais a:hover { background: var(--seele-ramal-trilho-hover); }
+#links-principais a[aria-current] { background: var(--acao); color: var(--tinta); }
+main, .rodape { width: var(--largura); margin: auto; }
+main { min-height: 76vh; padding: 36px 0 54px; }
+.rodape { border-top: 1px solid var(--linha); padding: 18px 0 30px; font-size: 14px; color: var(--secundario); }
+.rodape details { background: none; border: 0; margin: 0; padding: 0; }
+.rodape details[open] { width: 100%; }
+.rodape summary { width: fit-content; padding: 10px 0; }
+.rodape .institucional { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+.institucional h2 { font-size: 19px; color: var(--texto); margin: 12px 0 4px; }
+.institucional a { display: flex; width: fit-content; min-width: 44px; }
+.rodape .distribuir, .rodape nav { row-gap: 0; }
+
+.ferramentas { margin: 24px 0 14px; gap: 12px; }
+.ferramentas input { flex: 1; min-width: 180px; }
+.leitura { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: min(5vw, 80px); }
+.leitura article { max-width: 68ch; }
+article, aside, .painel, .linha > *, .distribuir > * { min-width: 0; }
+.cartao, .painel, details {
+  border: 1px solid var(--linha);
+  border-radius: var(--seele-raio-painel);
+  background: var(--painel);
+  padding: 24px;
+}
+details { padding: 0 18px; margin: 14px 0; }
+summary { padding: 13px 0; font-weight: 600; }
+details .atalho { margin-bottom: 12px; }
+.painel { align-self: start; }
+.painel > a { display: flex; }
+.painel > code { display: block; margin: 10px 0; }
+.painel h2 { font-size: 23px; margin-top: 8px; }
+.chamada {
+  background: var(--azul);
+  color: var(--creme);
+  padding: 30px;
+  border-radius: var(--seele-raio-painel);
+  margin: 24px 0;
+  gap: 18px;
+}
+.chamada p { color: var(--creme); margin: 0; }
+.chamada small { color: var(--acao); }
+.chamada h2 { margin-top: 10px; }
+
+@media (min-width: 960px) {
+  .ferramentas { margin-top: 10px; }
+  .chamada { padding: 22px 26px; }
+}
+@media (max-width: 940px) {
+  .leitura { grid-template-columns: minmax(0, 1fr); }
+  #topo { gap: 14px; }
+}
+@media (max-width: 720px) {
+  #topo { padding: 10px 5%; gap: 6px; }
+  #links-principais { order: 3; width: 100%; justify-content: space-between; gap: 1px; }
+  #links-principais a, #tema { font-size: 14px; padding: 8px; }
+  .marca { font-size: 23px; }
+  .linha, .distribuir { gap: 10px; }
+  main { padding-top: 24px; }
+  h2 { font-size: 25px; }
+  .voltar { margin-bottom: 8px; }
+  .painel { margin-top: 8px; }
+  .chamada, .painel, .cartao { padding: 18px; }
+  .ferramentas { gap: 8px; }
+  .ferramentas input { flex-basis: 100%; width: 100%; min-width: 0; }
+  .ferramentas select { flex: 1; }
+  .rodape .institucional { grid-template-columns: 1fr; }
+  th, td { padding: 6px; }
+}
+@media (max-width: 400px) {
+  .ferramentas select { flex-basis: 100%; }
+  #links-principais a { padding: 6px; font-size: 13px; }
+}
+@media (min-width: 370px) and (max-width: 720px) {
+  .ferramentas select { flex: 1; padding: 8px; font-size: 14px; }
+}
+@media print {
+  #topo, .pular, .rodape, .ferramentas, .voltar { display: none; }
+  body { color-scheme: light; --fundo: white; --painel: white; --texto: black; --secundario: black; --link: black; }
+  main { width: 100%; padding: 0; }
+}

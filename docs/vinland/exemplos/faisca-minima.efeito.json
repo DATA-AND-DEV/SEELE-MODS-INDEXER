@@ -1,0 +1,16 @@
+{
+  "versao": 1,
+  "nome": "Faísca de exemplo",
+  "evento": "projetil",
+  "arco_m": 0,
+  "visual": [
+    { "bloco": "nucleo", "forma": "esfera", "cor": "sistema", "escala": 0.5 }
+  ],
+  "som": {
+    "inicio":  { "amostra": "sopro",   "tom": 1, "volume": 0.8 },
+    "laco":    { "amostra": "pavio",   "tom": 1, "volume": 0.5 },
+    "impacto": { "amostra": "impacto", "tom": 1, "volume": 0.9 },
+    "variacao_tom": 0,
+    "variacao_volume": 0
+  }
+}
