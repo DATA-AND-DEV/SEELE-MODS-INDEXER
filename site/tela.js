@@ -82,6 +82,17 @@ export function linhasDaFicha(mod, versao) {
 }
 
 /**
+ * O que muda para quem usa um MOD que o próprio SEELE passa a substituir, dito
+ * no painel da ficha. `null` para os outros: o MOD continua no catálogo.
+ */
+export function avisoDeMudanca(id) {
+  return id === "seele/mesa"
+    ? "A partir do SEELE 2.1.0 para computador, a mesa de RPG passa a ser o Vinland. " +
+      "Se você já instalou a Mesa, pode continuar usando e recebendo atualizações."
+    : null;
+}
+
+/**
  * A frase do selo de descontinuação, ou `null` se o MOD segue vivo.
  *
  * «Descontinuado: agora faz parte do SEELE 0.19». O motivo vem de lista
@@ -349,6 +360,8 @@ function telaMod(estado, acoes) {
   painel.append(elemento("p", "instalacao", versao.revogada
     ? "Esta versão não pode ser instalada."
     : "A instalação é feita no app para computador."));
+  const mudanca = avisoDeMudanca(mod.id);
+  if (mudanca) painel.append(elemento("p", null, mudanca));
   painel.append(elemento("code", null, acao.identificador));
   const aviso = avisoDaEscolha(acao);
   if (aviso) painel.append(elemento("p", "alerta", aviso));

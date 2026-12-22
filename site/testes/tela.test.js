@@ -1,8 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 
 import {
   avisoDaEscolha,
+  avisoDeMudanca,
   botoesDeVersao,
   dadosDoCartao,
   linhasDaFicha,
@@ -281,4 +283,20 @@ test("o MOD vivo não tem selo de descontinuação", () => {
 test("descontinuar não é revogar: o selo do cartão não vira «revogada»", () => {
   const mod = { ...MOD_DE_DUAS, descontinuado: { desde: 1, motivo: "incorporado-ao-produto", produto: "0.19" } };
   assert.equal(dadosDoCartao(mod, "2.0.0", AGORA).nivel, "oficial");
+});
+
+test("só a ficha da Mesa diz que a mesa de RPG passa a ser o Vinland", () => {
+  assert.equal(avisoDeMudanca("seele/mesa"),
+    "A partir do SEELE 2.1.0 para computador, a mesa de RPG passa a ser o Vinland. " +
+    "Se você já instalou a Mesa, pode continuar usando e recebendo atualizações.");
+  for (const id of ["seele/estilo", "seele/multiplayer", "seele/perfis", "outra/mesa"]) {
+    assert.equal(avisoDeMudanca(id), null, id);
+  }
+});
+
+test("a página do catálogo se apresenta como SEELE MODS", () => {
+  // O roteiro que publica o app procura este texto em mods.seele.sh e para
+  // quando não o acha. O título que o `app.js` põe depois não serve: ele lê o
+  // HTML sem rodar a página.
+  assert.match(readFileSync(new URL("../index.html", import.meta.url), "utf8"), /<title>[^<]*SEELE MODS[^<]*<\/title>/);
 });
