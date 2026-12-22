@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#14151b">
-<title>SEELE MODS: o catálogo de mods da comunidade</title>
+<meta name="theme-color" content="#242F7B">
+<title>Catálogo de MODs · SEELE</title>
 <meta name="description"
       content="O índice de mods do SEELE: temas, painéis, sons e integrações que passaram pela avaliação, num catálogo assinado e instalável direto do app.">
 <!-- Nenhum script externo, nenhuma folha externa, nenhum pixel. A CSP diz
@@ -17,69 +17,67 @@
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="fontes.css">
-<link rel="stylesheet" href="tokens.css?v=frequencia">
-<link rel="stylesheet" href="casca.css?v=frequencia">
-<link rel="stylesheet" href="estilo.css?v=frequencia">
+<script src="tema.js"></script>
+<link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="visual.css">
 <link rel="stylesheet" href="catalogo-visual.css">
-<link rel="stylesheet" href="frequencia.css">
+<script type="module" src="menu.js"></script>
+<script type="module" src="app.js"></script>
 </head>
 <body>
-<div class="pagina">
-<!-- Cabeçalho e rodapé comuns de get, docs e mods: ferramentas/padrao.py (test_padrao.py confere). -->
-<a class="proto-pular pular" href="#corpo">Pular para o conteúdo</a>
-<header class="proto-header" id="topo">
-<div class="proto-nav">
-<a class="proto-marca" href="https://get.seele.sh/" aria-label="SEELE, início"><svg class="marca-chama" viewBox="0 0 64 64" width="36" height="36" aria-hidden="true" focusable="false"><g transform="translate(32 32) scale(1.148) translate(-32 -33)"><path fill="#E0560F" d="M13.5 36C13 28 17.5 22 22 17c2.5-3 3.5-6 3-10 4.5 3 7 7.5 7.5 12C34 14 38 9.5 44 6c-1 5 0 9 2.5 13 3 4.5 5 10 4 17Z"/><ellipse fill="#E0560F" cx="32" cy="42" rx="20" ry="18"/><circle fill="#1C1410" cx="25.8" cy="42.1" r="4.1"/><circle fill="#1C1410" cx="38.8" cy="42.1" r="4.1"/></g></svg><span class="dupla-nome">SEE<span>LE</span></span></a>
-<button type="button" class="proto-menu" aria-expanded="false" aria-controls="links-principais">Menu</button>
-<nav id="links-principais" aria-label="Navegação principal"><a href="https://get.seele.sh/#recursos">Recursos</a><a href="https://get.seele.sh/planos/">Planos</a><a href="https://docs.seele.sh/">Docs</a><a href="https://mods.seele.sh/" aria-current="page">Mods</a><a href="https://get.seele.sh/duvidas/">Dúvidas</a></nav>
-<a class="proto-conta" href="https://seele.sh/">Abrir no navegador</a>
-<a class="proto-download" href="https://get.seele.sh/downloads/">Baixar <span aria-hidden="true">↓</span></a>
-</div>
+<a class="pular" href="#corpo">Pular para o conteúdo</a>
+<header id="topo">
+  <a class="marca" href="https://get.seele.sh/" aria-label="SEELE, início"><svg class="marca-chama" viewBox="0 0 64 64" width="32" height="32" aria-hidden="true" focusable="false"><g transform="translate(32 32) scale(1.148) translate(-32 -33)"><path fill="#E0560F" d="M13.5 36C13 28 17.5 22 22 17c2.5-3 3.5-6 3-10 4.5 3 7 7.5 7.5 12C34 14 38 9.5 44 6c-1 5 0 9 2.5 13 3 4.5 5 10 4 17Z"/><ellipse fill="#E0560F" cx="32" cy="42" rx="20" ry="18"/><circle fill="#1C1410" cx="25.8" cy="42.1" r="4.1"/><circle fill="#1C1410" cx="38.8" cy="42.1" r="4.1"/></g></svg><span class="dupla-nome">SEE<span>LE</span></span></a>
+  <nav id="links-principais" aria-label="Navegação principal"><a href="https://docs.seele.sh/">Documentação</a><a href="#/catalogo" aria-current="page">MODs</a><a href="https://docs.seele.sh/vinland/">Vinland</a></nav>
+  <button type="button" id="tema" hidden>☼ Claro</button>
 </header>
-
-  <nav class="catalogo-nav" aria-label="Catálogo de MODs">
-    <a href="#/" data-ir="catalogo">Catálogo</a>
-    <a href="https://docs.seele.sh/mods/">Criar um MOD</a>
-    <a href="#/revogacoes" data-ir="revogacoes">Revogações</a>
-    <a href="#/publicar" data-ir="publicar">Publicar</a>
-  </nav>
-
-  <section class="catalogo-intro" aria-labelledby="titulo-catalogo">
-    <div class="catalogo-apresentacao">
-      <span class="web-rotulo">Extensões da comunidade</span>
-      <h1 id="titulo-catalogo">Seu SEELE.<br><span>Do seu jeito.</span></h1>
-      <p class="catalogo-lead">MODs para mudar a aparência, jogar com seu grupo e criar novas possibilidades para o seu servidor.</p>
+<main id="corpo" tabindex="-1">
+  <div id="consulta">
+    <div class="distribuir">
+      <div><h1 id="titulo-catalogo">Catálogo de MODs</h1>
+        <p>Veja o que cada MOD faz e quais dados pode acessar.</p>
+      </div>
+      <a class="acao" href="guia/">Criar um MOD <span aria-hidden="true">→</span></a>
     </div>
-    <div class="catalogo-cena" aria-hidden="true">
-      <div class="catalogo-base"></div>
-      <img class="catalogo-mascote" src="chama.svg" width="160" height="160" alt="">
+    <div class="ferramentas" role="search">
+      <input id="busca" type="search" aria-label="Buscar MODs por nome, identificador, autor ou repositório"
+             placeholder="Buscar por nome ou identificador" autocomplete="off">
+      <select id="nivel" aria-label="Filtrar por nível"><option value="">Todos</option></select>
+      <select id="ordem" aria-label="Ordenar catálogo"></select>
     </div>
-    <div class="catalogo-consulta">
-      <label class="cabecalho__busca">
-        <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-          <circle cx="8.5" cy="8.5" r="5.5"></circle><path d="m13 13 4 4"></path>
-        </svg>
-        <input id="busca" type="search" placeholder="Buscar MODs, autores e repositórios"
-               spellcheck="false" autocomplete="off" aria-label="Buscar no catálogo">
-      </label>
-      <p class="catalogo-ajuda">A instalação e a gestão são feitas no app para computador.</p>
-    </div>
-  </section>
-  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
-
-  <main class="corpo" id="corpo" tabindex="-1"></main>
-
-<footer class="proto-footer">
-<div class="proto-footgrid">
-<div><a class="proto-marca" href="https://get.seele.sh/" aria-label="SEELE, início"><svg class="marca-chama" viewBox="0 0 64 64" width="44" height="44" aria-hidden="true" focusable="false"><g transform="translate(32 32) scale(1.148) translate(-32 -33)"><path fill="#E0560F" d="M13.5 36C13 28 17.5 22 22 17c2.5-3 3.5-6 3-10 4.5 3 7 7.5 7.5 12C34 14 38 9.5 44 6c-1 5 0 9 2.5 13 3 4.5 5 10 4 17Z"/><ellipse fill="#E0560F" cx="32" cy="42" rx="20" ry="18"/><ellipse fill="#FFF8EF" cx="25.5" cy="43" rx="4.4" ry="5.2"/><circle fill="#1C1410" cx="25.8" cy="42.1" r="2.3"/><circle fill="#FFF8EF" cx="24.926" cy="41.134" r=".782"/><ellipse fill="#FFF8EF" cx="38.5" cy="43" rx="4.4" ry="5.2"/><circle fill="#1C1410" cx="38.8" cy="42.1" r="2.3"/><circle fill="#FFF8EF" cx="37.926" cy="41.134" r=".782"/></g></svg><span class="dupla-nome">SEE<span>LE</span></span></a><p>Voz, tela e mensagens em grupo.</p></div>
-<div><h2>Produto</h2><a href="https://get.seele.sh/downloads/">Downloads</a><a href="https://seele.sh/">SEELE no navegador</a><a href="https://get.seele.sh/planos/">Planos</a><a href="https://get.seele.sh/servidor-na-vps/">Servidor na VPS</a><a href="https://get.seele.sh/empresas/">Empresas</a></div><div><h2>Projeto</h2><a href="https://docs.seele.sh/">Documentação</a><a href="https://mods.seele.sh/">Catálogo de Mods</a><a href="https://get.seele.sh/premium/">Premium (em breve)</a><a href="https://get.seele.sh/#apoie">Apoie o SEELE</a><a href="https://get.seele.sh/video/seele-em-2min.mp4">Vídeo da versão anterior</a></div><div><h2>Ajuda</h2><a href="https://get.seele.sh/duvidas/">Dúvidas</a><a href="https://get.seele.sh/conta/">Conta</a><a href="https://get.seele.sh/privacidade/">Privacidade</a><a href="mailto:contact@seele.sh">Escreva para o SEELE</a></div>
-</div>
-<div class="proto-creditos"><span>SEELE 2.0 · AGPL-3.0-only</span><nav aria-label="Arquivos do catálogo"><a href="chave.pub">Chave pública</a><a href="catalogo.json">catalogo.json</a><a href="revogacoes.json">revogacoes.json</a></nav></div>
+  </div>
+  <div class="situacao distribuir">
+    <div id="aviso" role="status"><noscript>Ative o JavaScript para conferir e consultar o catálogo.</noscript></div>
+    <nav class="linha" aria-label="Ações do catálogo">
+      <a href="#/publicar">Publicar</a>
+      <a href="#/revogacoes">Revogações <span aria-hidden="true">→</span></a>
+    </nav>
+  </div>
+  <div id="resumo" class="somente-leitor" role="status"></div>
+  <div id="resultados"></div>
+  <section class="chamada distribuir">
+  <div><small>VINLAND / CRIAÇÃO</small>
+    <h2>Crie seu primeiro livro de regras</h2>
+    <p>Baixe um exemplo, mude uma origem e teste o resultado no Vinland.</p>
+  </div>
+  <a class="acao" href="https://docs.seele.sh/vinland/">Abrir guia do Vinland <span aria-hidden="true">→</span></a>
+</section>
+</main>
+<footer class="rodape">
+  <div class="distribuir">
+    <span>SEELE 2.0 · AGPL-3.0-only</span>
+    <nav class="linha" aria-label="Acessar o SEELE">
+      <a class="proto-conta" href="https://seele.sh/">Abrir no navegador</a>
+      <a href="https://get.seele.sh/downloads/">Baixar <span aria-hidden="true">↓</span></a>
+    </nav>
+  </div>
+  <div class="distribuir">
+    <details><summary>Mais sobre o SEELE</summary>
+      <nav class="institucional" aria-label="Links institucionais"><div><h2>Produto</h2><a href="https://get.seele.sh/downloads/">Downloads</a><a href="https://seele.sh/">SEELE no navegador</a><a href="https://get.seele.sh/planos/">Planos</a><a href="https://get.seele.sh/servidor-na-vps/">Servidor na VPS</a><a href="https://get.seele.sh/empresas/">Empresas</a></div><div><h2>Projeto</h2><a href="https://docs.seele.sh/">Documentação</a><a href="https://mods.seele.sh/">Catálogo de Mods</a><a href="https://get.seele.sh/premium/">Premium (em breve)</a><a href="https://get.seele.sh/#apoie">Apoie o SEELE</a><a href="https://get.seele.sh/video/seele-em-2min.mp4">Vídeo da versão anterior</a></div><div><h2>Ajuda</h2><a href="https://get.seele.sh/duvidas/">Dúvidas</a><a href="https://get.seele.sh/conta/">Conta</a><a href="https://get.seele.sh/privacidade/">Privacidade</a><a href="mailto:contact@seele.sh">Escreva para o SEELE</a></div></nav>
+      <a href="https://get.seele.sh/#recursos">Recursos do SEELE</a>
+    </details>
+    <nav aria-label="Arquivos do catálogo"><a href="chave.pub">Chave pública</a><a href="catalogo.json">catalogo.json</a><a href="revogacoes.json">revogacoes.json</a></nav>
+  </div>
 </footer>
-</div>
-<script type="module" src="menu.js"></script>
-<script type="module" src="app.js?v=frequencia"></script>
 </body>
 </html>

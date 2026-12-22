@@ -33,7 +33,7 @@ function documento(cookie) {
     replaceChildren() { this.filhos = []; },
     append(...f) { this.filhos.push(...f); },
   };
-  return { cookie, conta, createElement: criar, querySelector: (s) => (s === ".proto-header .proto-conta" ? conta : null) };
+  return { cookie, conta, createElement: criar, querySelector: (s) => (s === ".rodape .proto-conta" ? conta : null) };
 }
 
 test("logado, o link da conta vira «Meu painel» no get", async () => {
@@ -45,7 +45,7 @@ test("logado, o link da conta vira «Meu painel» no get", async () => {
   assert.equal(doc.conta.filhos.at(-1).textContent, "Meu painel");
 });
 
-test("sem o indicador, o cabeçalho fica como veio", async () => {
+test("sem o indicador, o rodapé fica como veio", async () => {
   const { mostrarAConta } = await import("../menu.js");
   const doc = documento("seele_logado=0");
   assert.equal(mostrarAConta(doc), false);

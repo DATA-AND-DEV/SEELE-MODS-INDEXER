@@ -24,10 +24,10 @@ export const MOTIVOS = {
 
 /** O que a avaliação achou de incomum, e que é legítimo. */
 export const NOTAS = {
-  "fala-com-terceiro": "conversa com um serviço de fora durante a sessão",
-  "guarda-dados-na-maquina": "grava coisas na sua máquina, na pasta dele",
-  "substitui-a-interface-inteira": "repinta a janela toda, e não uma parte",
-  "roda-no-servidor": "tem uma metade que roda na máquina de quem hospeda",
+  "fala-com-terceiro": "Comunica-se com serviços externos durante a sessão.",
+  "guarda-dados-na-maquina": "Guarda dados na pasta do MOD no seu computador.",
+  "substitui-a-interface-inteira": "Muda toda a interface do aplicativo.",
+  "roda-no-servidor": "Parte do MOD roda no servidor.",
 };
 
 /**
@@ -85,6 +85,7 @@ export const ROTULOS_DE_NIVEL = {
  *
  * Nenhuma delas oferece «tentar assim mesmo» (ADR 0029). */
 export const FALHAS = {
+  "json-ilegivel": "O catálogo chegou em um formato inesperado. Recarregue a página ou consulte o catálogo pelo app.",
   "sem-resposta":
     "mods.seele.sh não respondeu. Se você estava entrando num servidor com mod, é por isso que não entrou — a lista dos mods vem daqui.",
   "assinatura-nao-confere":

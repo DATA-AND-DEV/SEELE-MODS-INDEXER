@@ -3,33 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#14151b">
+<meta name="theme-color" content="#242F7B">
 <title>A 0.17: o que mudou e a compatibilidade · Documentação do SEELE</title>
+<script src="../tema.js"></script>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../fontes.css"><link rel="stylesheet" href="../casca.css"><link rel="stylesheet" href="../estilo.css"><link rel="stylesheet" href="../docs.css"><link rel="stylesheet" href="../visual.css"><link rel="stylesheet" href="../docs-visual.css"><link rel="stylesheet" href="../frequencia.css">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../visual.css">
+<link rel="stylesheet" href="../docs-visual.css">
 </head>
 <body>
-<a class="proto-pular pular" href="#conteudo">Pular para o conteúdo</a>
-<header class="proto-header" id="topo">
-<div class="proto-nav">
-<a class="proto-marca" href="https://get.seele.sh/" aria-label="SEELE, início"><svg class="marca-chama" viewBox="0 0 64 64" width="36" height="36" aria-hidden="true" focusable="false"><g transform="translate(32 32) scale(1.148) translate(-32 -33)"><path fill="#E0560F" d="M13.5 36C13 28 17.5 22 22 17c2.5-3 3.5-6 3-10 4.5 3 7 7.5 7.5 12C34 14 38 9.5 44 6c-1 5 0 9 2.5 13 3 4.5 5 10 4 17Z"/><ellipse fill="#E0560F" cx="32" cy="42" rx="20" ry="18"/><circle fill="#1C1410" cx="25.8" cy="42.1" r="4.1"/><circle fill="#1C1410" cx="38.8" cy="42.1" r="4.1"/></g></svg><span class="dupla-nome">SEE<span>LE</span></span></a>
-<button type="button" class="proto-menu" aria-expanded="false" aria-controls="links-principais">Menu</button>
-<nav id="links-principais" aria-label="Navegação principal"><a href="https://get.seele.sh/#recursos">Recursos</a><a href="https://get.seele.sh/planos/">Planos</a><a href="https://docs.seele.sh/" aria-current="page">Docs</a><a href="https://mods.seele.sh/">Mods</a><a href="https://get.seele.sh/duvidas/">Dúvidas</a></nav>
-<a class="proto-conta" href="https://seele.sh/">Abrir no navegador</a>
-<a class="proto-download" href="https://get.seele.sh/downloads/">Baixar <span aria-hidden="true">↓</span></a>
-</div>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header id="topo">
+  <a class="marca" href="https://get.seele.sh/" aria-label="SEELE, início"><svg class="marca-chama" viewBox="0 0 64 64" width="32" height="32" aria-hidden="true" focusable="false"><g transform="translate(32 32) scale(1.148) translate(-32 -33)"><path fill="#E0560F" d="M13.5 36C13 28 17.5 22 22 17c2.5-3 3.5-6 3-10 4.5 3 7 7.5 7.5 12C34 14 38 9.5 44 6c-1 5 0 9 2.5 13 3 4.5 5 10 4 17Z"/><ellipse fill="#E0560F" cx="32" cy="42" rx="20" ry="18"/><circle fill="#1C1410" cx="25.8" cy="42.1" r="4.1"/><circle fill="#1C1410" cx="38.8" cy="42.1" r="4.1"/></g></svg><span class="dupla-nome">SEE<span>LE</span></span></a>
+  <nav id="links-principais" aria-label="Navegação principal"><a href="https://docs.seele.sh/" aria-current="page">Documentação</a><a href="https://mods.seele.sh/#/catalogo">MODs</a><a href="https://docs.seele.sh/vinland/">Vinland</a></nav>
+  <button type="button" id="tema" hidden>☼ Claro</button>
 </header>
-<div class="docs">
-<aside class="docs-lateral">
-<label class="docs-busca" for="docs-busca">Buscar na documentação<span class="docs-campo"><input id="docs-busca" type="search" placeholder="Buscar…" autocomplete="off" aria-controls="busca-resultados"><kbd aria-hidden="true">/</kbd></span></label>
-<div id="busca-resultados" role="region" aria-label="Resultados da busca" hidden><p id="busca-status" role="status" aria-live="polite"></p><ul></ul></div>
-<details class="docs-menu" open><summary>Navegar na documentação</summary><nav class="docs-nav" aria-label="Documentação"><a href="../">Visão geral</a><div class="docs-tarefas"><span class="rotulo">Por tarefa</span><a href="../primeiros-passos/#instalar">Instalar o SEELE</a><a href="../primeiros-passos/#hospedar">Hospedar um servidor</a><a href="../primeiros-passos/#entrar-num-servidor">Entrar por convite</a><a href="../servidor-na-vps/">Servidor numa VPS</a><a href="../novidades-2-0/">O que mudou na 2.0</a><a href="../mods/">Criar um MOD</a></div><ul><li><span class="rotulo">Começar</span><ul><li><a href="../primeiros-passos/">Primeiros passos no SEELE 2.0</a></li><li><a href="../novidades-2-0-3/">O que mudou na 2.0.3</a></li><li><a href="../novidades-2-0/">O que mudou na 2.0</a></li></ul></li><li><span class="rotulo">Servidor sempre no ar</span><ul><li><a href="../servidor-na-vps/">Servidor cego numa VPS</a></li><li><a href="../vps-se-anuncia/">O servidor de VPS se anuncia no ponto (ADR 0079)</a></li><li><a href="../servidor-cego/">Como funciona o servidor cego (ADR 0076)</a></li></ul></li><li><span class="rotulo">Conexão, voz e vídeo</span><ul><li><a href="../nuvem/">A nuvem de voz e tela, opcional (ADR 0075)</a></li><li><a href="../webrtc/">A linha 2 fala WebRTC (ADR 0063)</a></li></ul></li><li><span class="rotulo">Identidade e permissões</span><ul><li><a href="../identidade/">A identidade é uma por máquina (ADR 0061)</a></li><li><a href="../codigo/">O código de uma pessoa (ADR 0060)</a></li><li><a href="../codigo-do-servidor/">O código e o nome seele:// de um servidor (ADR 0069)</a></li><li><a href="../registro-assinado/">O registro assinado no ponto de encontro (ADR 0062)</a></li><li><a href="../cargos/">Cargos e permissões (ADR 0064)</a></li></ul></li><li><span class="rotulo">MODs</span><ul><li><a href="../api-dos-mods/">A API dos MODs (contratos congelados)</a></li></ul></li><li><span class="rotulo">Arquitetura</span><ul><li><a href="../decisoes/">As decisões de arquitetura (índice dos ADRs)</a></li></ul></li><li><details><summary>Referências (históricas, 1.2)</summary><ul><li><a href="../primeiros-passos-1-2/">Primeiros passos no SEELE 1.2.0</a></li></ul></details></li><li><details><summary>Referências (históricas, 0.19)</summary><ul><li><a href="../usar-a-0-19/">Usar o SEELE 0.19</a></li><li><a href="../como-se-faz-um-mod/">Como se faz um MOD (por dentro)</a></li></ul></details></li><li><details><summary>Referências (históricas, 0.18)</summary><ul><li><a href="../usar-a-0-18/">Usar o SEELE 0.18 (histórico)</a></li></ul></details></li><li><details open><summary>Referências (históricas, até a 0.17.3)</summary><ul><li><a href="../usar-a-0-17/">Usar o SEELE até a 0.17.3 (histórico)</a></li><li><a href="../novidades-0-17/" aria-current="page">A 0.17: o que mudou e a compatibilidade</a></li></ul></details></li><li><details><summary>Referências (históricas, escritas para a 0.16)</summary><ul><li><a href="../inicio/">O SEELE: instalar, começar, compartilhar a tela (0.16)</a></li><li><a href="../windows/">Windows (0.16)</a></li><li><a href="../homebrew/">Instalar pelo Homebrew (0.16)</a></li><li><a href="../versoes-lado-a-lado/">Versões lado a lado (0.16)</a></li><li><a href="../glossario/">Glossário</a></li><li><a href="../alcance-pela-internet/">Alcançar de fora (a linha 1)</a></li><li><a href="../ponto-de-encontro/">O ponto de encontro</a></li><li><a href="../atualizacao/">Assinatura e atualização (0.16)</a></li></ul></details></li></ul></nav></details></aside>
-<main id="conteudo" tabindex="-1" class="painel docs-artigo"><h1>A 0.17: o que mudou e a compatibilidade</h1><aside class="painel aviso" aria-label="De onde vem esta página"><p><strong>HISTÓRICO.</strong> Registro de uma versão anterior. Confira a versão e a nota desta página antes de aplicar os passos à versão que você usa. Notas publicadas da 0.17.0; não descrevem o SEELE 0.18.</p><details><summary>Fonte e revisão</summary><p class="docs-origem">SEELE/empacotar/notas/0.17.0.md · igual ao commit fec5e0c448b4 · sha256 36ef4060da45</p></details></aside><h3 id="a-0-17-nao-conversa-com-a-0-16">A 0.17 não conversa com a 0.16</h3>
+<main id="conteudo" tabindex="-1">
+<a class="voltar" href="../"><span aria-hidden="true">←</span> Documentação</a>
+<div class="leitura">
+<article class="docs-artigo">
+  <span class="categoria">REFERÊNCIAS (HISTÓRICAS, ATÉ A 0.17.3)</span>
+  <h1>A 0.17: o que mudou e a compatibilidade</h1>
+  <aside class="painel aviso" aria-label="De onde vem esta página"><p><strong>HISTÓRICO.</strong> Registro de uma versão anterior. Confira a versão e a nota desta página antes de aplicar os passos à versão que você usa. Notas publicadas da 0.17.0; não descrevem o SEELE 0.18.</p><details><summary>Fonte e revisão</summary><p class="docs-origem">SEELE/empacotar/notas/0.17.0.md · igual ao commit fec5e0c448b4 · sha256 36ef4060da45</p></details></aside>
+<details class="sumario"><summary>Nesta página</summary><nav id="docs-sumario" aria-label="Nesta página"><a href="#a-0-17-nao-conversa-com-a-0-16">A 0.17 não conversa com a 0.16</a><a href="#a-0-17-fala-o-servidor-2-0-pelo-webrtc">A 0.17 fala o Servidor 2.0, pelo WebRTC</a><a href="#a-0-16-continua-abrindo-guardada-ao-lado">A 0.16 continua abrindo, guardada ao lado</a><a href="#pela-internet-tambem-do-navegador">Pela internet, também do navegador</a><a href="#enderecos-novos-e-o-seele-no-navegador-comeca-do-zero">Endereços novos, e o SEELE no navegador começa do zero</a><a href="#varios-servidores-ao-mesmo-tempo-e-a-voz-em-um-so">Vários servidores ao mesmo tempo, e a voz em um só</a><a href="#cargos-e-um-dono-declarado">Cargos, e um dono declarado</a><a href="#hospedar-um-servidor-antigo-nada-muda-antes-de-voce-confirmar">Hospedar um servidor antigo: nada muda antes de você confirmar</a><a href="#uma-cara-nova">Uma cara nova</a><a href="#limites-e-pendencias-desta-versao">Limites e pendências desta versão</a></nav></details>
+  <h2 id="a-0-17-nao-conversa-com-a-0-16" tabindex="-1">A 0.17 não conversa com a 0.16</h2>
 <p>A 0.17 fala o Servidor 2.0, que usa outra conexão, o WebRTC. Ela não conversa com a 0.16 nem com as anteriores, em nenhuma direção: quem ficar na 0.16 não entra nos servidores da 0.17, e a 0.17 não entra nos servidores da 0.16 sozinha.</p>
 <p>A 0.16 continua disponível: ao atualizar, o SEELE guarda as suas conversas e o servidor que você hospeda para o Servidor 1.0 e abre a 0.16 ao lado quando um link ou um servidor pedir.</p>
 <p>Ao instalar, o SEELE fecha, e quem estiver no servidor que você hospeda sai junto. Combine com o seu grupo antes: todos precisam da 0.17 para continuar juntos no Servidor 2.0.</p>
-<h3 id="a-0-17-fala-o-servidor-2-0-pelo-webrtc">A 0.17 fala o Servidor 2.0, pelo WebRTC</h3>
+<h2 id="a-0-17-fala-o-servidor-2-0-pelo-webrtc" tabindex="-1">A 0.17 fala o Servidor 2.0, pelo WebRTC</h2>
 <p>O SEELE trocou a conexão de rede: o QUIC saiu, e o app, o <code>seeled</code> e a página do navegador passam a falar WebRTC, a mesma tecnologia das chamadas de vídeo no navegador. A 0.17 fala o <strong>Servidor 2.0</strong>.</p>
 <p>A chave do servidor que você hospeda <strong>não muda</strong>: quem já entrou nele continua reconhecendo a mesma impressão digital.</p>
 <p><strong>Os dois não se entendem em nenhuma direção.</strong> Um servidor hospedado na 0.16 fala o Servidor 1.0, e a 0.17 o abre pela 0.16 guardada ao lado (abaixo). Quem ainda está na 0.16 e recebe um link da 0.17 lê que precisa de uma versão mais nova.</p>
@@ -37,27 +40,27 @@
 <p>Uma 0.16 que digita à mão o endereço de um servidor 0.17, sem link, não recebe frase nenhuma: a tela diz que nada respondeu.</p>
 <p><strong>No navegador</strong>, quando a conexão segura com o servidor não se confirma, a página diz que a verificação falhou, e não por quê: o navegador não conta a causa. O app diz quando a chave do servidor mudou.</p>
 <p>Medido na página do navegador (Chromium 149 e WebKit 26.5), com a fila real do <code>rtc-web.js</code> contra o eco de produto: 10 rodadas por configuração, nos dois sentidos (32 MiB subindo e os mesmos descendo), com 1 e 4 canais, 0 perdas de voz nas 40 rodadas. O p99 da voz com a subida saturada ficou em 21 a 57 ms, e na descida em 1,4 a 65 ms. Limites: isto não prova voz sem perda sob qualquer carga; a CPU disputada não foi repetida pela página; a variação grande que o spike viu (8 a 9 % de perda, depois 17 de 102) não reapareceu e a origem dela segue indeterminada; o app nativo e redes reais não entraram nesta medida.</p>
-<h3 id="a-0-16-continua-abrindo-guardada-ao-lado">A 0.16 continua abrindo, guardada ao lado</h3>
+<h2 id="a-0-16-continua-abrindo-guardada-ao-lado" tabindex="-1">A 0.16 continua abrindo, guardada ao lado</h2>
 <p>Na primeira vez que abre, <strong>antes de mexer em qualquer coisa</strong>, a 0.17 copia os dados da 0.16 (o servidor que você hospeda, a lista de servidores, as preferências) para uma pasta só do Servidor 1.0, e baixa a 0.16 em segundo plano, uma vez. A sua identidade não é copiada: é a mesma nas duas. Isso foi medido sobre um perfil de verdade, criado pela 0.16.0 publicada, no Mac e no Windows: até você confirmar, o banco do servidor e o registro dele ficam byte a byte iguais, e a conversão faz antes uma cópia conferida do banco como a 0.16 o deixou. No Mac, a 0.17 chegou pelo atualizador do app, e a pasta do Servidor 1.0 também foi conferida; no Windows, a 0.17 foi aberta trocando o programa por uma compilação de teste, e não pelo atualizador. O download da 0.16 em segundo plano e o link de um servidor 1.0 abrindo a 0.16 não fizeram parte dessa medida.</p>
 <p>Daí em diante, um link de um servidor 1.0 abre a 0.16 noutra janela, e ao hospedar dá para escolher o Servidor 2.0, que é o padrão, o Servidor 1.0 ou o Servidor 0.15.</p>
-<h3 id="pela-internet-tambem-do-navegador">Pela internet, também do navegador</h3>
+<h2 id="pela-internet-tambem-do-navegador" tabindex="-1">Pela internet, também do navegador</h2>
 <p>O navegador tem o caminho de entrada pelo ponto de encontro; hospedar continua só no app. O smoke externo de <code>rendzvous.seele.sh</code> permanece um gate de ativação, ainda não executado: não há PASS externo da build final.</p>
 <p>Na mesma rede local, uma rodada de uma hora, com o servidor num Mac, quem fala num Windows e quem ouve no Safari do simulador do iOS, instalado na Tela de Início, recebeu todos os pulsos sintéticos, sem perda. Não foi medida na build final a travessia entre duas casas pelo ponto de produção, nem esse caminho externo no Chrome e no Firefox.</p>
 <p>A conversa vai direto entre as máquinas: o SEELE não usa servidor de retransmissão (TURN), por decisão, e o ponto de encontro só apresenta os dois lados. Duas redes com NAT simétrico, ou uma rede que só sai por um proxy sem UDP direto, não se alcançam assim, e a tela diz que o caminho não abriu, em vez de ficar conectando.</p>
-<h3 id="enderecos-novos-e-o-seele-no-navegador-comeca-do-zero">Endereços novos, e o SEELE no navegador começa do zero</h3>
+<h2 id="enderecos-novos-e-o-seele-no-navegador-comeca-do-zero" tabindex="-1">Endereços novos, e o SEELE no navegador começa do zero</h2>
 <p>O SEELE passou para o domínio seele.sh: o app no navegador em <strong>seele.sh</strong>, o site e os downloads em <strong>get.seele.sh</strong>, a documentação em <strong>docs.seele.sh</strong>, o índice de MODs em <strong>mods.seele.sh</strong> e o ponto de encontro em <strong>rendzvous.seele.sh</strong>. O domínio antigo será desligado, e a 0.17 não depende dele: um convite antigo colado ainda diz o servidor e o ponto de encontro, que é lido no endereço novo.</p>
 <p><strong>No navegador, a identidade é nova.</strong> Ela fica guardada no navegador, presa ao endereço em que foi criada, e não passa sozinha do endereço antigo para o novo. Quem usava o SEELE pelo navegador entra em seele.sh como uma pessoa nova: os cargos e os acessos da identidade antiga não vêm junto, e quem administra o servidor pode admitir de novo, com um convite novo. O app no computador mantém a identidade dele.</p>
-<h3 id="varios-servidores-ao-mesmo-tempo-e-a-voz-em-um-so">Vários servidores ao mesmo tempo, e a voz em um só</h3>
+<h2 id="varios-servidores-ao-mesmo-tempo-e-a-voz-em-um-so" tabindex="-1">Vários servidores ao mesmo tempo, e a voz em um só</h2>
 <p>Dá para estar em <strong>vários servidores ao mesmo tempo</strong>, inclusive enquanto você hospeda o seu: trocar de servidor na trilha não desconecta os outros, e sair de um não mexe nos demais nem no que você hospeda.</p>
 <p><strong>O microfone vai para um servidor de cada vez</strong>, o que está com a voz. Trazer a voz para outro é um ato seu: entrar numa sala de voz dele. O microfone para no anterior antes de abrir no novo, e o anterior sai da sala de voz. Fora do servidor com a voz, não se ouve a voz dos outros servidores; o texto, a presença e as telas continuam chegando. Isso foi provado em teste, no transporte da 0.17: com três servidores de verdade, contando a voz que chega a cada um durante três trocas, nenhum instante teve dois servidores recebendo a voz.</p>
-<h3 id="cargos-e-um-dono-declarado">Cargos, e um dono declarado</h3>
+<h2 id="cargos-e-um-dono-declarado" tabindex="-1">Cargos, e um dono declarado</h2>
 <p>Quem entra primeiro num servidor <strong>não vira mais o dono</strong>. O dono é declarado pela máquina que hospeda, pela impressão da chave dele, e cargos dão a cada pessoa o que ela pode fazer. O servidor confere cada pedido: ninguém se dá um cargo acima do próprio, nem concede uma permissão que não tem, e a migração dos papéis de antes não dá a ninguém mais do que já tinha. No app, quem hospeda é o dono do próprio servidor, e a sala pessoal é da pessoa dona da chave dela. No <code>seeled</code>, o dono é declarado com <code>seeled --proprietario &lt;impressão&gt;</code>; ele não lê arquivo de configuração.</p>
-<h3 id="hospedar-um-servidor-antigo-nada-muda-antes-de-voce-confirmar">Hospedar um servidor antigo: nada muda antes de você confirmar</h3>
+<h2 id="hospedar-um-servidor-antigo-nada-muda-antes-de-voce-confirmar" tabindex="-1">Hospedar um servidor antigo: nada muda antes de você confirmar</h2>
 <p>Na tela ANTES DE HOSPEDAR, escolher ATUALIZAR ou DESLIGAR um MOD que esta versão não roda <strong>não toca nos dados do servidor</strong>: a escolha fica guardada, e a tela diz «a aplicar ao hospedar». É o botão do fim que faz tudo, nesta ordem: uma cópia de segurança nova e verificada, a conversão dos dados para esta versão, as suas escolhas de MOD e só então a subida. Quem hospeda não é perguntado de novo pelos MODs que acabou de escolher. Desistir e voltar mostra a mesma escolha, e você pode desfazê-la. Cada escolha vale para o servidor em que você a fez, e nenhum outro servidor guardado muda. Medido no Mac nativo pela interface (XCTest de macOS, 26 e 27/10, a build final), com um app de teste isolado (bundle-id próprio, perfil descartável, feed local, chave efêmera) e um servidor de fixture da 0.15 com os Perfis 3.3.1, partindo do 0.16.0 publicado e do 0.16.1: nada mudou no banco antes do botão do fim, e a cópia verificada saiu antes da conversão. O MOD novo veio do catálogo OFICIAL ASSINADO, servido localmente com as assinaturas conferidas pela chave do app (o domínio novo ainda não está no ar); esse catálogo tem os MODs da API 6. As versões da API 7 dos MODs oficiais foram testadas à parte e ainda não estão no catálogo público. Sobre uma pasta que a 0.16 de verdade criou, a primeira abertura foi medida à parte (acima).</p>
 <p><strong>O que não faz:</strong> converter sem a cópia; atualizar o MOD de servidores parados pela gestão de MODs (ali só o pacote chega a esta máquina, e a tela diz isso).</p>
-<h3 id="uma-cara-nova">Uma cara nova</h3>
+<h2 id="uma-cara-nova" tabindex="-1">Uma cara nova</h2>
 <p>A tela inicial passou a ocupar a largura toda, e a ligação ganhou uma vista própria, com quem está nela. Antes de hospedar, a tela separa três coisas: os dados do servidor (e se eles vão ser convertidos), a versão do servidor (e quem consegue entrar) e os MODs.</p>
-<h3 id="limites-e-pendencias-desta-versao">Limites e pendências desta versão</h3>
+<h2 id="limites-e-pendencias-desta-versao" tabindex="-1">Limites e pendências desta versão</h2>
 <p><strong>Medido, com o alcance de cada medida (25 e 26/10/2026):</strong></p>
 <ul><li>Windows 11 real, checkout isolado: o app compilou (perfil dev) e 8 testes</li></ul>
 <p>  passaram, entre eles a voz depois de voltar ao servidor e a pausa e o fim da   tela com reconexão. Outros 8 testes, diferentes dos de conformidade e dos do   jitter, passaram com o codec oficial (<code>SEELE_EXIGE_CODEC=1</code>), só com imagens   geradas;</p>
@@ -124,15 +127,38 @@
 <p>  pedido de uma geração anterior: o erro e o sucesso tardios de outra geração   são descartados, com teste;</p>
 <ul><li>a leitura de tela abortada, e o quadro e o som de uma leitura velha;</li><li>o RUSTSEC-2026-0387: o DTLS passou a usar o backend aws-lc-rs do dimpl, e a</li></ul>
 <p>  cadeia crypto-bigint e elliptic-curve saiu.</p>
-<p><strong>Sobre o guia da API 7 dos MODs:</strong> o guia interno, <code>api/README.md</code> neste repositório, foi conferido com o código (<code>APIS_ACEITAS</code>, <code>APIS_POR_LINHA</code>, a capacidade <code>acoes</code>, as recusas). O guia externo, o do indexador, vive em outro repositório. Ele foi atualizado localmente, no repositório dele, para a API 7, a linha 2 e a 0.17, mantendo a API 6 e as linhas legadas, e conferido contra os contratos, o código e os testes focados do guia (não foi uma auditoria integral do indexador): o teste do guia em Python passa e o em Node também. Nada foi publicado, e o exemplo do contador segue na API 6, de propósito. Nenhum dos dois diz que a 0.17 foi publicada.</p></main><aside class="docs-sumario"><details open><summary>Nesta página</summary><nav id="docs-sumario" aria-label="Nesta página"></nav></details></aside>
+<p><strong>Sobre o guia da API 7 dos MODs:</strong> o guia interno, <code>api/README.md</code> neste repositório, foi conferido com o código (<code>APIS_ACEITAS</code>, <code>APIS_POR_LINHA</code>, a capacidade <code>acoes</code>, as recusas). O guia externo, o do indexador, vive em outro repositório. Ele foi atualizado localmente, no repositório dele, para a API 7, a linha 2 e a 0.17, mantendo a API 6 e as linhas legadas, e conferido contra os contratos, o código e os testes focados do guia (não foi uma auditoria integral do indexador): o teste do guia em Python passa e o em Node também. Nada foi publicado, e o exemplo do contador segue na API 6, de propósito. Nenhum dos dois diz que a 0.17 foi publicada.</p>
+</article>
+<aside class="painel relacionados">
+  <div class="ferramentas" role="search">
+  <input type="search" id="docs-busca" aria-label="Buscar nos guias" placeholder="Buscar nos guias"
+         autocomplete="off" aria-controls="busca-resultados" aria-keyshortcuts="/">
+  <button type="button" id="limpar-busca" hidden>Limpar</button>
 </div>
-<footer class="proto-footer">
-<div class="proto-footgrid">
-<div><a class="proto-marca" href="https://get.seele.sh/" aria-label="SEELE, início"><svg class="marca-chama" viewBox="0 0 64 64" width="44" height="44" aria-hidden="true" focusable="false"><g transform="translate(32 32) scale(1.148) translate(-32 -33)"><path fill="#E0560F" d="M13.5 36C13 28 17.5 22 22 17c2.5-3 3.5-6 3-10 4.5 3 7 7.5 7.5 12C34 14 38 9.5 44 6c-1 5 0 9 2.5 13 3 4.5 5 10 4 17Z"/><ellipse fill="#E0560F" cx="32" cy="42" rx="20" ry="18"/><ellipse fill="#FFF8EF" cx="25.5" cy="43" rx="4.4" ry="5.2"/><circle fill="#1C1410" cx="25.8" cy="42.1" r="2.3"/><circle fill="#FFF8EF" cx="24.926" cy="41.134" r=".782"/><ellipse fill="#FFF8EF" cx="38.5" cy="43" rx="4.4" ry="5.2"/><circle fill="#1C1410" cx="38.8" cy="42.1" r="2.3"/><circle fill="#FFF8EF" cx="37.926" cy="41.134" r=".782"/></g></svg><span class="dupla-nome">SEE<span>LE</span></span></a><p>Voz, tela e mensagens em grupo.</p></div>
-<div><h2>Produto</h2><a href="https://get.seele.sh/downloads/">Downloads</a><a href="https://seele.sh/">SEELE no navegador</a><a href="https://get.seele.sh/planos/">Planos</a><a href="https://get.seele.sh/servidor-na-vps/">Servidor na VPS</a><a href="https://get.seele.sh/empresas/">Empresas</a></div><div><h2>Projeto</h2><a href="https://docs.seele.sh/">Documentação</a><a href="https://mods.seele.sh/">Catálogo de Mods</a><a href="https://get.seele.sh/premium/">Premium (em breve)</a><a href="https://get.seele.sh/#apoie">Apoie o SEELE</a><a href="https://get.seele.sh/video/seele-em-2min.mp4">Vídeo da versão anterior</a></div><div><h2>Ajuda</h2><a href="https://get.seele.sh/duvidas/">Dúvidas</a><a href="https://get.seele.sh/conta/">Conta</a><a href="https://get.seele.sh/privacidade/">Privacidade</a><a href="mailto:contact@seele.sh">Escreva para o SEELE</a></div>
+<p id="busca-status" role="status"></p>
+<nav id="busca-resultados" aria-label="Resultados da busca" hidden><ul></ul></nav>
+  <h2>Continue lendo</h2>
+  <a class="atalho" href="../usar-a-0-17/">Usar o SEELE até a 0.17.3 (histórico)<span aria-hidden="true">→</span></a><a class="atalho" href="../">Todos os guias<span aria-hidden="true">→</span></a>
+</aside>
 </div>
-<div class="proto-creditos"><span>SEELE 2.0 · AGPL-3.0-only</span></div>
+</main>
+<footer class="rodape">
+  <div class="distribuir">
+    <span>SEELE 2.0 · AGPL-3.0-only</span>
+    <nav class="linha" aria-label="Acessar o SEELE">
+      <a class="proto-conta" href="https://seele.sh/">Abrir no navegador</a>
+      <a href="https://get.seele.sh/downloads/">Baixar <span aria-hidden="true">↓</span></a>
+    </nav>
+  </div>
+  <div class="distribuir">
+    <details><summary>Mais sobre o SEELE</summary>
+      <nav class="institucional" aria-label="Links institucionais"><div><h2>Produto</h2><a href="https://get.seele.sh/downloads/">Downloads</a><a href="https://seele.sh/">SEELE no navegador</a><a href="https://get.seele.sh/planos/">Planos</a><a href="https://get.seele.sh/servidor-na-vps/">Servidor na VPS</a><a href="https://get.seele.sh/empresas/">Empresas</a></div><div><h2>Projeto</h2><a href="https://docs.seele.sh/">Documentação</a><a href="https://mods.seele.sh/">Catálogo de Mods</a><a href="https://get.seele.sh/premium/">Premium (em breve)</a><a href="https://get.seele.sh/#apoie">Apoie o SEELE</a><a href="https://get.seele.sh/video/seele-em-2min.mp4">Vídeo da versão anterior</a></div><div><h2>Ajuda</h2><a href="https://get.seele.sh/duvidas/">Dúvidas</a><a href="https://get.seele.sh/conta/">Conta</a><a href="https://get.seele.sh/privacidade/">Privacidade</a><a href="mailto:contact@seele.sh">Escreva para o SEELE</a></div></nav>
+      <a href="https://get.seele.sh/#recursos">Recursos do SEELE</a>
+    </details>
+
+  </div>
 </footer>
-<script type="module" src="../menu.js"></script><script type="module" src="../docs.js"></script>
+<script type="module" src="../menu.js"></script>
+<script type="module" src="../docs.js"></script>
 </body>
 </html>

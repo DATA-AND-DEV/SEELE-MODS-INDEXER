@@ -3,41 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#14151b">
+<meta name="theme-color" content="#242F7B">
 <title>Servidor cego numa VPS · Documentação do SEELE</title>
+<script src="../tema.js"></script>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../fontes.css"><link rel="stylesheet" href="../casca.css"><link rel="stylesheet" href="../estilo.css"><link rel="stylesheet" href="../docs.css"><link rel="stylesheet" href="../visual.css"><link rel="stylesheet" href="../docs-visual.css"><link rel="stylesheet" href="../frequencia.css">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../visual.css">
+<link rel="stylesheet" href="../docs-visual.css">
 </head>
 <body>
-<a class="proto-pular pular" href="#conteudo">Pular para o conteúdo</a>
-<header class="proto-header" id="topo">
-<div class="proto-nav">
-<a class="proto-marca" href="https://get.seele.sh/" aria-label="SEELE, início"><svg class="marca-chama" viewBox="0 0 64 64" width="36" height="36" aria-hidden="true" focusable="false"><g transform="translate(32 32) scale(1.148) translate(-32 -33)"><path fill="#E0560F" d="M13.5 36C13 28 17.5 22 22 17c2.5-3 3.5-6 3-10 4.5 3 7 7.5 7.5 12C34 14 38 9.5 44 6c-1 5 0 9 2.5 13 3 4.5 5 10 4 17Z"/><ellipse fill="#E0560F" cx="32" cy="42" rx="20" ry="18"/><circle fill="#1C1410" cx="25.8" cy="42.1" r="4.1"/><circle fill="#1C1410" cx="38.8" cy="42.1" r="4.1"/></g></svg><span class="dupla-nome">SEE<span>LE</span></span></a>
-<button type="button" class="proto-menu" aria-expanded="false" aria-controls="links-principais">Menu</button>
-<nav id="links-principais" aria-label="Navegação principal"><a href="https://get.seele.sh/#recursos">Recursos</a><a href="https://get.seele.sh/planos/">Planos</a><a href="https://docs.seele.sh/" aria-current="page">Docs</a><a href="https://mods.seele.sh/">Mods</a><a href="https://get.seele.sh/duvidas/">Dúvidas</a></nav>
-<a class="proto-conta" href="https://seele.sh/">Abrir no navegador</a>
-<a class="proto-download" href="https://get.seele.sh/downloads/">Baixar <span aria-hidden="true">↓</span></a>
-</div>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header id="topo">
+  <a class="marca" href="https://get.seele.sh/" aria-label="SEELE, início"><svg class="marca-chama" viewBox="0 0 64 64" width="32" height="32" aria-hidden="true" focusable="false"><g transform="translate(32 32) scale(1.148) translate(-32 -33)"><path fill="#E0560F" d="M13.5 36C13 28 17.5 22 22 17c2.5-3 3.5-6 3-10 4.5 3 7 7.5 7.5 12C34 14 38 9.5 44 6c-1 5 0 9 2.5 13 3 4.5 5 10 4 17Z"/><ellipse fill="#E0560F" cx="32" cy="42" rx="20" ry="18"/><circle fill="#1C1410" cx="25.8" cy="42.1" r="4.1"/><circle fill="#1C1410" cx="38.8" cy="42.1" r="4.1"/></g></svg><span class="dupla-nome">SEE<span>LE</span></span></a>
+  <nav id="links-principais" aria-label="Navegação principal"><a href="https://docs.seele.sh/" aria-current="page">Documentação</a><a href="https://mods.seele.sh/#/catalogo">MODs</a><a href="https://docs.seele.sh/vinland/">Vinland</a></nav>
+  <button type="button" id="tema" hidden>☼ Claro</button>
 </header>
-<div class="docs">
-<aside class="docs-lateral">
-<label class="docs-busca" for="docs-busca">Buscar na documentação<span class="docs-campo"><input id="docs-busca" type="search" placeholder="Buscar…" autocomplete="off" aria-controls="busca-resultados"><kbd aria-hidden="true">/</kbd></span></label>
-<div id="busca-resultados" role="region" aria-label="Resultados da busca" hidden><p id="busca-status" role="status" aria-live="polite"></p><ul></ul></div>
-<details class="docs-menu" open><summary>Navegar na documentação</summary><nav class="docs-nav" aria-label="Documentação"><a href="../">Visão geral</a><div class="docs-tarefas"><span class="rotulo">Por tarefa</span><a href="../primeiros-passos/#instalar">Instalar o SEELE</a><a href="../primeiros-passos/#hospedar">Hospedar um servidor</a><a href="../primeiros-passos/#entrar-num-servidor">Entrar por convite</a><a href="../servidor-na-vps/">Servidor numa VPS</a><a href="../novidades-2-0/">O que mudou na 2.0</a><a href="../mods/">Criar um MOD</a></div><ul><li><span class="rotulo">Começar</span><ul><li><a href="../primeiros-passos/">Primeiros passos no SEELE 2.0</a></li><li><a href="../novidades-2-0-3/">O que mudou na 2.0.3</a></li><li><a href="../novidades-2-0/">O que mudou na 2.0</a></li></ul></li><li><span class="rotulo">Servidor sempre no ar</span><ul><li><a href="../servidor-na-vps/" aria-current="page">Servidor cego numa VPS</a></li><li><a href="../vps-se-anuncia/">O servidor de VPS se anuncia no ponto (ADR 0079)</a></li><li><a href="../servidor-cego/">Como funciona o servidor cego (ADR 0076)</a></li></ul></li><li><span class="rotulo">Conexão, voz e vídeo</span><ul><li><a href="../nuvem/">A nuvem de voz e tela, opcional (ADR 0075)</a></li><li><a href="../webrtc/">A linha 2 fala WebRTC (ADR 0063)</a></li></ul></li><li><span class="rotulo">Identidade e permissões</span><ul><li><a href="../identidade/">A identidade é uma por máquina (ADR 0061)</a></li><li><a href="../codigo/">O código de uma pessoa (ADR 0060)</a></li><li><a href="../codigo-do-servidor/">O código e o nome seele:// de um servidor (ADR 0069)</a></li><li><a href="../registro-assinado/">O registro assinado no ponto de encontro (ADR 0062)</a></li><li><a href="../cargos/">Cargos e permissões (ADR 0064)</a></li></ul></li><li><span class="rotulo">MODs</span><ul><li><a href="../api-dos-mods/">A API dos MODs (contratos congelados)</a></li></ul></li><li><span class="rotulo">Arquitetura</span><ul><li><a href="../decisoes/">As decisões de arquitetura (índice dos ADRs)</a></li></ul></li><li><details><summary>Referências (históricas, 1.2)</summary><ul><li><a href="../primeiros-passos-1-2/">Primeiros passos no SEELE 1.2.0</a></li></ul></details></li><li><details><summary>Referências (históricas, 0.19)</summary><ul><li><a href="../usar-a-0-19/">Usar o SEELE 0.19</a></li><li><a href="../como-se-faz-um-mod/">Como se faz um MOD (por dentro)</a></li></ul></details></li><li><details><summary>Referências (históricas, 0.18)</summary><ul><li><a href="../usar-a-0-18/">Usar o SEELE 0.18 (histórico)</a></li></ul></details></li><li><details><summary>Referências (históricas, até a 0.17.3)</summary><ul><li><a href="../usar-a-0-17/">Usar o SEELE até a 0.17.3 (histórico)</a></li><li><a href="../novidades-0-17/">A 0.17: o que mudou e a compatibilidade</a></li></ul></details></li><li><details><summary>Referências (históricas, escritas para a 0.16)</summary><ul><li><a href="../inicio/">O SEELE: instalar, começar, compartilhar a tela (0.16)</a></li><li><a href="../windows/">Windows (0.16)</a></li><li><a href="../homebrew/">Instalar pelo Homebrew (0.16)</a></li><li><a href="../versoes-lado-a-lado/">Versões lado a lado (0.16)</a></li><li><a href="../glossario/">Glossário</a></li><li><a href="../alcance-pela-internet/">Alcançar de fora (a linha 1)</a></li><li><a href="../ponto-de-encontro/">O ponto de encontro</a></li><li><a href="../atualizacao/">Assinatura e atualização (0.16)</a></li></ul></details></li></ul></nav></details></aside>
-<main id="conteudo" tabindex="-1" class="painel docs-artigo"><h1>Servidor cego numa VPS</h1><aside class="painel aviso" aria-label="De onde vem esta página"><p><strong>GUIA DE USO.</strong> Instruções para a versão indicada. Instalar o servidor cego numa VPS com um comando, quanto custa e o caminho pelo Docker.</p><details><summary>Fonte e revisão</summary><p class="docs-origem">SEELE/docs/servidor-na-vps.md · igual ao commit 56ecc0cc04c0 · sha256 49acd74fd072</p></details></aside><p>Uma VPS é um computador alugado que fica ligado o tempo todo num centro de dados. Com o servidor SEELE nela, o seu grupo tem um lugar sempre no ar: não depende de o computador de ninguém estar ligado.</p>
+<main id="conteudo" tabindex="-1">
+<a class="voltar" href="../"><span aria-hidden="true">←</span> Documentação</a>
+<div class="leitura">
+<article class="docs-artigo">
+  <span class="categoria">SERVIDOR SEMPRE NO AR</span>
+  <h1>Servidor cego numa VPS</h1>
+  <aside class="painel aviso" aria-label="De onde vem esta página"><p><strong>GUIA DE USO.</strong> Instruções para a versão indicada. Instalar o servidor cego numa VPS com um comando, quanto custa e o caminho pelo Docker.</p><details><summary>Fonte e revisão</summary><p class="docs-origem">SEELE/docs/servidor-na-vps.md · igual ao commit 56ecc0cc04c0 · sha256 49acd74fd072</p></details></aside>
+<details class="sumario"><summary>Nesta página</summary><nav id="docs-sumario" aria-label="Nesta página"><a href="#o-que-e-um-servidor-cego">O que é um servidor cego</a><a href="#o-que-ele-ainda-ve">O que ele ainda vê</a><a href="#o-que-muda-em-relacao-a-um-servidor-comum">O que muda em relação a um servidor comum</a><a href="#o-que-fica-de-fora">O que fica de fora</a><a href="#quanto-custa">Quanto custa</a><a href="#instalar-com-um-comando">Instalar com um comando</a><a href="#libere-a-porta-no-painel-do-provedor">Libere a porta no painel do provedor</a><a href="#opcoes">Opções</a><a href="#ver-se-esta-no-ar">Ver se está no ar</a><a href="#chamar-mais-gente">Chamar mais gente</a><a href="#o-codigo-e-o-nome">O código e o nome</a><a href="#espaco-dos-anexos">Espaço dos anexos</a><a href="#copia-de-seguranca">Cópia de segurança</a><a href="#atualizar">Atualizar</a><a href="#desinstalar">Desinstalar</a><a href="#pelo-docker">Pelo Docker</a><a href="#um-servidor-comum-sem-ser-cego">Um servidor comum, sem ser cego</a><a href="#detalhes-tecnicos">Detalhes técnicos</a></nav></details>
+  <p>Uma VPS é um computador alugado que fica ligado o tempo todo num centro de dados. Com o servidor SEELE nela, o seu grupo tem um lugar sempre no ar: não depende de o computador de ninguém estar ligado.</p>
 <p>Este guia instala o servidor <strong>cego</strong>, que é o jeito recomendado para uma VPS. Ele é a versão técnica do passo a passo em <a href="https://get.seele.sh/servidor-na-vps/">get.seele.sh/servidor-na-vps</a>, que mostra também como alugar a máquina e entrar nela por SSH.</p>
-<h3 id="o-que-e-um-servidor-cego">O que é um servidor cego</h3>
+<h2 id="o-que-e-um-servidor-cego" tabindex="-1">O que é um servidor cego</h2>
 <p><strong>O servidor guarda tudo trancado; só quem está no grupo tem a chave.</strong></p>
 <p>As mensagens, os arquivos, a voz, a tela e a câmera saem do aplicativo de cada pessoa já criptografados. O servidor recebe, guarda e repassa, mas não consegue abrir. Quem cuida da VPS (você, a empresa que aluga a máquina ou qualquer pessoa que tenha acesso a ela) também não consegue ler, mesmo com acesso a tudo o que está no disco.</p>
 <p>A chave fica nos aplicativos de quem está no grupo. Quando alguém novo entra, um membro que já tem a chave a entrega, cifrada só para essa pessoa. Isso acontece sozinho, assim que um membro estiver conectado, ou na hora, se quem convidou deixou a chave junto com o convite.</p>
-<h3 id="o-que-ele-ainda-ve">O que ele ainda vê</h3>
+<h2 id="o-que-ele-ainda-ve" tabindex="-1">O que ele ainda vê</h2>
 <p>Para funcionar, o servidor precisa saber algumas coisas. Ele não vê o conteúdo, mas vê:</p>
 <ul><li><strong>quem</strong> está conectado;</li><li><strong>de que endereço de internet (IP)</strong> cada pessoa se conecta;</li><li><strong>quando</strong> cada pessoa entra e sai, e em que sala ou canal está;</li><li><strong>o tamanho</strong> do que passa (uma mensagem longa parece maior que uma curta,</li></ul>
 <p>  mas o tamanho exato fica escondido);</p>
 <ul><li>o que ele precisa para decidir quem pode o quê: os apelidos, os cargos e as</li></ul>
 <p>  permissões, os convites, quem foi removido, e os nomes das salas e dos   canais.</p>
-<h3 id="o-que-muda-em-relacao-a-um-servidor-comum">O que muda em relação a um servidor comum</h3>
+<h2 id="o-que-muda-em-relacao-a-um-servidor-comum" tabindex="-1">O que muda em relação a um servidor comum</h2>
 <ul><li><strong>O servidor não modera o conteúdo</strong>, porque não consegue ler. Moderar</li></ul>
 <p>  continua sendo coisa de pessoas: os cargos, apagar mensagens e remover alguém   do grupo funcionam como sempre.</p>
 <ul><li><strong>Mods que leem mensagens não rodam no servidor.</strong> Eles rodam no aplicativo</li></ul>
@@ -50,9 +53,9 @@
 <p>  em cego depois, nem voltar atrás.</p>
 <ul><li>Nesta versão, o servidor cego não usa a Cloudflare para a voz e a tela: elas</li></ul>
 <p>  passam pelo próprio servidor, também trancadas.</p>
-<h3 id="o-que-fica-de-fora">O que fica de fora</h3>
+<h2 id="o-que-fica-de-fora" tabindex="-1">O que fica de fora</h2>
 <p>Essa proteção vale para o programa do servidor como o SEELE o publica. Quem trocar o programa da VPS por um adulterado poderia, por exemplo, colocar no grupo alguém que ninguém convidou, e os aplicativos entregariam a chave a essa pessoa como a qualquer membro. Nesta versão o aplicativo ainda não mostra a lista de quem recebeu a chave, que deixaria perceber alguém a mais; contra um servidor adulterado, cada aplicativo só recusa duas transmissões de voz ou de tela com a mesma marca de remetente. Por isso instale o servidor pelo comando publicado e não deixe ninguém trocar o programa da VPS.</p>
-<h3 id="quanto-custa">Quanto custa</h3>
+<h2 id="quanto-custa" tabindex="-1">Quanto custa</h2>
 <p>Uma VPS pequena custa, em geral, <strong>de R$ 25 a R$ 60 por mês</strong> (algo entre 5 e 10 dólares ou euros). Para um grupo de amigos, procure:</p>
 <ul><li>1 processador (vCPU) e 1 GB de memória (o servidor cabe em menos, mas a</li></ul>
 <p>  folga ajuda);</p>
@@ -60,7 +63,7 @@
 <p>  muito. Um grupo de 10 pessoas com uma tela em alta resolução por 3 horas   por dia passa de 2 TB por mês. Há provedores que incluem 20 TB no plano mais   barato;</p>
 <ul><li><strong>Debian 12 ou Ubuntu 22.04/24.04</strong> como sistema, e um processador x86_64</li></ul>
 <p>  (às vezes chamado de &quot;AMD64&quot; ou &quot;Intel&quot;). Para máquinas ARM (arm64), veja   Pelo Docker.</p>
-<h3 id="instalar-com-um-comando">Instalar com um comando</h3>
+<h2 id="instalar-com-um-comando" tabindex="-1">Instalar com um comando</h2>
 <p>Entre na VPS pelo terminal (o provedor explica como; normalmente é <code>ssh root@ENDERECO-DA-VPS</code>) e rode:</p>
 <div class="codigo"><div class="codigo-topo"><span>sh</span><button type="button" class="copiar botao">Copiar código</button></div><pre tabindex="0"><code>curl -fsSL https://get.seele.sh/vps | sudo sh</code></pre></div>
 <p>O endereço <code>get.seele.sh/vps</code> serve o <code>install.sh</code> deste repositório com o servidor cego já escolhido: é o mesmo que rodar <code>sh install.sh --servidor --cego</code>. Opções a mais vão depois de <code>sh -s --</code>, como em <code>curl -fsSL https://get.seele.sh/vps | sudo sh -s -- --porta 8384</code> (veja Opções).</p>
@@ -86,13 +89,13 @@ sudo sh vps</code></pre></div>
 <p><strong>Se o endereço do link começar com 10., 172. ou 192.168.</strong>, a VPS só conhece o endereço interno dela, e o script avisa. O jeito mais simples é dizer o endereço público já na instalação (o painel do provedor mostra):</p>
 <div class="codigo"><div class="codigo-topo"><span>sh</span><button type="button" class="copiar botao">Copiar código</button></div><pre tabindex="0"><code>curl -fsSL https://get.seele.sh/vps | sudo sh -s -- --endereco 203.0.113.7</code></pre></div>
 <p>Se o convite já saiu, troque no link esse número pelo endereço público, mantendo o <code>:8383</code> e todo o resto. Para os próximos convites pelo terminal: <code>seeled convite --endereco 203.0.113.7 &quot;nome da pessoa&quot;</code>.</p>
-<h3 id="libere-a-porta-no-painel-do-provedor">Libere a porta no painel do provedor</h3>
+<h2 id="libere-a-porta-no-painel-do-provedor" tabindex="-1">Libere a porta no painel do provedor</h2>
 <p>Muitos provedores têm um firewall próprio, fora da máquina, no painel do site (às vezes chamado de &quot;grupo de segurança&quot; ou &quot;regras de entrada&quot;). Se o seu tiver, libere ali a <strong>porta 8383, tipo UDP</strong>, para entrada, de qualquer origem (<code>0.0.0.0/0</code> e <code>::/0</code>). Sem isso ninguém alcança o servidor, mesmo com ele no ar. Na Vultr e na Hetzner esse firewall vem desligado; na AWS, na Oracle Cloud e no Google Cloud ele vem ligado.</p>
-<h3 id="opcoes">Opções</h3>
+<h2 id="opcoes" tabindex="-1">Opções</h2>
 <p>As opções vão depois de <code>sh -s --</code> (ou direto, com o arquivo baixado: <code>sudo sh vps --porta 8384</code>):</p>
-<div class="tabela" tabindex="0" role="region" aria-label="Tabela de referência"><table><thead><tr><th scope="col">Opção</th><th scope="col">O que faz</th></tr></thead><tbody><tr><td><code>--endereco 203.0.113.7</code></td><td>o endereço público que vai no convite do dono (IP ou nome, com <code>:porta</code> se quiser)</td></tr><tr><td><code>--porta 8384</code></td><td>outra porta UDP no lugar da 8383, de 1024 a 65535</td></tr><tr><td><code>--sem-anunciar</code></td><td>não anuncia o servidor no ponto de encontro: o código e o nome não o acham, só o convite completo (ver O código e o nome)</td></tr><tr><td><code>--anunciar</code></td><td>volta a anunciar, depois de um <code>--sem-anunciar</code></td></tr><tr><td><code>--desinstalar</code></td><td>para e tira o serviço; os dados ficam</td></tr><tr><td><code>--ajuda</code></td><td>mostra as opções</td></tr></tbody></table></div>
+<div class="tabela" tabindex="0" role="region" aria-label="Tabela 1 · Opção / O que faz"><table><thead><tr><th scope="col">Opção</th><th scope="col">O que faz</th></tr></thead><tbody><tr><td><code>--endereco 203.0.113.7</code></td><td>o endereço público que vai no convite do dono (IP ou nome, com <code>:porta</code> se quiser)</td></tr><tr><td><code>--porta 8384</code></td><td>outra porta UDP no lugar da 8383, de 1024 a 65535</td></tr><tr><td><code>--sem-anunciar</code></td><td>não anuncia o servidor no ponto de encontro: o código e o nome não o acham, só o convite completo (ver O código e o nome)</td></tr><tr><td><code>--anunciar</code></td><td>volta a anunciar, depois de um <code>--sem-anunciar</code></td></tr><tr><td><code>--desinstalar</code></td><td>para e tira o serviço; os dados ficam</td></tr><tr><td><code>--ajuda</code></td><td>mostra as opções</td></tr></tbody></table></div>
 <p>Com <code>--porta</code>, a porta vai à unidade do systemd, ao <code>ufw</code> e ao convite do dono. Rodar de novo sem <code>--porta</code> mantém a que está instalada; rodar com outra troca a porta e fecha a antiga no <code>ufw</code>. Libere a porta nova no painel do provedor também.</p>
-<h3 id="ver-se-esta-no-ar">Ver se está no ar</h3>
+<h2 id="ver-se-esta-no-ar" tabindex="-1">Ver se está no ar</h2>
 <div class="codigo"><div class="codigo-topo"><span>sh</span><button type="button" class="copiar botao">Copiar código</button></div><pre tabindex="0"><code>systemctl status seeled</code></pre></div>
 <p>Procure <strong>active (running)</strong> em verde. Para ver o que o servidor está dizendo:</p>
 <div class="codigo"><div class="codigo-topo"><span>sh</span><button type="button" class="copiar botao">Copiar código</button></div><pre tabindex="0"><code>journalctl -u seeled -n 50        # as últimas 50 linhas
@@ -102,22 +105,22 @@ journalctl -u seeled -f           # acompanhando ao vivo (Ctrl+C para sair)</cod
 <div class="codigo"><div class="codigo-topo"><span>sh</span><button type="button" class="copiar botao">Copiar código</button></div><pre tabindex="0"><code>sudo systemctl stop seeled
 sudo systemctl start seeled
 sudo systemctl restart seeled</code></pre></div>
-<h3 id="chamar-mais-gente">Chamar mais gente</h3>
+<h2 id="chamar-mais-gente" tabindex="-1">Chamar mais gente</h2>
 <p>O jeito simples é pelo aplicativo: clique no selo <strong>Servidor cego</strong>, no alto do servidor, e em <strong>Convidar com a chave</strong>. O link leva a chave junto, então quem entra por ele lê a conversa na hora: mande só para quem vai entrar. Ele vale para uma pessoa. Pelo terminal da VPS também dá (sem a chave: quem entra recebe a chave de um membro conectado):</p>
 <div class="codigo"><div class="codigo-topo"><span>sh</span><button type="button" class="copiar botao">Copiar código</button></div><pre tabindex="0"><code>sudo -u seele env SEELE_DB=/var/lib/seele/seele.db seeled convite &quot;nome da pessoa&quot;</code></pre></div>
 <p>Cada convite vale uma vez só, por sete dias.</p>
-<h3 id="o-codigo-e-o-nome">O código e o nome</h3>
+<h2 id="o-codigo-e-o-nome" tabindex="-1">O código e o nome</h2>
 <p>Todo servidor tem um <strong>código</strong>, como <code>HGGAN-47VNY-SBMNK-9T2NK</code>, que sai da identificação dele: o convite curto <code>seele://HGGAN-47VNY-SBMNK-9T2NK</code> cabe numa mensagem e dá para ditar. E um servidor pode ganhar um <strong>nome</strong> (<code>seele://meugrupo</code>), que aponta para o código. Nos dois casos, quem entra não tem o endereço da VPS: o app pergunta ao <strong>ponto de encontro</strong> do SEELE quem mora naquele código, e confere, na hora de conectar, que o servidor que respondeu é mesmo o daquele código.</p>
 <p>Para isso o servidor se <strong>anuncia</strong> no ponto de encontro: o instalador o liga com <code>--anunciar</code>, e o servidor avisa o ponto de 15 em 15 segundos. Se o ponto estiver fora do ar quando o servidor ligar, ele tenta de novo sozinho. O que o ponto fica sabendo: o endereço da VPS e a identificação do servidor (a mesma que vai no convite completo) e, de quem entra pelo código ou pelo nome, o endereço de quem chamou e quando. Nada do que é dito passa por ele.</p>
 <p>Se você prefere que nenhum terceiro saiba do seu servidor, instale com <code>--sem-anunciar</code>: o código e o nome deixam de achá-lo, e só o convite completo (o que leva o endereço) entra. A escolha fica guardada; rodar o comando de novo não a desfaz, e <code>--anunciar</code> a desfaz.</p>
-<h3 id="espaco-dos-anexos">Espaço dos anexos</h3>
+<h2 id="espaco-dos-anexos" tabindex="-1">Espaço dos anexos</h2>
 <p>Os arquivos que as pessoas mandam ficam guardados na VPS, mas com teto: <strong>1 GB por padrão</strong> (1 GiB). Ao encher, o anexo mais antigo sai para o novo entrar, e a mensagem dele continua lá, dizendo que o arquivo expirou. O servidor nunca passa do teto. Um arquivo sozinho pode ter até 1/16 do teto (64 MB com o padrão), para que um envio grande não apague o histórico de todo mundo de uma vez.</p>
 <p>Para ver o teto, ou mudar (por exemplo para 5 GB), rode com o usuário do serviço e reinicie para valer:</p>
 <div class="codigo"><div class="codigo-topo"><span>sh</span><button type="button" class="copiar botao">Copiar código</button></div><pre tabindex="0"><code>sudo -u seele env SEELE_DB=/var/lib/seele/seele.db seeled anexos      # mostra
 sudo -u seele env SEELE_DB=/var/lib/seele/seele.db seeled anexos 5G   # muda
 sudo systemctl restart seeled</code></pre></div>
 <p>Aceita <code>G</code>, <code>M</code> ou um número de bytes; <code>5G</code> são 5 GiB, com 320 MB por arquivo. Escolha um número que caiba no disco com folga: uma VPS de 25 GB aguenta 5G sem aperto. Se baixar o teto abaixo do que já está guardado, os anexos mais antigos que não couberem saem quando o servidor subir de novo, e o comando avisa antes.</p>
-<h3 id="copia-de-seguranca">Cópia de segurança</h3>
+<h2 id="copia-de-seguranca" tabindex="-1">Cópia de segurança</h2>
 <p>O servidor faz a cópia sem precisar ser desligado:</p>
 <div class="codigo"><div class="codigo-topo"><span>sh</span><button type="button" class="copiar botao">Copiar código</button></div><pre tabindex="0"><code>sudo env SEELE_DB=/var/lib/seele/seele.db seeled backup /root/seele-copia-2026-12-03</code></pre></div>
 <p>A pasta tem que ser nova (use a data no nome). Leve a cópia para fora da VPS, por exemplo com <code>scp</code>, para o seu computador.</p>
@@ -128,16 +131,16 @@ sudo env SEELE_DB=/var/lib/seele/seele.db seeled restore /root/seele-copia-2026-
 sudo chown -R seele:seele /var/lib/seele
 sudo systemctl start seeled</code></pre></div>
 <p>O que estava no lugar não é apagado: o programa diz para onde foi.</p>
-<h3 id="atualizar">Atualizar</h3>
+<h2 id="atualizar" tabindex="-1">Atualizar</h2>
 <p>Rode de novo o mesmo comando da instalação:</p>
 <div class="codigo"><div class="codigo-topo"><span>sh</span><button type="button" class="copiar botao">Copiar código</button></div><pre tabindex="0"><code>curl -fsSL https://get.seele.sh/vps | sudo sh</code></pre></div>
 <p>Ele troca o programa pela versão nova e reinicia o servidor. Não mexe nos dados, não cria outro dono, não muda a porta e não muda o convite de ninguém. Quem estiver conectado é desconectado por alguns segundos, durante a troca. No fim ele diz <code>Este servidor já tem dono</code> e a data em que o convite do dono saiu.</p>
 <p>Para instalar uma versão específica:</p>
 <div class="codigo"><div class="codigo-topo"><span>sh</span><button type="button" class="copiar botao">Copiar código</button></div><pre tabindex="0"><code>curl -fsSL https://get.seele.sh/vps | sudo env SEELE_VERSION=v2.0.0 sh</code></pre></div>
-<h3 id="desinstalar">Desinstalar</h3>
+<h2 id="desinstalar" tabindex="-1">Desinstalar</h2>
 <div class="codigo"><div class="codigo-topo"><span>sh</span><button type="button" class="copiar botao">Copiar código</button></div><pre tabindex="0"><code>curl -fsSL https://get.seele.sh/vps | sudo sh -s -- --desinstalar</code></pre></div>
 <p>Isso desliga o servidor e tira o serviço da máquina. <strong>Os dados não são apagados</strong>: continuam em <code>/var/lib/seele</code>, e o programa continua em <code>/usr/local/bin/seeled</code>, para você poder fazer uma cópia ou instalar de novo. O próprio comando diz como apagar tudo de vez, se for o que você quer.</p>
-<h3 id="pelo-docker">Pelo Docker</h3>
+<h2 id="pelo-docker" tabindex="-1">Pelo Docker</h2>
 <p>Se você já usa Docker, ou se a sua VPS é ARM (arm64) ou não é Debian nem Ubuntu, o servidor também roda num contêiner. Aqui o programa é compilado na própria VPS, a partir do código, o que leva alguns minutos na primeira vez.</p>
 <div class="codigo"><div class="codigo-topo"><span>sh</span><button type="button" class="copiar botao">Copiar código</button></div><pre tabindex="0"><code>git clone https://github.com/DATA-AND-DEV/SEELE
 cd SEELE
@@ -146,15 +149,15 @@ docker compose -f empacotar/docker/compose.yaml run --rm seele convite --dono do
 docker compose -f empacotar/docker/compose.yaml up -d</code></pre></div>
 <p><strong>Crie o convite do dono antes do <code>up</code></strong>, como no segundo comando acima: um servidor que liga sem convite nenhum aceita qualquer pessoa que o alcance.</p>
 <p>O resto, pelo Docker:</p>
-<div class="tabela" tabindex="0" role="region" aria-label="Tabela de referência"><table><thead><tr><th scope="col">Para</th><th scope="col">Comando (da pasta <code>SEELE</code>)</th></tr></thead><tbody><tr><td>ver se está no ar</td><td><code>docker compose -f empacotar/docker/compose.yaml ps</code></td></tr><tr><td>ver o que ele diz</td><td><code>docker compose -f empacotar/docker/compose.yaml logs -f</code></td></tr><tr><td>convidar alguém</td><td><code>docker compose -f empacotar/docker/compose.yaml run --rm seele convite &quot;nome da pessoa&quot;</code></td></tr><tr><td>cópia de segurança</td><td><code>docker compose -f empacotar/docker/compose.yaml run --rm seele backup /var/lib/seele/copia-2026-12-03</code></td></tr><tr><td>atualizar</td><td><code>git pull</code>, depois <code>build</code> e <code>up -d</code> de novo</td></tr><tr><td>desligar</td><td><code>docker compose -f empacotar/docker/compose.yaml down</code> (os dados ficam)</td></tr></tbody></table></div>
+<div class="tabela" tabindex="0" role="region" aria-label="Tabela 2 · Para / Comando (da pasta `SEELE`)"><table><thead><tr><th scope="col">Para</th><th scope="col">Comando (da pasta <code>SEELE</code>)</th></tr></thead><tbody><tr><td>ver se está no ar</td><td><code>docker compose -f empacotar/docker/compose.yaml ps</code></td></tr><tr><td>ver o que ele diz</td><td><code>docker compose -f empacotar/docker/compose.yaml logs -f</code></td></tr><tr><td>convidar alguém</td><td><code>docker compose -f empacotar/docker/compose.yaml run --rm seele convite &quot;nome da pessoa&quot;</code></td></tr><tr><td>cópia de segurança</td><td><code>docker compose -f empacotar/docker/compose.yaml run --rm seele backup /var/lib/seele/copia-2026-12-03</code></td></tr><tr><td>atualizar</td><td><code>git pull</code>, depois <code>build</code> e <code>up -d</code> de novo</td></tr><tr><td>desligar</td><td><code>docker compose -f empacotar/docker/compose.yaml down</code> (os dados ficam)</td></tr></tbody></table></div>
 <p>A cópia fica dentro do volume <code>seele_dados</code>. Para tirá-la de lá:</p>
 <div class="codigo"><div class="codigo-topo"><span>sh</span><button type="button" class="copiar botao">Copiar código</button></div><pre tabindex="0"><code>docker run --rm -v seele_dados:/dados -v &quot;$PWD&quot;:/fora debian:bookworm-slim cp -a /dados/copia-2026-12-03 /fora/</code></pre></div>
 <p>O firewall é o mesmo: libere a <strong>porta 8383, tipo UDP</strong>, na máquina e no painel do provedor.</p>
-<h3 id="um-servidor-comum-sem-ser-cego">Um servidor comum, sem ser cego</h3>
+<h2 id="um-servidor-comum-sem-ser-cego" tabindex="-1">Um servidor comum, sem ser cego</h2>
 <p>Sem o <code>--cego</code>, o servidor guarda as mensagens e os arquivos sem trancar, e quem tem acesso à VPS consegue lê-los. Serve para quem hospeda o próprio grupo numa máquina de confiança e quer, por exemplo, mods que leem mensagens no servidor. O endereço curto <code>get.seele.sh/vps</code> instala sempre o cego; o comum sai do arquivo do GitHub:</p>
 <div class="codigo"><div class="codigo-topo"><span>sh</span><button type="button" class="copiar botao">Copiar código</button></div><pre tabindex="0"><code>curl -fsSL https://raw.githubusercontent.com/DATA-AND-DEV/SEELE/main/install.sh | sudo sh -s -- --servidor</code></pre></div>
 <p>Lembre: não dá para transformar um servidor comum em cego depois. O script recusa, e explica como começar um cego do zero.</p>
-<h3 id="detalhes-tecnicos">Detalhes técnicos</h3>
+<h2 id="detalhes-tecnicos" tabindex="-1">Detalhes técnicos</h2>
 <p>Para quem administra a máquina.</p>
 <ul><li><strong>Rede.</strong> O servidor atende só em <strong>8383/UDP</strong>, em IPv4 e IPv6 (<code>[::]:8383</code>),</li></ul>
 <p>  ou na porta de <code>--porta</code>. Desde a 0.17 ele fala WebRTC num socket UDP só, o   mesmo para o aplicativo e para a página no navegador, e não abre nenhuma   porta TCP. O script roda <code>ufw allow 8383/udp</code> quando o <code>ufw</code> está ativo (e   <code>ufw delete allow</code> da porta antiga, se ela mudou); com <code>nftables</code> ou   <code>iptables</code> à mão, libere essa porta você mesmo.</p>
@@ -175,15 +178,38 @@ docker compose -f empacotar/docker/compose.yaml up -d</code></pre></div>
 <ul><li><strong>Testado onde.</strong> O caminho inteiro (o <code>curl | sudo sh</code> do endereço curto,</li></ul>
 <p>  o download conferido, o usuário, a unidade, o <code>systemd</code> subindo o serviço em   <code>8383/udp</code>, rodar de novo, <code>--porta</code> e <code>--desinstalar</code>) foi rodado num   Debian 12 x86_64 com <code>systemd</code> de verdade, num contêiner. Os testes do   <code>xtask</code> (<code>xtask/tests/instalador_servidor.rs</code>) cobrem o resto sem root e   sem rede.</p>
 <ul><li><strong>O desenho do servidor cego</strong> está no</li></ul>
-<p>  <a href="../servidor-cego/">ADR 0076</a>, e o do anúncio no ponto de   encontro, no <a href="../vps-se-anuncia/">ADR 0079</a>.</p></main><aside class="docs-sumario"><details open><summary>Nesta página</summary><nav id="docs-sumario" aria-label="Nesta página"></nav></details></aside>
+<p>  <a href="../servidor-cego/">ADR 0076</a>, e o do anúncio no ponto de   encontro, no <a href="../vps-se-anuncia/">ADR 0079</a>.</p>
+</article>
+<aside class="painel relacionados">
+  <div class="ferramentas" role="search">
+  <input type="search" id="docs-busca" aria-label="Buscar nos guias" placeholder="Buscar nos guias"
+         autocomplete="off" aria-controls="busca-resultados" aria-keyshortcuts="/">
+  <button type="button" id="limpar-busca" hidden>Limpar</button>
 </div>
-<footer class="proto-footer">
-<div class="proto-footgrid">
-<div><a class="proto-marca" href="https://get.seele.sh/" aria-label="SEELE, início"><svg class="marca-chama" viewBox="0 0 64 64" width="44" height="44" aria-hidden="true" focusable="false"><g transform="translate(32 32) scale(1.148) translate(-32 -33)"><path fill="#E0560F" d="M13.5 36C13 28 17.5 22 22 17c2.5-3 3.5-6 3-10 4.5 3 7 7.5 7.5 12C34 14 38 9.5 44 6c-1 5 0 9 2.5 13 3 4.5 5 10 4 17Z"/><ellipse fill="#E0560F" cx="32" cy="42" rx="20" ry="18"/><ellipse fill="#FFF8EF" cx="25.5" cy="43" rx="4.4" ry="5.2"/><circle fill="#1C1410" cx="25.8" cy="42.1" r="2.3"/><circle fill="#FFF8EF" cx="24.926" cy="41.134" r=".782"/><ellipse fill="#FFF8EF" cx="38.5" cy="43" rx="4.4" ry="5.2"/><circle fill="#1C1410" cx="38.8" cy="42.1" r="2.3"/><circle fill="#FFF8EF" cx="37.926" cy="41.134" r=".782"/></g></svg><span class="dupla-nome">SEE<span>LE</span></span></a><p>Voz, tela e mensagens em grupo.</p></div>
-<div><h2>Produto</h2><a href="https://get.seele.sh/downloads/">Downloads</a><a href="https://seele.sh/">SEELE no navegador</a><a href="https://get.seele.sh/planos/">Planos</a><a href="https://get.seele.sh/servidor-na-vps/">Servidor na VPS</a><a href="https://get.seele.sh/empresas/">Empresas</a></div><div><h2>Projeto</h2><a href="https://docs.seele.sh/">Documentação</a><a href="https://mods.seele.sh/">Catálogo de Mods</a><a href="https://get.seele.sh/premium/">Premium (em breve)</a><a href="https://get.seele.sh/#apoie">Apoie o SEELE</a><a href="https://get.seele.sh/video/seele-em-2min.mp4">Vídeo da versão anterior</a></div><div><h2>Ajuda</h2><a href="https://get.seele.sh/duvidas/">Dúvidas</a><a href="https://get.seele.sh/conta/">Conta</a><a href="https://get.seele.sh/privacidade/">Privacidade</a><a href="mailto:contact@seele.sh">Escreva para o SEELE</a></div>
+<p id="busca-status" role="status"></p>
+<nav id="busca-resultados" aria-label="Resultados da busca" hidden><ul></ul></nav>
+  <h2>Continue lendo</h2>
+  <a class="atalho" href="../vps-se-anuncia/">O servidor de VPS se anuncia no ponto (ADR 0079)<span aria-hidden="true">→</span></a><a class="atalho" href="../servidor-cego/">Como funciona o servidor cego (ADR 0076)<span aria-hidden="true">→</span></a><a class="atalho" href="../">Todos os guias<span aria-hidden="true">→</span></a>
+</aside>
 </div>
-<div class="proto-creditos"><span>SEELE 2.0 · AGPL-3.0-only</span></div>
+</main>
+<footer class="rodape">
+  <div class="distribuir">
+    <span>SEELE 2.0 · AGPL-3.0-only</span>
+    <nav class="linha" aria-label="Acessar o SEELE">
+      <a class="proto-conta" href="https://seele.sh/">Abrir no navegador</a>
+      <a href="https://get.seele.sh/downloads/">Baixar <span aria-hidden="true">↓</span></a>
+    </nav>
+  </div>
+  <div class="distribuir">
+    <details><summary>Mais sobre o SEELE</summary>
+      <nav class="institucional" aria-label="Links institucionais"><div><h2>Produto</h2><a href="https://get.seele.sh/downloads/">Downloads</a><a href="https://seele.sh/">SEELE no navegador</a><a href="https://get.seele.sh/planos/">Planos</a><a href="https://get.seele.sh/servidor-na-vps/">Servidor na VPS</a><a href="https://get.seele.sh/empresas/">Empresas</a></div><div><h2>Projeto</h2><a href="https://docs.seele.sh/">Documentação</a><a href="https://mods.seele.sh/">Catálogo de Mods</a><a href="https://get.seele.sh/premium/">Premium (em breve)</a><a href="https://get.seele.sh/#apoie">Apoie o SEELE</a><a href="https://get.seele.sh/video/seele-em-2min.mp4">Vídeo da versão anterior</a></div><div><h2>Ajuda</h2><a href="https://get.seele.sh/duvidas/">Dúvidas</a><a href="https://get.seele.sh/conta/">Conta</a><a href="https://get.seele.sh/privacidade/">Privacidade</a><a href="mailto:contact@seele.sh">Escreva para o SEELE</a></div></nav>
+      <a href="https://get.seele.sh/#recursos">Recursos do SEELE</a>
+    </details>
+
+  </div>
 </footer>
-<script type="module" src="../menu.js"></script><script type="module" src="../docs.js"></script>
+<script type="module" src="../menu.js"></script>
+<script type="module" src="../docs.js"></script>
 </body>
 </html>

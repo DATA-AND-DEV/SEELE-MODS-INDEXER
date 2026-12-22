@@ -18,14 +18,18 @@ import subprocess
 import sys
 import unicodedata
 
-from ferramentas import gerar_guia, padrao
+from ferramentas import biblioteca, gerar_guia
 
 RAIZ = Path(__file__).resolve().parents[1]
 SITE = RAIZ / 'site'
 INDEXADOR = 'https://mods.seele.sh'
+EXEMPLOS_VINLAND = (
+    'livro-v1-minimo.json', 'livro-v1-completo.json',
+    'faisca-minima.efeito.json', 'geada-completa.efeito.json',
+)
 COMPARTILHADOS = ['casca.css', 'estilo.css', 'tokens.css', 'fontes.css', 'fontes', 'mascote.svg',
                   'favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'docs.css', 'docs.js', 'visual.css', 'docs-visual.css',
-                  'frequencia.css', 'menu.js', 'chama.svg']
+                  'frequencia.css', 'menu.js', 'tema.js', 'chama.svg']
 CABECALHOS = """# docs.seele.sh: páginas estáticas da documentação. Sem catálogo e sem MOD servido daqui.
 /*
   X-Content-Type-Options: nosniff
@@ -42,10 +46,7 @@ def para_o_indexador(pagina: str) -> str:
     pagina = re.sub(r'href="\.\./#/([^"]*)"', lambda m: f'href="{INDEXADOR}/#/{m[1]}"', pagina)
     for arquivo in ('catalogo.json', 'revogacoes.json', 'chave.pub'):
         pagina = pagina.replace(f'href="../{arquivo}"', f'href="{INDEXADOR}/{arquivo}"')
-    # No cabeçalho comum (ferramentas/padrao.py), a página atual passa de «Mods» para «Docs».
-    pagina = pagina.replace('href="https://mods.seele.sh/" aria-current="page">Mods', 'href="https://mods.seele.sh/">Mods')
-    pagina = pagina.replace('href="https://docs.seele.sh/">Docs', 'href="https://docs.seele.sh/" aria-current="page">Docs')
-    return pagina
+    return pagina.replace(biblioteca.cabecalho('mods', 'conteudo'), biblioteca.cabecalho('docs', 'conteudo'))
 
 
 MANIFESTO = Path(__file__).with_name('docs_site.json')
@@ -155,100 +156,168 @@ def preparar(texto: str, fonte: str, slugs: dict[str, str]) -> str:
     return re.sub(r'\[([^\]]+)\]\(([^\s)]+)\)', ligar, texto)
 
 
+def atalho(destino: str, texto: str) -> str:
+    return (f'<a class="atalho" href="{html.escape(destino)}">{html.escape(texto)}'
+            '<span aria-hidden="true">→</span></a>')
+
+
+BUSCA = '''<div class="ferramentas" role="search">
+  <input type="search" id="docs-busca" aria-label="Buscar nos guias" placeholder="Buscar nos guias"
+         autocomplete="off" aria-controls="busca-resultados" aria-keyshortcuts="/">
+  <button type="button" id="limpar-busca" hidden>Limpar</button>
+</div>
+<p id="busca-status" role="status"></p>
+<nav id="busca-resultados" aria-label="Resultados da busca" hidden><ul></ul></nav>'''
+
+
 def casca(titulo: str, corpo: str, raiz: str, slug: str = '') -> str:
-    vistos = set()
-    def ancora(m):
-        nome = re.sub(r'[^a-z0-9]+', '-', unicodedata.normalize('NFKD', re.sub(r'<[^>]+>', '', m[2])).encode('ascii', 'ignore').decode().lower()).strip('-') or 'secao'
-        base = nome
-        i = 2
-        while nome in vistos:
-            nome = f'{base}-{i}'
-            i += 1
-        vistos.add(nome)
-        return f'<h{m[1]} id="{nome}">{m[2]}</h{m[1]}>'
-    corpo = re.sub(r'<h([23])>(.*?)</h\1>', ancora, corpo)
-    secoes = []
-    dados = manifesto()
-    for secao in dados['secoes']:
-        links = ''.join(f'<li><a href="{raiz}{p["slug"]}/"' + (' aria-current="page"' if p['titulo'] == titulo else '') + f'>{html.escape(p["titulo"])}</a></li>' for p in secao['paginas'])
-        if all(p.get('revisao') for p in secao['paginas']):
-            aberto = ' open' if any(p['titulo'] == titulo for p in secao['paginas']) else ''
-            secoes.append(f'<li><details{aberto}><summary>{html.escape(secao["titulo"])}</summary><ul>{links}</ul></details></li>')
-        else:
-            secoes.append(f'<li><span class="rotulo">{html.escape(secao["titulo"])}</span><ul>{links}</ul></li>')
-    nav = ''.join(secoes)
-    guia = dados['guia_de_tarefas']
-    if slug in (guia, 'usar-a-0-18'):
-        tarefas = [(slug + '/#' + ancora, nome) for ancora, nome in [
-            ('instalar', 'Versão e instalação'), ('conversar-pelo-codigo', 'Chamar pelo código'),
-            ('amigos-e-contatos', 'Amigos e contatos'), ('entrar-num-servidor', 'Entrar em um servidor'),
-            ('hospedar', 'Hospedar um espaço'), ('voz-e-tela', 'Ajustar voz e tela')]]
-        if slug == guia:
-            tarefas.append((guia + '/#jogos-multiplayer-api-8', 'Jogos multiplayer'))
-        rotulo = titulo
-    else:
-        tarefas = [('primeiros-passos/#instalar', 'Instalar o SEELE'), ('primeiros-passos/#hospedar', 'Hospedar um servidor'),
-                   ('primeiros-passos/#entrar-num-servidor', 'Entrar por convite'), ('servidor-na-vps/', 'Servidor numa VPS'),
-                   ('novidades-2-0/', 'O que mudou na 2.0'), ('mods/', 'Criar um MOD')]
-        rotulo = 'Por tarefa'
-    atalhos = ''.join(f'<a href="{raiz}{url}">{nome}</a>' for url, nome in tarefas)
-    inicio = raiz or './'
-    visao_atual = ' aria-current="page"' if not raiz else ''
+    secao = 'vinland' if slug == 'vinland' else 'docs'
+    voltar = '<a class="voltar" href="../"><span aria-hidden="true">←</span> Documentação</a>' if raiz else ''
     return f"""<!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#14151b">
+<meta name="theme-color" content="#242F7B">
 <title>{html.escape(titulo)} · Documentação do SEELE</title>
+<script src="{raiz}tema.js"></script>
 <link rel="icon" href="{raiz}favicon.svg" type="image/svg+xml">
-<link rel="icon" href="{raiz}favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="{raiz}apple-touch-icon.png">
-<link rel="stylesheet" href="{raiz}tokens.css"><link rel="stylesheet" href="{raiz}fontes.css"><link rel="stylesheet" href="{raiz}casca.css"><link rel="stylesheet" href="{raiz}estilo.css"><link rel="stylesheet" href="{raiz}docs.css"><link rel="stylesheet" href="{raiz}visual.css"><link rel="stylesheet" href="{raiz}docs-visual.css"><link rel="stylesheet" href="{raiz}frequencia.css">
+<link rel="icon" href="{raiz}favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="{raiz}apple-touch-icon.png">
+<link rel="stylesheet" href="{raiz}tokens.css">
+<link rel="stylesheet" href="{raiz}visual.css">
+<link rel="stylesheet" href="{raiz}docs-visual.css">
 </head>
 <body>
-{padrao.cabecalho("docs", "conteudo")}
-<div class="docs">
-<aside class="docs-lateral">
-<label class="docs-busca" for="docs-busca">Buscar na documentação<span class="docs-campo"><input id="docs-busca" type="search" placeholder="Buscar…" autocomplete="off" aria-controls="busca-resultados"><kbd aria-hidden="true">/</kbd></span></label>
-<div id="busca-resultados" role="region" aria-label="Resultados da busca" hidden><p id="busca-status" role="status" aria-live="polite"></p><ul></ul></div>
-<details class="docs-menu" open><summary>Navegar na documentação</summary><nav class="docs-nav" aria-label="Documentação"><a href="{inicio}"{visao_atual}>Visão geral</a><div class="docs-tarefas"><span class="rotulo">{rotulo}</span>{atalhos}</div><ul>{nav}</ul></nav></details></aside>
-<main id="conteudo" tabindex="-1" class="painel docs-artigo">{corpo}</main><aside class="docs-sumario"><details open><summary>Nesta página</summary><nav id="docs-sumario" aria-label="Nesta página"></nav></details></aside>
-</div>
-{padrao.rodape()}
-<script type="module" src="{raiz}menu.js"></script><script type="module" src="{raiz}docs.js"></script>
+{biblioteca.cabecalho(secao, 'conteudo')}
+<main id="conteudo" tabindex="-1">
+{voltar}
+{corpo}
+</main>
+{biblioteca.rodape()}
+<script type="module" src="{raiz}menu.js"></script>
+<script type="module" src="{raiz}docs.js"></script>
 </body>
 </html>
 """
 
 
+def com_ancoras(corpo: str) -> tuple[str, str]:
+    """Mantém os fragmentos publicados, inclusive os sufixos dos títulos repetidos."""
+    vistos = set()
+    links = []
+
+    def ancora(m):
+        texto = re.sub(r'<[^>]+>', '', m[2])
+        sem_acentos = unicodedata.normalize('NFKD', texto).encode('ascii', 'ignore').decode().lower()
+        base = nome = re.sub(r'[^a-z0-9]+', '-', sem_acentos).strip('-') or 'secao'
+        i = 2
+        while nome in vistos:
+            nome = f'{base}-{i}'
+            i += 1
+        vistos.add(nome)
+        links.append(f'<a href="#{nome}">{texto}</a>')
+        # Os títulos das fontes em Markdown vêm todos no mesmo nível abaixo do h1.
+        return f'<h2 id="{nome}" tabindex="-1">{m[2]}</h2>'
+
+    artigo = re.sub(r'<h([23])>(.*?)</h\1>', ancora, corpo)
+    return artigo, ''.join(links)
+
+
+def artigo(p: dict, aviso: str, corpo: str) -> str:
+    texto, links = com_ancoras(corpo)
+    sumario = (f'<details class="sumario"><summary>Nesta página</summary>'
+               f'<nav id="docs-sumario" aria-label="Nesta página">{links}</nav></details>') if links else ''
+    slug = p['slug']
+    if slug in (manifesto()['guia_de_tarefas'], 'usar-a-0-18'):
+        tarefas = [('instalar', 'Versão e instalação'), ('conversar-pelo-codigo', 'Chamar pelo código'),
+                   ('amigos-e-contatos', 'Amigos e contatos'), ('entrar-num-servidor', 'Entrar em um servidor'),
+                   ('hospedar', 'Hospedar um espaço'), ('voz-e-tela', 'Ajustar voz e tela')]
+        if slug == manifesto()['guia_de_tarefas']:
+            tarefas.append(('jogos-multiplayer-api-8', 'Jogos multiplayer'))
+        destinos = [(f'../{slug}/#{chave}', nome) for chave, nome in tarefas]
+    else:
+        destinos = [(f'../{outro["slug"]}/', outro['titulo']) for outro in paginas()
+                    if outro['secao'] == p['secao'] and outro['slug'] != slug]
+        if slug == 'primeiros-passos':
+            destinos.insert(0, ('../entrar-por-convite/', 'Entrar por convite'))
+        if slug == 'api-dos-mods':
+            destinos.insert(0, ('../mods/', 'Criar um MOD'))
+    destinos.append(('../', 'Todos os guias'))
+    sugeridos = ''.join(atalho(url, nome) for url, nome in destinos)
+    return f'''<div class="leitura">
+<article class="docs-artigo">
+  <span class="categoria">{html.escape(p["secao"].upper())}</span>
+  <h1>{html.escape(p["titulo"])}</h1>
+  {aviso}
+{sumario}
+  {texto}
+</article>
+<aside class="painel relacionados">
+  {BUSCA}
+  <h2>Continue lendo</h2>
+  {sugeridos}
+</aside>
+</div>'''
+
+
 def pagina_inicial(pendentes: dict[str, list[str]] | None = None) -> str:
     pendentes = pendentes or {}
+    dados = manifesto()
+
     def estado(p):
         return RASCUNHO[0] if p['slug'] in pendentes else ESTADOS[p['estado']][0]
-    secoes = ''.join(
-        f'<section class="docs-secao"><h2>{html.escape(s["titulo"])}</h2><ul class="docs-documentos">'
-        + ''.join(f'<li><a href="{p["slug"]}/"><span>{html.escape(p["titulo"])}</span><span class="rotulo">{estado(p)}</span><span aria-hidden="true">→</span></a></li>' for p in s['paginas'])
-        + '</ul></section>' for s in manifesto()['secoes'])
+
+    atuais, anteriores = [], []
+    for secao in dados['secoes']:
+        lista = anteriores if all(p.get('revisao') for p in secao['paginas']) else atuais
+        paginas_da_secao = ''.join(
+            f'<a href="{p["slug"]}/"><span>{html.escape(p["titulo"])}</span><small>{estado(p)}</small></a>'
+            for p in secao['paginas'])
+        lista.append(f'<section><h2>{html.escape(secao["titulo"])}</h2>{paginas_da_secao}</section>')
+    grupos, _ = com_ancoras(''.join(atuais))
+    historico, _ = com_ancoras(''.join(anteriores))
     previa = ('<aside class="painel aviso condicao" role="note"><p><strong>PRÉVIA.</strong> Há páginas com afirmações ainda não '
               'comprovadas (marcadas RASCUNHO). Esta montagem não é a de produção.</p></aside>') if pendentes else ''
-    passos = (
-        '<div class="docs-passos">'
-        '<a class="web-painel docs-passo" href="primeiros-passos/#instalar"><strong>Instalar</strong><span>Escolha o pacote para o seu computador.</span><span class="docs-seta" aria-hidden="true">→</span></a>'
-        '<a class="web-painel docs-passo" href="primeiros-passos/#hospedar"><strong>Hospedar</strong><span>Abra um servidor e convide o grupo.</span><span class="docs-seta" aria-hidden="true">→</span></a>'
-        '<a class="web-painel docs-passo" href="servidor-na-vps/"><strong>Servidor numa VPS</strong><span>Deixe o grupo sempre no ar, com o servidor cego.</span><span class="docs-seta" aria-hidden="true">→</span></a>'
-        '<a class="web-painel docs-passo" href="mods/"><strong>Criar um MOD</strong><span>Explore a API e baixe um exemplo.</span><span class="docs-seta" aria-hidden="true">→</span></a></div>')
-    novidade = ('<a class="docs-novidade" href="novidades-2-0/"><span class="rotulo">Novo · SEELE 2.0</span>'
-                '<strong>O que mudou na 2.0 →</strong><span>Interface nova, troca de chamada entre servidores com um clique, '
-                'servidor cego para VPS e conta opcional.</span></a>')
-    corpo = ('<div class="docs-abertura"><h1>Documentação<br>do SEELE</h1>'
-             '<p>Guias para usar o aplicativo, hospedar uma conversa e criar MODs para o seu servidor.</p>'
-             '<img class="docs-mascote" src="chama.svg" width="96" height="96" alt=""></div>' + previa + novidade + passos +
-             '<aside class="docs-versoes" aria-label="Versões do SEELE">'
-             '<div><span class="rotulo">Versão publicada</span><a href="https://github.com/DATA-AND-DEV/SEELE-RELEASES/releases/tag/v2.0.0">SEELE 2.0.0 · notas e downloads ↗</a></div>'
-             '<div><span class="rotulo">Convites</span><a href="primeiros-passos/#entrar-num-servidor">Entrar pelo aplicativo ou navegador →</a></div>'
-             '<div><span class="rotulo">Versão anterior</span><a href="primeiros-passos-1-2/">Primeiros passos no SEELE 1.2.0 →</a></div></aside>'
-             + secoes)
+    tarefas = ''.join(atalho(item['url'], item['titulo']) for item in dados['tarefas'])
+    corpo = f'''<div class="indice">
+<nav class="arvore" aria-label="Documentação">
+  <span class="categoria">Documentação</span>
+  <a class="atual" href="./" aria-current="page">Visão geral</a>
+  <a href="primeiros-passos/">Primeiros passos</a>
+  <span class="categoria">Criação</span>
+  <a href="{INDEXADOR}/#/catalogo">Catálogo de MODs</a>
+  <a href="mods/">Criar um MOD</a>
+  <a href="vinland/">Guia do Vinland</a>
+  <span class="categoria">Consulta</span>
+  <a href="#versoes-anteriores">Versões anteriores</a>
+</nav>
+<div>
+  <h1>Documentação</h1>
+  <p>Encontre um guia para conversar, hospedar ou criar.</p>
+{previa}
+  {BUSCA}
+  <nav class="tarefas" id="docs-sumario" aria-label="Por tarefa">{tarefas}</nav>
+  {biblioteca.chamada_vinland()}
+  <nav class="atalhos-moveis" aria-label="Mais guias">
+    {atalho('primeiros-passos/', 'Primeiros passos')}
+    {atalho(INDEXADOR + '/#/catalogo', 'Catálogo de MODs')}
+  </nav>
+  <details class="colecao" id="por-assunto"><summary>Todos os assuntos</summary>
+    {grupos}
+    <a href="https://github.com/DATA-AND-DEV/SEELE-RELEASES/releases/tag/v2.0.0">SEELE 2.0.0 · notas e downloads ↗</a>
+  </details>
+  <details class="colecao" id="versoes-anteriores"><summary>Versões anteriores</summary>
+    {historico}
+  </details>
+</div>
+</div>'''
     return casca('Início', corpo, '')
+
+
+def entrada_busca(slug: str, titulo: str, estado: str, corpo: str) -> dict:
+    texto = html.unescape(re.sub(r'<[^>]+>', ' ', corpo))
+    return {'url': slug + '/', 'titulo': titulo, 'estado': estado, 'texto': ' '.join(texto.split())}
 
 
 def abertas(raiz_seele: Path) -> dict[str, list[str]]:
@@ -284,7 +353,7 @@ def gerar(destino: Path, raiz_seele: Path | None = None, producao: bool = False)
     indice = destino / 'mods' / 'index.html'
     indice.write_text(para_o_indexador(indice.read_text(encoding='utf-8')), encoding='utf-8')
     (destino / 'index.html').write_text(pagina_inicial(pendentes), encoding='utf-8')
-    fontes = []
+    fontes, indice_busca = [], []
     for p in lista:
         texto, commit, situacao = documentos[p['slug']]
         repositorio = 'SEELE-MODS-INDEXER' if p.get('repositorio') == 'indexador' else 'SEELE'
@@ -296,19 +365,28 @@ def gerar(destino: Path, raiz_seele: Path | None = None, producao: bool = False)
         aviso = (f'<aside class="painel aviso" aria-label="De onde vem esta página"><p><strong>{rotulo}.</strong> {html.escape(explica)} '
                  f'{html.escape(p["nota"])}</p><details><summary>Fonte e revisão</summary><p class="docs-origem">{repositorio}/{html.escape(p["fonte"])} · '
                  f'{html.escape(DIZ[situacao](commit))} · sha256 {sha[:12]}</p></details></aside>')
-        corpo = (f'<h1>{html.escape(p["titulo"])}</h1>' + aviso
-                 + avisos_das_condicoes(gerar_guia.render(preparar(texto, p['fonte'], slugs)), dela))
+        conteudo = avisos_das_condicoes(gerar_guia.render(preparar(texto, p['fonte'], slugs)), dela)
+        corpo = artigo(p, aviso, conteudo)
+        indice_busca.append(entrada_busca(p['slug'], p['titulo'], rotulo, aviso + conteudo))
         (destino / p['slug']).mkdir()
         (destino / p['slug'] / 'index.html').write_text(casca(p['titulo'], corpo, '../', p['slug']), encoding='utf-8')
         fontes.append({'slug': p['slug'], 'repositorio': repositorio, 'fonte': p['fonte'], 'commit_base': commit, 'situacao': situacao,
                        'estado': p['estado'], 'sha256': sha, 'condicoes_abertas': dela})
-    indice_busca = []
-    for p in lista:
-        texto = (destino / p['slug'] / 'index.html').read_text(encoding='utf-8')
-        texto = re.sub(r'<[^>]+>', ' ', texto.split('class="painel docs-artigo">', 1)[-1].split('</main>', 1)[0])
-        estado = RASCUNHO[0] if p['slug'] in pendentes else ESTADOS[p['estado']][0]
-        indice_busca.append({'url': p['slug'] + '/', 'titulo': p['titulo'], 'estado': estado, 'texto': html.unescape(re.sub(r'\s+', ' ', texto))})
-    indice_busca.append({'url': 'mods/', 'titulo': 'Criar um MOD', 'estado': 'GUIA DA API', 'texto': re.sub(r'<[^>]+>', ' ', indice.read_text(encoding='utf-8'))})
+    guia_html = indice.read_text(encoding='utf-8').split('<main', 1)[1].split('>', 1)[1].split('</main>', 1)[0]
+    indice_busca.append(entrada_busca('mods', 'Criar um MOD', 'GUIA DA API', guia_html))
+    for slug, titulo, origem, estado in [
+        ('entrar-por-convite', 'Entrar por convite', 'entrar-por-convite.html', 'PRIMEIROS PASSOS'),
+        ('vinland', 'Guia de criação para o Vinland', 'vinland/guia.html', 'VINLAND'),
+    ]:
+        corpo = (RAIZ / 'docs' / origem).read_text(encoding='utf-8')
+        (destino / slug).mkdir()
+        (destino / slug / 'index.html').write_text(casca(titulo, corpo, '../', slug), encoding='utf-8')
+        indice_busca.append(entrada_busca(slug, titulo, estado, corpo.split('</article>', 1)[0]))
+    # A pasta de trabalho pode conter outros exemplos. Só estes quatro são públicos.
+    exemplos = destino / 'vinland' / 'exemplos'
+    exemplos.mkdir()
+    for nome in EXEMPLOS_VINLAND:
+        shutil.copyfile(RAIZ / 'docs' / 'vinland' / 'exemplos' / nome, exemplos / nome)
     (destino / 'busca-indice.js').write_text('export default ' + json.dumps(indice_busca, ensure_ascii=False) + ';\n', encoding='utf-8')
     (destino / 'fontes.json').write_text(json.dumps(fontes, ensure_ascii=False, indent=1), encoding='utf-8')
     (destino / '_headers').write_text(CABECALHOS, encoding='utf-8')

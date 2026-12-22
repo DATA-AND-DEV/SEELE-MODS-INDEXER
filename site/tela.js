@@ -1,32 +1,18 @@
-// SEELE MODS — o único módulo que toca o DOM.
-//
-// É o único de propósito: os outros são funções puras testáveis com
-// `node --test`, e um teste de DOM aqui exigiria a dependência de build que
-// este desenho existe para não ter. É também por isso que as decisões saem
-// daqui em vez de morarem entre dois `createElement` — «esta lista pode
-// dizer que nada foi retirado?» é do `revogacoes.js`, e é lá que ela tem
-// teste.
-//
-// Tudo é montado com `textContent` e `createElement`. Nenhum `innerHTML`
-// com dado do catálogo: o catálogo é assinado, mas «assinado» não é
-// «inofensivo», e o dia em que alguém servir um catálogo não assinado para
-// depurar é o dia em que isso importaria.
+// Dados do catálogo entram no DOM como texto, nunca como marcação.
 
 "use strict";
 
 import {
-  ORDENS,
   compararVersoesRecentes,
   acaoDeInstalar,
   avaliacaoDaVersao,
   versaoEscolhida,
-  listaveis,
 } from "./catalogo.js";
 import { criarPrevia } from "./previa.js";
 import { frase } from "./frases.js";
 import { foiConferida, paraTela } from "./revogacoes.js";
 
-const NIVEIS_DA_LATERAL = ["oficial", "verificado", "com-notas"];
+import { paraHash } from "./rotas.js";
 
 /**
  * A versão que a pessoa escolheu NESTE MOD, ou `null`.
@@ -110,7 +96,7 @@ export function textoDaDescontinuacao(mod) {
 }
 
 function selo(nivel) {
-  const no = elemento("span", "selo", frase("rotulos", nivel).toUpperCase());
+  const no = elemento("span", "selo", frase("rotulos", nivel));
   no.dataset.nivel = nivel;
   return no;
 }
@@ -160,127 +146,70 @@ export function dadosDoCartao(mod, numeroEscolhido, agora) {
  */
 export function avisoDaEscolha(acao) {
   if (acao.ehMaisRecente) return null;
-  return (
-    `O identificador acima instala a versão mais recente (${acao.maisRecente}), ` +
-    `e não a ${acao.versao} que está nesta tela. Para ficar nesta versão, use os ` +
-    "arquivos listados abaixo e confira o hash desta ficha."
-  );
+  return `O identificador instala a versão mais recente (${acao.maisRecente}). ` +
+    `Você está consultando a ${acao.versao}. Confira os arquivos e o hash desta versão.`;
 }
 
-function cartao(mod, numeroEscolhido, agora, aoAbrir) {
-  const raiz = elemento("article", "cartao");
-  const botao = elemento("button", "cartao-abrir");
-  botao.type = "button";
-  botao.addEventListener("click", () => aoAbrir(mod.id));
+function link(texto, href, classe) {
+  const a = elemento("a", classe, texto);
+  a.href = href;
+  return a;
+}
 
+function cartao(mod, numeroEscolhido, agora) {
+  const raiz = link(null, paraHash({ tela: "mod", id: mod.id }), "cartao");
   const dados = dadosDoCartao(mod, numeroEscolhido, agora);
-
-  const topo = elemento("span", "cartao-topo");
-  const nomes = elemento("span", "cartao-nomes");
-  nomes.append(
-    elemento("span", "cartao-titulo", mod.titulo),
-    elemento("span", "cartao-repo", mod.id),
-  );
-  topo.append(nomes, selo(dados.nivel));
-
-  const numeros = elemento("span", "numeros");
-  numeros.append(
-    elemento("span", "numero", dados.versao),
-    elemento("span", "numero-rotulo", "VERSÃO"),
-    elemento("span", "espaco"),
-    elemento("span", "numero", dados.idade),
-    elemento("span", "numero-rotulo", "PUBLICADA"),
-  );
-
-  botao.append(criarPrevia(mod));
-  botao.append(topo);
-  if (dados.descontinuado) {
-    botao.append(elemento("span", "selo-descontinuado", dados.descontinuado.toUpperCase()));
-  }
-  botao.append(elemento("span", "cartao-resumo", mod.resumo));
+  const topo = elemento("div", "distribuir");
+  const nomes = elemento("div", "nomes");
+  nomes.append(elemento("h3", null, mod.titulo), elemento("small", null, mod.id));
+  const linha = elemento("div", "linha");
+  linha.append(criarPrevia(mod), nomes);
+  topo.append(linha, selo(dados.nivel));
+  raiz.append(topo);
+  if (dados.descontinuado) raiz.append(elemento("span", "alerta", dados.descontinuado));
+  if (dados.outraRevogada) raiz.append(elemento("span", "alerta", "Outra versão deste MOD foi retirada."));
+  raiz.append(elemento("p", null, mod.resumo));
+  const rodape = elemento("div", "distribuir");
   const escolhida = versaoEscolhida(mod, numeroEscolhido);
-  botao.append(elemento("span", "cartao-api", `API ${escolhida.api}`));
-  botao.append(numeros, elemento("span", "cartao-detalhes", "Ver detalhes →"));
-  if (dados.outraRevogada) {
-    botao.append(elemento("span", "cartao-retirada", "OUTRA VERSÃO DESTE MOD FOI RETIRADA"));
-  }
-  raiz.append(botao);
+  rodape.append(
+    elemento("small", null, `v${dados.versao} · API ${escolhida.api}`),
+    elemento("span", "detalhes", "Detalhes →"),
+  );
+  raiz.append(rodape);
   return raiz;
 }
 
 function telaCatalogo(estado, acoes) {
-  const raiz = elemento("div", "com-lateral");
-
-  const lateral = elemento("aside", "lateral");
-  const grupoNivel = elemento("div", "grupo");
-  grupoNivel.append(elemento("span", "rotulo", "NÍVEL"));
-  for (const nivel of [null, ...NIVEIS_DA_LATERAL]) {
-    const botao = elemento("button", "filtro", nivel ? frase("rotulos", nivel) : "Todos");
-    botao.type = "button";
-    botao.setAttribute("aria-pressed", String(estado.nivel === nivel));
-    // As contas são da lista que se vê: um MOD fora da lista não entra nelas.
-    const visiveis = listaveis(estado.todos);
-    const conta = nivel
-      ? visiveis.filter((m) => m.nivel === nivel).length
-      : visiveis.length;
-    botao.append(elemento("span", "conta", String(conta)));
-    botao.addEventListener("click", () => acoes.filtrarNivel(nivel));
-    grupoNivel.append(botao);
-  }
-
-  const grupoOrdem = elemento("div", "grupo");
-  grupoOrdem.append(elemento("span", "rotulo", "ORDENAR"));
-  const ordemSelect = elemento("select", "ordem-select");
-  ordemSelect.setAttribute("aria-label", "Ordenar catálogo");
-  for (const ordem of ORDENS) {
-    const opcao = elemento("option", null, ordem.nome);
-    opcao.value = ordem.id;
-    opcao.selected = estado.ordem === ordem.id;
-    ordemSelect.append(opcao);
-  }
-  ordemSelect.addEventListener("change", () => acoes.ordenar(ordemSelect.value));
-  grupoOrdem.append(ordemSelect);
-
-  lateral.append(grupoNivel, grupoOrdem);
-
-  const painel = elemento("div", "painel");
-  painel.append(elemento("h2", "catalogo-lista-titulo", estado.nivel ? frase("niveis", estado.nivel) : "Catálogo"));
-  painel.append(
-    elemento(
-      "span",
-      "resumo-da-lista",
-      `${estado.lista.length} ${estado.lista.length === 1 ? "mod" : "mods"}`,
-    ),
-  );
-
-  // O selo do cartão vira «revogada» a partir de uma lista que pode não ter
-  // sido conferida — e quando ela não foi, a ausência do vermelho num cartão
-  // é silêncio, não veredito. A tela de revogações já diz isso de si mesma,
-  // e a ficha do MOD também; faltava dizê-lo onde os selos são olhados em
-  // série, que é aqui.
+  const raiz = elemento("div");
   if (!foiConferida(estado.revogacoes)) {
-    const nota = elemento(
-      "p",
-      "nota-dos-selos",
-      estado.revogacoes.estado === "consultando"
-        ? "A lista de revogações ainda está sendo consultada: os selos abaixo ainda não dizem se um MOD foi retirado."
-        : "A lista de revogações não foi conferida, e o que não foi conferido não é usado: os selos abaixo não dizem se um MOD foi retirado. A aba Revogações explica o que houve.",
-    );
+    const nota = elemento("p", "alerta", estado.revogacoes.estado === "consultando"
+      ? "Consultando as revogações. Ainda não sabemos se algum MOD foi retirado. "
+      : "A lista de revogações não foi conferida. Os selos não indicam se um MOD foi retirado. ");
     nota.dataset.estado = estado.revogacoes.estado;
-    painel.append(nota);
+    nota.append(link("Ver revogações", "#/revogacoes"));
+    raiz.append(nota);
   }
 
-  if (estado.lista.length === 0) {
-    painel.append(elemento("p", "vazio", "NENHUM MOD BATE COM ESSA BUSCA"));
+  const n = estado.lista.length;
+  const total = elemento("h2", null, n === 1 ? "1 MOD" : `${n} MODs`);
+  total.id = "total";
+  raiz.append(total);
+  if (n === 0) {
+    if (estado.nivel || estado.busca.trim()) {
+      raiz.append(elemento("p", null, "Nenhum resultado. Tente outra palavra ou escolha outro nível."));
+      const limpar = elemento("button", null, "Limpar busca e filtros");
+      limpar.type = "button";
+      limpar.addEventListener("click", acoes.limpar);
+      raiz.append(limpar);
+    } else {
+      raiz.append(elemento("p", null, "Ainda não há MODs para mostrar."));
+    }
   } else {
     const grade = elemento("div", "grade");
-    for (const mod of estado.lista) {
-      grade.append(cartao(mod, escolhaDe(estado, mod.id), estado.agora, acoes.abrir));
-    }
-    painel.append(grade);
+    grade.id = "lista";
+    for (const mod of estado.lista) grade.append(cartao(mod, escolhaDe(estado, mod.id), estado.agora));
+    raiz.append(grade);
   }
-
-  raiz.append(lateral, painel);
   return raiz;
 }
 
@@ -313,8 +242,8 @@ export function botoesDeVersao(mod, escolhida) {
  * número da única versão já está na ficha logo abaixo.
  */
 function blocoDasVersoes(mod, escolhida, acoes) {
-  const bloco = elemento("section", "grupo");
-  bloco.append(elemento("span", "rotulo", "VERSÕES AVALIADAS"));
+  const bloco = elemento("details", "historico");
+  bloco.append(elemento("summary", null, "Trocar versão"));
   const linha = elemento("div", "versoes");
   for (const item of botoesDeVersao(mod, escolhida)) {
     const botao = elemento("button", "filtro", item.versao);
@@ -322,137 +251,111 @@ function blocoDasVersoes(mod, escolhida, acoes) {
     botao.dataset.versao = item.versao;
     botao.setAttribute("aria-pressed", String(item.escolhida));
     botao.append(selo(item.nivel));
-    botao.addEventListener("click", () => acoes.escolherVersao(item.versao));
+    botao.addEventListener("click", () => {
+      // O WebKit não foca o botão ao clicar. Reponha o foco também nesse caso.
+      botao.focus({ preventScroll: true });
+      acoes.escolherVersao(item.versao);
+    });
     linha.append(botao);
   }
   bloco.append(linha);
   return bloco;
 }
 
-function telaMod(estado, acoes) {
-  const mod = estado.lista.find((m) => m.id === estado.id) ?? estado.todos.find((m) => m.id === estado.id);
-  const painel = elemento("div", "painel");
-  if (!mod) {
-    painel.append(elemento("p", "vazio", "ESSE MOD NÃO ESTÁ NO CATÁLOGO"));
-    return painel;
-  }
+function lista(titulo, itens, destino) {
+  if (!itens?.length) return;
+  const ul = elemento("ul");
+  for (const item of itens) ul.append(elemento("li", null, item));
+  destino.append(elemento("h2", null, titulo), ul);
+}
 
-  const versao = versaoEscolhida(mod, escolhaDe(estado, mod.id));
-  const avaliacao = avaliacaoDaVersao(mod, versao);
-  painel.classList.add("mod-detalhe");
-  const trilha = elemento("nav", "mod-trilha");
-  trilha.setAttribute("aria-label", "Trilha");
-  const voltar = elemento("a", null, "← Catálogo");
-  voltar.href = "#/";
-  trilha.append(voltar, elemento("span", null, mod.id));
-  const hero = elemento("section", "mod-hero");
-  const apresentacao = elemento("div", "mod-apresentacao");
-  const etiquetas = elemento("div", "mod-etiquetas");
-  etiquetas.append(selo(versao.revogada ? "revogada" : avaliacao.nivel), elemento("span", "selo", `API ${versao.api}`));
-  apresentacao.append(etiquetas, elemento("h1", null, mod.titulo));
-  const descontinuado = textoDaDescontinuacao(mod);
-  if (descontinuado) apresentacao.append(elemento("p", "selo-descontinuado", descontinuado));
-  apresentacao.append(elemento("p", "mod-lead", mod.resumo));
-  apresentacao.append(elemento("span", "mod-meta", `${mod.id} · versão ${versao.versao}`));
-  hero.append(apresentacao, criarPrevia(mod, true));
-  painel.append(trilha, hero);
-
-  // A escolha vem ANTES de tudo o que ela muda: notas, ficha e arquivos falam
-  // da versão escolhida, e uma tela que só revelasse isso depois faria a
-  // pessoa reler o que já tinha lido.
-  if (mod.versoes.length > 1 && acoes?.escolherVersao) {
-    painel.append(blocoDasVersoes(mod, versao, acoes));
-  }
-
-  // As notas vêm ANTES de tudo o que parece um botão de instalar: uma nota
-  // que a pessoa lê depois de instalar não é uma nota.
-  //
-  // E são as notas DESTA versão. As do MOD são as da avaliação mais recente:
-  // mostrá-las sobre uma versão antiga esconderia a ressalva que aquela
-  // versão tem e anunciaria uma que ela não tem.
-  if (avaliacao.notas.length > 0) {
-    const bloco = elemento("section", "grupo");
-    bloco.append(elemento("span", "rotulo", "O QUE A AVALIAÇÃO ACHOU DE INCOMUM NESTA VERSÃO"));
-    for (const nota of avaliacao.notas) bloco.append(elemento("p", "nota", frase("notas", nota)));
-    painel.append(bloco);
-  }
-
-  // Esta é a tela onde alguém decide instalar, e é por isso que a consulta
-  // das revogações aparece aqui mesmo quando ela falhou: sem este bloco, a
-  // ausência do aviso «esta versão foi retirada» seria lida como «esta
-  // versão não foi retirada» — uma afirmação que ninguém conferiu.
-  if (!foiConferida(estado.revogacoes)) {
-    const bloco = elemento("section", "grupo");
-    bloco.append(elemento("span", "rotulo", "NÃO SABEMOS SE ESTA VERSÃO FOI RETIRADA"));
-    bloco.append(
-      elemento(
-        "p",
-        "cartao-resumo",
-        estado.revogacoes.estado === "consultando"
-          ? "A lista de revogações ainda está sendo consultada."
-          : frase("revogacoes", estado.revogacoes.causa),
-      ),
-    );
-    painel.append(bloco);
-  } else if (versao.revogada) {
-    const revogada = versao.revogada;
-    const bloco = elemento("section", "grupo");
-    bloco.append(elemento("span", "rotulo", "ESTA VERSÃO FOI RETIRADA"));
-    bloco.append(elemento("p", "cartao-resumo", frase("motivos", revogada.motivo)));
-    if (revogada.corrigido_em) {
-      bloco.append(elemento("p", "cartao-resumo", `Consertado na versão ${revogada.corrigido_em}.`));
-    }
-    painel.append(bloco);
-  }
-
+function conferirOrigem(mod, versao, agora) {
+  const dados = elemento("details");
+  dados.append(elemento("summary", null, "Conferir origem desta versão"));
   const ficha = elemento("dl", "ficha");
   for (const linha of linhasDaFicha(mod, versao)) {
-    const par = elemento("div", "ficha-linha");
-    par.append(elemento("dt", null, linha.rotulo));
-    par.append(elemento("dd", linha.mono ? "hash" : null, linha.valor));
-    ficha.append(par);
+    ficha.append(elemento("dt", null, linha.rotulo), elemento("dd", linha.mono ? "hash" : null, linha.valor));
   }
-  painel.append(ficha);
+  dados.append(ficha, elemento("p", null, "Publicada " + textoDaIdade(versao.publicado_em, agora) + "."));
+  dados.append(elemento("p", null, "A avaliação do código não garante a segurança do MOD."));
+  if (/^https:\/\//i.test(mod.repo)) {
+    const repo = link("Abrir o repositório →", mod.repo);
+    repo.rel = "noopener noreferrer";
+    dados.append(repo);
+  }
+  return dados;
+}
 
-  // O que o app de fato oferece: o id para digitar, e os caminhos imutáveis.
-  // `seele://mod/<id>` não existe — aquele esquema é o convite de servidor.
-  //
-  // Tudo daqui para baixo sai de `acaoDeInstalar(mod, versao)`, e da MESMA
-  // versão: o identificador, o aviso, os caminhos dos arquivos e o hash que
-  // quem baixa usa para conferir. Montados soltos, cada um podia passar a
-  // falar de uma versão diferente sem nada cair.
+function arquivosDaVersao(acao) {
+  const bloco = elemento("details", "arquivos");
+  bloco.append(elemento("summary", null, `Arquivos da versão (${acao.arquivos.length})`));
+  for (const arquivo of acao.arquivos) bloco.append(link(arquivo.caminho, arquivo.url));
+  return bloco;
+}
+
+function copiarIdentificador(identificador, destino) {
+  const botao = elemento("button", "acao", "Copiar identificador");
+  botao.type = "button";
+  const resposta = elemento("p", "resposta");
+  resposta.setAttribute("role", "status");
+  botao.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(identificador);
+      resposta.textContent = "Identificador copiado.";
+    } catch {
+      resposta.textContent = "Selecione o identificador acima e copie manualmente.";
+    }
+  });
+  destino.append(botao, resposta);
+}
+
+function telaMod(estado, acoes) {
+  // A busca e fora_da_lista só afetam a descoberta. A ficha direta segue disponível.
+  const mod = estado.todos.find((m) => m.id === estado.id);
+  if (!mod) return elemento("h1", null, "Este MOD não está no catálogo");
+  const versao = versaoEscolhida(mod, escolhaDe(estado, mod.id));
+  const avaliacao = avaliacaoDaVersao(mod, versao);
   const acao = acaoDeInstalar(mod, versao);
-  const comoInstalar = elemento("section", "grupo");
-  comoInstalar.append(elemento("span", "rotulo", "COMO INSTALAR"));
-  comoInstalar.append(
-    elemento("p", "cartao-resumo", "No app, em Configurações · Mods, digite o identificador abaixo. O app baixa os arquivos, confere o hash e recusa se não bater."),
-  );
-  comoInstalar.append(elemento("code", "hash", acao.identificador));
+  const leitura = elemento("div", "leitura");
+  const artigo = elemento("article");
+  const titulo = elemento("div", "linha titulo-mod");
+  titulo.append(criarPrevia(mod), elemento("h1", null, mod.titulo));
+  artigo.append(titulo);
+  const descontinuado = textoDaDescontinuacao(mod);
+  if (descontinuado) artigo.append(elemento("p", "alerta", descontinuado));
+
+  if (!foiConferida(estado.revogacoes)) {
+    artigo.append(elemento("h2", "alerta", "Ainda não sabemos se esta versão foi retirada"));
+    artigo.append(elemento("p", null, estado.revogacoes.estado === "consultando"
+      ? "Consultando a lista de revogações."
+      : frase("revogacoes", estado.revogacoes.causa)));
+  } else if (versao.revogada) {
+    const r = versao.revogada;
+    artigo.append(elemento("h2", "alerta", "Esta versão foi retirada"));
+    artigo.append(elemento("p", null, frase("motivos", r.motivo)));
+    if (r.corrigido_em) artigo.append(elemento("p", null, `Consertado na versão ${r.corrigido_em}.`));
+  }
+  artigo.append(elemento("h2", null, "O que faz"), elemento("p", null, mod.resumo));
+  lista("Antes de instalar", avaliacao.notas.map(nota => frase("notas", nota)), artigo);
+  lista("O que pode acessar", versao.alcanca, artigo);
+  artigo.append(arquivosDaVersao(acao), conferirOrigem(mod, versao, estado.agora));
+
+  const painel = elemento("aside", "painel");
+  painel.setAttribute("aria-label", "Instalação e versões");
+  painel.append(selo(versao.revogada ? "revogada" : avaliacao.nivel));
+  painel.append(elemento("h2", null, `Versão ${versao.versao}`), elemento("small", null, `API ${versao.api}`));
+  if (mod.versoes.length > 1) painel.append(blocoDasVersoes(mod, versao, acoes));
+
+  painel.append(elemento("p", "instalacao", versao.revogada
+    ? "Esta versão não pode ser instalada."
+    : "A instalação é feita no app para computador."));
+  painel.append(elemento("code", null, acao.identificador));
   const aviso = avisoDaEscolha(acao);
-  if (aviso) comoInstalar.append(elemento("p", "aviso-da-escolha", aviso));
-  painel.append(comoInstalar);
-
-  if (versao.alcanca.length > 0) {
-    const alcance = elemento("section", "grupo");
-    alcance.append(elemento("span", "rotulo", "O QUE ELE ALCANÇA"));
-    for (const item of versao.alcanca) alcance.append(elemento("p", "nota", item));
-    painel.append(alcance);
-  }
-
-  const arquivos = elemento("section", "grupo");
-  arquivos.append(elemento("span", "rotulo", "OS ARQUIVOS DESTA VERSÃO"));
-  for (const arquivo of acao.arquivos) {
-    const link = elemento("a", null, arquivo.caminho);
-    link.href = arquivo.url;
-    arquivos.append(link);
-  }
-  painel.append(arquivos);
-
-  const repo = elemento("a", "botao", "ABRIR O REPOSITÓRIO →");
-  repo.href = mod.repo;
-  repo.rel = "noopener noreferrer";
-  painel.append(repo);
-  return painel;
+  if (aviso) painel.append(elemento("p", "alerta", aviso));
+  if (!versao.revogada) copiarIdentificador(acao.identificador, painel);
+  painel.append(link("Ver revogações →", "#/revogacoes"));
+  leitura.append(artigo, painel);
+  return leitura;
 }
 
 /**
@@ -467,13 +370,13 @@ function telaMod(estado, acoes) {
 function blocoDaConsultaRecusada(oQue, acoes) {
   const bloco = elemento("section", "aviso-das-revogacoes");
   bloco.dataset.estado = oQue.estado;
-  bloco.append(elemento("span", "rotulo", "A LISTA DE REVOGAÇÕES NÃO FOI CONFERIDA"));
+  bloco.append(elemento("h2", null, "A lista de revogações não foi conferida"));
   bloco.append(elemento("p", null, frase("revogacoes", oQue.causa)));
 
   // Fora de `sem-ed25519`: ali o que falta é o navegador, e um botão que
   // não pode funcionar é uma promessa falsa.
   if (oQue.causa !== "sem-ed25519" && acoes?.reconsultarRevogacoes) {
-    const botao = elemento("button", "botao", "CONSULTAR DE NOVO");
+    const botao = elemento("button", "botao", "Consultar de novo");
     botao.type = "button";
     botao.addEventListener("click", () => acoes.reconsultarRevogacoes());
     bloco.append(botao);
@@ -482,16 +385,16 @@ function blocoDaConsultaRecusada(oQue, acoes) {
 }
 
 function telaRevogacoes(estado, acoes) {
-  const painel = elemento("div", "painel");
+  const painel = elemento("article", "texto-curto");
   painel.append(elemento("h1", null, "Revogações"));
   painel.append(
-    elemento("p", "cartao-resumo", "MODs retirados e versões do produto revogadas, na mesma lista — são a mesma peça. Uma revogação impede instalar e impede hospedar; ela não apaga o que já está numa máquina."),
+    elemento("p", "cartao-resumo", "Aqui aparecem os MODs e as versões do SEELE que foram retirados. Uma revogação impede a instalação e a hospedagem. Os arquivos já instalados continuam no computador."),
   );
 
   const oQue = paraTela(estado.revogacoes);
 
   if (oQue.mostrar === "consultando") {
-    painel.append(elemento("p", "vazio", "CONSULTANDO A LISTA DE REVOGAÇÕES"));
+    painel.append(elemento("p", "vazio", "Consultando a lista de revogações…"));
     return painel;
   }
 
@@ -504,16 +407,21 @@ function telaRevogacoes(estado, acoes) {
     // A única frase deste site que afirma ausência de revogação, e ela só
     // é alcançável depois de a assinatura conferir. Antes, qualquer falha
     // caía aqui e dizia isto sem ter conferido nada.
-    painel.append(elemento("p", "vazio", "NADA FOI RETIRADO ATÉ AGORA"));
+    painel.append(elemento("p", "vazio", "Nada foi retirado até agora."));
     return painel;
   }
 
   const linhas = oQue.linhas;
-  const rolagem = elemento("div", "rolagem");
-  const tabela = elemento("table", "tabela");
+  const rolagem = elemento("div", "tabela");
+  rolagem.tabIndex = 0;
+  rolagem.setAttribute("role", "region");
+  rolagem.setAttribute("aria-label", "Versões retiradas");
+  const tabela = elemento("table");
   const cabecalho = elemento("tr");
-  for (const titulo of ["O QUE", "POR QUÊ", "DESDE", "CONSERTADO EM"]) {
-    cabecalho.append(elemento("th", null, titulo));
+  for (const titulo of ["Item", "Motivo", "Desde", "Correção"]) {
+    const coluna = elemento("th", null, titulo);
+    coluna.scope = "col";
+    cabecalho.append(coluna);
   }
   const thead = elemento("thead");
   thead.append(cabecalho);
@@ -566,81 +474,56 @@ export function enderecoDaSolicitacao() {
 }
 
 function telaPublicar() {
-  const painel = elemento("div", "painel");
-  painel.append(elemento("h1", null, "O índice guarda o veredito e o commit, não o seu código."));
-  painel.append(
-    elemento("p", "cartao-resumo", "Você publica no seu repositório. O índice registra qual commit foi avaliado e o que a avaliação achou, e serve os bytes que saem daquele commit."),
-  );
-
-  // Dito com a precisão do adendo: a troca de humano por máquina só é
-  // legítima se o teto for dito. Uma tela que deixasse alguém achar que
-  // «verificado» significa «seguro» estaria mentindo sobre o teto.
-  const teto = elemento("section", "grupo");
-  teto.append(elemento("span", "rotulo", "O QUE A AVALIAÇÃO É, E O QUE ELA NÃO É"));
-  teto.append(
-    elemento("p", "cartao-resumo", "É um filtro, e não uma prova. Ela pega o óbvio — eval de string remota, exfiltração escancarada, ofuscação. Ela não pega o caminho sutil na décima função de um arquivo limpo. «Verificado» quer dizer que passou no filtro, e não que é seguro."),
-  );
-  painel.append(teto);
-
-  const passos = [
-    ["01", "PUBLIQUE NO SEU REPOSITÓRIO", "Público, porque é o que torna a avaliação conferível por qualquer pessoa. Não exigimos licença nomeada — o SEELE ainda não tem uma, e cobrar uma promessa que não fizemos seria desonesto."],
-    ["02", "MANDE A URL", "O botão abaixo abre uma issue já preenchida. Não há formulário que escreva neste site: ele é hospedagem estática, e continuar assim é o que impede uma rota de busca de existir um dia."],
-    ["03", "A AVALIAÇÃO FIXA UM COMMIT", "Verificado, publicado com notas, ou negado. Um push depois da aprovação não muda o que ninguém baixa — ele exige solicitação nova."],
-  ];
-  for (const [n, titulo, texto] of passos) {
-    const passo = elemento("li", "passo");
-    passo.append(elemento("span", "passo-n", n));
-    const corpo = elemento("span", "grupo");
-    corpo.append(elemento("span", "cartao-titulo", titulo), elemento("span", "cartao-resumo", texto));
-    passo.append(corpo);
-    painel.append(passo);
-  }
-
-  const abrir = elemento("a", "botao botao-forte", "ABRIR A SOLICITAÇÃO NO GITHUB →");
-  abrir.href = enderecoDaSolicitacao();
+  const painel = elemento("article", "texto-curto");
+  painel.append(elemento("h1", null, "Publicar um MOD"));
+  painel.append(elemento("p", null, "O catálogo distribui os arquivos da versão que você enviar para avaliação."));
+  const passos = elemento("ol");
+  for (const instrucao of [
+    "Publique o código em um repositório público.",
+    "Envie o endereço, o commit da versão, o que o MOD faz e os dados que ele acessa.",
+    "Aguarde a avaliação. A versão pode ser aprovada, publicada com notas ou recusada.",
+    "Para distribuir uma atualização, envie o novo commit para avaliação.",
+  ]) passos.append(elemento("li", null, instrucao));
+  painel.append(passos, elemento("h2", null, "O que a avaliação cobre"));
+  painel.append(elemento("p", null, "A leitura do código pode identificar problemas como o envio de dados sem aviso. Passar pela avaliação não garante que um MOD seja seguro."));
+  const abrir = link("Abrir solicitação no GitHub →", enderecoDaSolicitacao(), "acao");
   abrir.rel = "noopener noreferrer";
-  painel.append(abrir);
+  painel.append(abrir, link("Guia de criação de MODs →", "guia/", "guia-link"));
   return painel;
 }
 
-const TELAS = {
-  catalogo: telaCatalogo,
-  mod: telaMod,
-  revogacoes: telaRevogacoes,
-  publicar: telaPublicar,
-};
+const TELAS = { catalogo: telaCatalogo, mod: telaMod, revogacoes: telaRevogacoes, publicar: telaPublicar };
 
-/** Redesenha o corpo inteiro. */
 export function desenhar(raiz, estado, acoes) {
-  raiz.replaceChildren((TELAS[estado.tela] ?? telaCatalogo)(estado, acoes));
+  const foco = document.activeElement;
+  const mudandoVersao = estado.tela === "mod" && raiz.contains(foco) && foco.hasAttribute("data-versao");
+  const fragmento = document.createDocumentFragment();
+  if (estado.tela !== "catalogo") fragmento.append(link("← Catálogo de MODs", "#/catalogo", "voltar"));
 
-  // Os itens da trilha são links com `href="#/…"`: quem navega é o próprio
-  // link, e aqui só se marca qual deles é a tela atual.
-  for (const aba of document.querySelectorAll(".catalogo-nav [data-ir]")) {
-    const alvo = aba.dataset.ir;
-    const ativa = alvo === estado.tela || (alvo === "catalogo" && estado.tela === "mod");
-    if (ativa) aba.setAttribute("aria-current", "page");
-    else aba.removeAttribute("aria-current");
+  // A consulta de revogações e a publicação não dependem da resposta do catálogo.
+  if (["mod", "catalogo"].includes(estado.tela) && estado.carregamento !== "pronto") {
+    const mensagem = estado.carregamento === "consultando" ? "Consultando o catálogo…" : "Catálogo indisponível";
+    fragmento.append(elemento(estado.tela === "mod" ? "h1" : "p", null, mensagem));
+  } else {
+    fragmento.append(TELAS[estado.tela](estado, acoes));
+  }
+
+  raiz.replaceChildren(fragmento);
+  const historico = raiz.querySelector(".historico");
+  if (mudandoVersao && historico) {
+    historico.open = true;
+    historico.querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
   }
 }
 
-/** O aviso de integridade — a palavra é «íntegro», nunca «autêntico». */
 export function desenharAviso(no, integridade) {
   no.dataset.estado = integridade.estado;
   no.replaceChildren();
-  if (integridade.estado === "integro") {
-    no.append(elemento("p", null, "Catálogo íntegro: os bytes que chegaram são os que foram assinados."));
-  } else {
-    no.append(elemento("p", null, frase("falhas", integridade.causa)));
-  }
-  const detalhes = elemento("details", "integridade-detalhes");
-  detalhes.append(elemento("summary", null, "O que esta conferência garante"));
-  detalhes.append(
-    elemento(
-      "p",
-      "aviso-nota",
-      "Esta conferência acontece na mesma origem que serve o catálogo, então ela pega corrupção e cache velho — não adulteração. A conferência que decide acontece dentro do app, com a chave que veio compilada nele.",
-    ),
-  );
+  const detalhes = elemento("details");
+  const integro = integridade.estado === "integro";
+  if (!integro) no.append(elemento("p", "alerta", frase("falhas", integridade.causa)));
+  detalhes.append(elemento("summary", null, integro ? "Catálogo íntegro" : "Como funciona a conferência"));
+  if (integro) detalhes.append(elemento("p", null, "Os dados do catálogo conferem com a assinatura recebida."));
+  detalhes.append(elemento("p", null, "O navegador detecta arquivos corrompidos ou desatualizados. Como a chave e o catálogo vêm do mesmo site, a decisão de instalar cabe ao app, que usa sua própria cópia da chave."));
   no.append(detalhes);
 }

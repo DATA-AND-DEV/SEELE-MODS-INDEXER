@@ -1,27 +1,51 @@
-/* SEELE — tokens de design (palheta v2, congelada em M0.12)
-   Fonte: comp v2. Ver ADR 0014 e docs/tokens-achados.md.
-   Célula de terminal: 8px × 16px. Todo espaçamento é múltiplo de célula.
-   Zero border-radius. Zero sombra. */
+/* SEELE — tokens de design (Frequência, 2.0)
+   Fonte: os protótipos de interface aprovados pelo dono em 03/12/2026
+   (`prototipos-interface/DESIGN-APP.md` e as folhas `shell.css`, `room.css`,
+   `call.css` do protótipo). Antes: o canvas da 0.19, o comp v2, o ADR 0014 e
+   `docs/tokens-achados.md`.
+
+   A 2.0 deixa a estética de console (negro quente, grade de pontos, caixa alta
+   monoespaçada, réguas) e passa ao sistema Frequência: tons de grafite em torno
+   de #17181E separando navegação e conversa, Inter nos controles, Inter Tight
+   nos títulos, JetBrains Mono só onde há código ou identificador, cantos de 8px
+   nos controles e laranja só para ação principal, foco e seleção.
+
+   **Os NOMES ficam.** A API de tema dos MODs escreve seis deles (`TEMA_DA_API`,
+   em `base.js`) e as folhas novas da 2.0 são escritas contra eles; trocar um
+   nome quebraria um tema publicado em silêncio. O que mudou foi o valor, e
+   alguns nomes ("negro", "osso") hoje descrevem a história e não a cor. */
 
 :root {
   /* ---- cor ----
-     O índice ANSI 256 ao lado de cada cor é o mesmo do seele-tokens.json e é o
-     que a TUI usa ao degradar de truecolor. Calculado por vizinho mais próximo
-     em CIELAB, restrito a 16–255. Contraste medido sobre --seele-negro-painel. */
-  --seele-negro-absoluto: #000000;   /* ansi 232 · fundo. nunca cinza-carvão neutro */
-  --seele-negro-painel:   #000000;   /* ansi 232 · superfície de painel */
-  --seele-linha:          #25282C;   /* ansi 234 · borda 1px padrão */
-  --seele-linha-forte:    #41464D;   /* ansi 236 · borda de painel ativo / régua */
-  --seele-osso:           #F2F3F5;   /* ansi 254 · texto corrido · 15,60:1 AAA */
-  --seele-osso-apagado:   #A1A9B3;   /* ansi 243 · rótulo secundário ·  4,11:1 só texto grande */
-  --seele-laranja-nerv:   #F47732;   /* ansi 202 · acento institucional ·  5,71:1 AA */
-  --seele-laranja-fraco:  #331704;   /* ansi 234 · preenchimento laranja */
-  --seele-vermelho-alerta:#FF1A1A;   /* ansi 196 · EXCLUSIVO alerta e queda ·  5,16:1 AA */
-  --seele-vermelho-fraco: #2C0508;   /* ansi 233 */
-  --seele-fosforo:        #6BFFB6;   /* ansi  85 · telemetria e nominal · 15,81:1 AAA */
-  --seele-fosforo-fraco:  #06220F;   /* ansi 234 */
-  --seele-padrao-azul:    #2F8FE0;   /* ansi  32 · PADRÃO: AZUL ·  5,83:1 AA */
-  --seele-azul-fraco:     #04182B;   /* ansi 233 */
+     O índice ANSI 256 ao lado de cada cor é o vizinho mais próximo dela na
+     paleta de 256 (16–255). **A TUI não lê este arquivo**: ela segue com
+     `seele-tokens.json`, que continua com a paleta do terminal, porque um
+     terminal não tem grafite para mostrar e a degradação de truecolor foi
+     medida contra aquela paleta. Contraste medido sobre --seele-negro-painel,
+     a superfície mais clara das duas e por isso o pior caso para texto claro.
+
+     As duas superfícies são as do protótipo: #17181E embaixo (trilha de
+     servidores, topo, corpo) e #202127 em cima (conversa, painéis, diálogos).
+     O tom do meio, o das colunas de canais e de pessoas, **não é token** de
+     propósito: ele é `color-mix()` dos dois na própria folha, e assim
+     acompanha o tema de um MOD que reescreve fundo e painel. Um terceiro hex
+     aqui seria uma superfície que nenhum tema alcança. */
+  --seele-negro-absoluto: #17181E; /* ansi 234 · fundo 1: app, trilha, topo */
+  --seele-negro-painel:   #202127; /* ansi 235 · fundo 2: conversa, painel, diálogo */
+  --seele-linha:          #2F3039; /* ansi 236 · separador 1px entre colunas */
+  --seele-linha-forte:    #44454F; /* ansi 238 · borda de controle e de menu */
+  --seele-osso:           #F1F0F4; /* ansi 255 · texto */
+  --seele-osso-apagado:   #B4B3BF; /* ansi 249 · texto secundário · 7,7:1 */
+  --seele-laranja-nerv:   #F47732; /* ansi 208 · ação principal, foco, seleção · 5,8:1 */
+  --seele-laranja-fraco:  #3A2A25; /* ansi 236 · fundo do item selecionado */
+  --seele-vermelho-alerta:#FF6B6B; /* ansi 203 · perigo, alerta e queda de conexão */
+  --seele-vermelho-fraco: #3B2427; /* ansi 236 · preenchimento de alerta */
+  --seele-fosforo:        #7DD9A8; /* ansi 115 · quem fala, valor nominal */
+  --seele-fosforo-fraco:  #1E3329; /* ansi 236 · preenchimento nominal */
+  --seele-padrao-azul:    #5AA7EE; /* ansi 75 · identidade verificada */
+  --seele-azul-fraco:     #213040; /* ansi 236 · preenchimento de identidade (azul sobre ele 5,25:1; a ΔE 3,4 do que a casca deriva a um passo do grafite) */
+  --seele-violeta:        #B4A7FF; /* ansi 147 · a turma beta (2.0.3): selo «Beta tester» e moldura Prisma · 7,6:1 no painel, 6,8:1 no fraco */
+  --seele-violeta-fraco:  #2A2740; /* ansi 236 · preenchimento da turma beta */
 
   /* ---- placas da marca (docs/marca.md) ----
      A profundidade do ícone de app é cor plana deslocada, nunca sombra: as três
@@ -35,10 +59,19 @@
   --seele-placa-laranja-2:#C4400F;
   --seele-placa-laranja-3:#8E2A08;   /* placa mais próxima, sobre laranja */
 
-  /* ---- rótulo miúdo ----
-     A coordenada de cada painel (`A·01`, `B·02`, `C·02`), todo título de painel
-     e todo rótulo de 9–10px passam por este nome, e nunca por `osso-apagado`
-     direto.
+  /* ---- celular · fundo de alerta do Ramal ----
+     Cor de sair a 14% sobre cada painel, já composta para o núcleo.
+     Estes dois tons ficam fora das cores que um MOD pode escolher. */
+  --seele-celular-alerta-fundo-escuro: #3E3736;
+  --seele-celular-alerta-fundo-claro:  #F0E3E2;
+
+  /* ---- rótulo ----
+     Título de grupo («Canais de texto», «Na chamada · 2»), título de painel e
+     rótulo de campo passam por este nome, e nunca por `osso-apagado` direto.
+     Na 2.0 o rótulo deixou a caixa alta e o tracking largo: é texto de 12px em
+     Inter 600, como o título de grupo do protótipo. A história abaixo continua
+     valendo como piso: o valor novo mede 6,2:1 sobre o painel e 6,8:1 sobre o
+     fundo, acima dos 5,52:1 que a varredura cobrava.
 
      A decisão que `docs/tokens-achados.md` deixou pendente no achado 3 veio, e
      é a primeira das duas opções: subir a cor. `osso-apagado` mede 4,11:1 e
@@ -54,12 +87,29 @@
      custa de contraste"): sob o véu isto entrega 4,97:1, e dentro da faixa que
      desce, 4,81:1. Uma cor escolhida para bater 4,5:1 no vácuo chegaria à tela
      abaixo de AA nas duas condições em que a tela de fato é vista. */
-  --seele-rotulo-painel:  #A1A9B3;   /* ansi 102 · rótulo miúdo 9–10px · 5,52:1 AA */
+  --seele-rotulo-painel:  #A09FAD;   /* ansi 247 · rótulo e título de grupo · 6,2:1 sobre o painel */
+
+  /* O mesmo papel, uma camada acima — V02 da validação visual de 20/09/2026:
+     «texto secundário pequeno e fraco».
+
+     Numa camada que cobre a sessão — a configuração, uma superfície de MOD —
+     não há varredura por cima nem faixa que desça: as duas condições que
+     empurraram `rotulo-painel` de 4,5:1 para 5,52:1 não valem ali. O que vale é
+     a outra ponta da mesma medida: 5,52:1 é o piso de onde a cor **precisa**
+     estar, e num fundo limpo ela pode subir sem custo nenhum.
+
+     Medido na 2.0: 9,0:1 sobre `negro-absoluto` e 8,2:1 sobre `negro-painel`.
+
+     Um nome novo e não um valor mais claro no de cima: subir `rotulo-painel`
+     mudaria também o rótulo sob a varredura, que é justamente onde o número
+     foi escolhido. Dois papéis parecidos em duas condições diferentes são dois
+     tokens. */
+  --seele-rotulo-claro:   #B9B8C4;   /* ansi 250 · rótulo em camada · 8,2:1 sobre o painel */
 
   /* Preenchimento de bloco em carga — o polígono MAGI que ainda não acendeu.
-     `#2B0F05`, e não `laranja-fraco #331704`: o comp v2 escureceu este valor
-     (inventário do comp, §11.5) e os dois convivem no mesmo desenho. */
-  --seele-laranja-carga:  #2B0F05;   /* ansi 234 · bloco em carga */
+     Um degrau abaixo de `laranja-fraco`, como no comp v2 (inventário do comp,
+     §11.5): os dois convivem no mesmo desenho. */
+  --seele-laranja-carga:  #2E211D;   /* ansi 235 · bloco em carga */
 
   /* ---- faixas da Taxa de Sincronização (specs/07, ADR 0024) ----
      Três, e não quatro: os cortes são os do comp v2, e quem os decide é o core
@@ -74,21 +124,56 @@
   --seele-sync-critico:   var(--seele-vermelho-alerta);/* < 60  */
 
   /* ---- tipografia ---- */
-  --seele-display: "Saira Condensed", "Arial Narrow", sans-serif; /* cartelas, cabeçalhos */
-  --seele-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace; /* todo dado */
+  --seele-display: "Inter Tight", "Inter", "Helvetica Neue", Arial, sans-serif; /* títulos */
+  /* **A face do dado é Inter na 2.0.** `--seele-mono` é o interruptor que a API
+     de tema já tinha (`MEDIDAS_DA_API.fonte`, em `base.js`): o nome ficou, o
+     padrão passou a ser a pilha sans, e um MOD que pede `fonte: 'mono'` ganha a
+     interface monoespaçada de volta. Código, chave, endereço e identificador
+     que alguém compara letra a letra leem `--seele-codigo`, que é monoespaçada
+     sempre — um tema não tem por que embaralhar um `0` com um `O`. */
+  --seele-mono: var(--seele-pilha-sans); /* dado (o tema escolhe a pilha) */
+  --seele-codigo: var(--seele-pilha-mono); /* código e identificador, sempre mono */
+
+  /* As duas pilhas que existem, nomeadas para poderem ser escolhidas.
+     A API de tema deixa um MOD trocar `--seele-mono` entre elas, na sessão e
+     só nela: escolha, e não família livre — a escala de tipo daqui é medida, e
+     uma família qualquer move tamanho, entrelinha e contraste de uma vez. */
+  --seele-pilha-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --seele-pilha-sans: "Inter", "Helvetica Neue", Arial, sans-serif;
   --seele-jp: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif; /* acento em kanji */
 
   --seele-cartela: 700;   /* peso de cartela */
-  --seele-tracking-cartela: 0.02em;
-  --seele-tracking-rotulo: 0.22em;
+  --seele-peso-titulo: 650; /* título de coluna e de cabeçalho (Inter Tight) */
+  --seele-tracking-cartela: -0.025em; /* Inter Tight levemente fechada, como no protótipo */
+  /* O rótulo deixou a caixa alta: sem ela, tracking largo só separa as letras
+     que a palavra precisa juntas. Fica um respiro mínimo para o 12px. */
+  --seele-tracking-rotulo: 0.01em;
 
   --seele-t-cartela: 56px;
-  --seele-t-titulo: 28px;
-  --seele-t-secao: 18px;
-  --seele-t-corpo: 14px;
-  --seele-t-dado: 13px;
-  --seele-t-rotulo: 10px;   /* uppercase, tracking largo */
-  --seele-t-micro: 9px;     /* réguas e coordenadas */
+  --seele-t-titulo: 22px;   /* nome do canal no cabeçalho */
+  --seele-t-secao: 16px;    /* título de coluna, de painel e de diálogo pequeno */
+  --seele-t-corpo: 15px;
+  --seele-t-dado: 14px;
+  /* **Dez virou doze, e nove virou dez** — U04 da auditoria de 20/09/2026:
+     «Rótulos muito pequenos […] As ações principais parecem controles
+     auxiliares.»
+
+     O rótulo é a medida mais usada desta interface: ele nomeia todo controle,
+     toda seção e toda pastilha. A 10px, em caixa alta e com 0,22em de tracking,
+     ele é pequeno duas vezes — a caixa alta tira a altura de x que ajuda a ler,
+     e o tracking separa as letras que a formam.
+
+     Doze não é um número de conformidade e não é apresentado como um: a WCAG
+     não fixa tamanho de texto, e a auditoria é explícita — «Medir contraste e
+     alvos; não declarar conformidade sem medida». É o tamanho em que este
+     rótulo, nesta face e com este tracking, deixa de pedir aproximação. O
+     micro acompanha porque ele é a régua ao lado, e uma régua menor que o que
+     ela mede não ajuda ninguém.
+
+     Na 2.0 o rótulo segue em 12px, agora em caixa baixa e peso 600 — ele
+     ficou mais legível sem crescer, porque a caixa baixa devolveu a altura de x. */
+  --seele-t-rotulo: 12px;   /* rótulo e título de grupo, sem caixa alta */
+  --seele-t-micro: 12px;    /* hora, contador, legenda */
 
   /* ---- espaçamento: múltiplos de célula ---- */
   --seele-celula-x: 8px;
@@ -100,11 +185,47 @@
   --seele-e6: 48px;
   --seele-e8: 64px;
 
-  /* ---- borda ---- */
+  /* ---- borda ----
+     Os raios do protótipo: 8px no controle (botão, campo, item de lista), 10px
+     no cartão e no menu, 13px no ícone de servidor, 14px no diálogo. A pílula
+     ficou só para o que é redondo de fato (ponto, contador, chip): o botão da
+     2.0 é um retângulo de canto suave, e não mais uma cápsula. */
   --seele-b: 1px;
   --seele-b-forte: 2px;
-  --seele-raio: 6px;
+  --seele-raio: 8px;           /* botão, campo, item de lista, caixa de código */
+  --seele-raio-painel: 14px;   /* diálogo, folha, painel destacado */
+  --seele-raio-cartao: 10px;   /* cartão, menu suspenso, linha em cartão */
+  --seele-raio-icone: 13px;    /* ícone de servidor, avatar quadrado */
+  --seele-raio-miudo: 6px;     /* tecla, selo, contador */
+  --seele-raio-pilula: 999px;  /* ponto, chip, contador redondo */
   --seele-sombra: none;
+  /* A única sombra do produto: a de quem flutua sobre a tela (menu suspenso,
+     popover, gaveta). Não é decoração — é o que separa uma camada solta do
+     painel embaixo dela quando os dois são grafite. O tema não a escreve. */
+  --seele-sombra-menu: 0 12px 32px rgba(0, 0, 0, 0.4);
+
+  /* ---- camadas translúcidas ----
+     Branco em poucos por cento sobre o grafite: cartão sobre painel, botão
+     secundário, linha em hover. Translúcidos de propósito, porque assim servem
+     sobre as duas superfícies e sobre a de qualquer tema; quem precisa de opaco
+     (o contraste medido) usa `negro-painel`.
+
+     A grade de pontos da 0.19 saiu: o valor é transparente, e as folhas que
+     ainda a desenham desenham nada. O nome fica porque um MOD pode lê-lo. */
+  --seele-vidro:            rgba(255, 255, 255, 0.03);
+  --seele-vidro-borda:      rgba(255, 255, 255, 0.07);
+  --seele-controle:         rgba(255, 255, 255, 0.05);
+  --seele-controle-borda:   rgba(255, 255, 255, 0.12);
+  --seele-controle-hover:   rgba(255, 255, 255, 0.09);
+  --seele-campo:            rgba(0, 0, 0, 0.18);
+  --seele-campo-borda:      rgba(255, 255, 255, 0.13);
+  --seele-grade-pontos:     rgba(255, 255, 255, 0);
+  --seele-tinta-no-acento:  #21160F; /* texto sobre o laranja cheio · 6,3:1 */
+  --seele-laranja-claro:    #FFB284; /* texto do item selecionado · 7,8:1 sobre laranja-fraco */
+  --seele-laranja-hover:    #FFA070; /* hover do principal e cor do anel de foco */
+  --seele-azul-claro:       #A9CFF5; /* texto de chip azul */
+  --seele-vermelho-claro:   #FFC9C9; /* texto de botão de perigo */
+  --seele-veu:              rgba(12, 12, 18, 0.66); /* o que escurece a tela atrás de uma gaveta ou diálogo */
 }
 
 /* specs/07: movimento é diagnóstico, nunca decorativo. */
@@ -113,4 +234,230 @@
     --seele-respiro-sync: none;
     --seele-pulso-fala: none;
   }
+}
+
+/* Papéis semânticos 0.17.4. Os nomes públicos anteriores permanecem disponíveis. */
+:root {
+  --seele-bg: var(--seele-negro-absoluto);
+  --seele-surface: var(--seele-negro-painel);
+  --seele-text: var(--seele-osso);
+  --seele-text-secondary: var(--seele-osso-apagado);
+  --seele-text-muted: var(--seele-rotulo-painel);
+  --seele-border: var(--seele-linha);
+  --seele-control-border: var(--seele-linha-forte);
+  --seele-accent: var(--seele-laranja-nerv);
+  --seele-selected: #2A2B33;
+  --seele-ui: var(--seele-pilha-sans); /* texto de interface (0.19) */
+  --seele-alert: var(--seele-vermelho-alerta);
+  --seele-radius: var(--seele-raio);
+  --seele-header-height: 72px;
+  --seele-status-height: 32px;
+  --seele-content-width: 1120px;
+  --seele-form-width: 480px;
+}
+
+/* ---- Ramal v5 · as duas aparências do desktop 2.0.7 ----
+   Valores aprovados do protótipo Ramal v5, transcritos
+   sem mudança de `portfolio-design-2026-12-11/desktop/tokens.css` (Helga): o
+   nome `--rv-X` de lá é `--seele-ramal-X` aqui. Cada valor existe uma vez, com o
+   nome da aparência (`--seele-ramal-escuro-X`, `--seele-ramal-claro-X`), e
+   `--seele-ramal-X` aponta para a aparência em vigor: Escuro é o padrão — a
+   janela do app é escura (`tauri.conf.json`) — e Claro vale com
+   `data-tema="claro"` na raiz, que `ramal.js` põe quando a janela está clara.
+   Os dois nomes existem porque o tema de um MOD escolhe a aparência dos sinais
+   pela claridade do fundo dele (`ramal.css`, seção 1), e não pela pessoal. Só a moldura do
+   Ramal (`ramal.css`) os lê; as outras telas seguem com os tokens acima. A
+   primeira metade de cada bloco são superfícies e texto; a segunda, os sinais
+   do aplicativo (ação, foco, conectada, fala, mudo, alerta, saída). */
+:root {
+  --seele-ramal-escuro-fundo: #18162B;
+  --seele-ramal-escuro-painel: #23203D;
+  --seele-ramal-escuro-mapa: #201E36;
+  --seele-ramal-escuro-trilho: #242F7B;
+  --seele-ramal-escuro-texto: #FFF9E9;
+  --seele-ramal-escuro-secundario: #DBD8EA;
+  --seele-ramal-escuro-inativo: #C4C0D6;
+  --seele-ramal-escuro-inativo-fundo: #343149;
+  --seele-ramal-escuro-chama: #E0560F;
+  --seele-ramal-escuro-selecao: #363968;
+  --seele-ramal-escuro-selecao-texto: #FFF6D7;
+  --seele-ramal-escuro-transmitindo: #E5C7FA;
+  --seele-ramal-escuro-tela-fundo: #412E55;
+  --seele-ramal-escuro-sucesso: #ACEAC8;
+  --seele-ramal-escuro-borda: #605D79;
+  --seele-ramal-escuro-forte: #A9A3BD;
+  --seele-ramal-escuro-trilho-texto: #FFF9E9;
+  --seele-ramal-escuro-trilho-secundario: #E9E8F1;
+  --seele-ramal-escuro-trilho-hover: #293DA1;
+  --seele-ramal-escuro-retorno: #F5D473;
+  --seele-ramal-escuro-retorno-texto: #23203D;
+  --seele-ramal-escuro-placa-texto: #FFF9E9;
+  --seele-ramal-escuro-canal-fundo: #1C1A31;
+  --seele-ramal-escuro-campo: #302D4B;
+  --seele-ramal-escuro-marca-canal: #BDC9FF;
+  --seele-ramal-escuro-filete: #484461;
+  --seele-ramal-escuro-linha-ramo: #ABA5C1;
+  --seele-ramal-escuro-avatar-fundo: #394583;
+  --seele-ramal-escuro-avatar-texto: #FFF6D7;
+  --seele-ramal-escuro-avatar-verde-fundo: #24493F;
+  --seele-ramal-escuro-avatar-verde-texto: #C9F4DC;
+  --seele-ramal-escuro-avatar-roxo-fundo: #513761;
+  --seele-ramal-escuro-avatar-roxo-texto: #EED7FA;
+  --seele-ramal-escuro-filme: #100F20;
+  --seele-ramal-escuro-filme-texto: #FFF9E9;
+  --seele-ramal-escuro-pressionado: #414575;
+  --seele-ramal-escuro-sombra: #09081D78;
+  --seele-ramal-escuro-veu: #09081DAA;
+  --seele-ramal-escuro-acao: #F5D473;
+  --seele-ramal-escuro-acao-texto: #23203D;
+  --seele-ramal-escuro-foco: #F5D473;
+  --seele-ramal-escuro-conectada: #ABEBC7;
+  --seele-ramal-escuro-conectada-fundo: #203F39;
+  --seele-ramal-escuro-falando: #ABEBC7;
+  --seele-ramal-escuro-mudo: #DBD8EA;
+  --seele-ramal-escuro-alerta: #FFC0A8;
+  --seele-ramal-escuro-sair: #FFADAF;
+  --seele-ramal-claro-fundo: #FFF9E9;
+  --seele-ramal-claro-painel: #FFF9E9;
+  --seele-ramal-claro-mapa: #E9E8F1;
+  --seele-ramal-claro-trilho: #293DA1;
+  --seele-ramal-claro-texto: #23203D;
+  --seele-ramal-claro-secundario: #524959;
+  --seele-ramal-claro-inativo: #514859;
+  --seele-ramal-claro-inativo-fundo: #E9E8F1;
+  --seele-ramal-claro-chama: #E0560F;
+  --seele-ramal-claro-selecao: #FFF6D7;
+  --seele-ramal-claro-selecao-texto: #293DA1;
+  --seele-ramal-claro-transmitindo: #593A78;
+  --seele-ramal-claro-tela-fundo: #EFE6F7;
+  --seele-ramal-claro-sucesso: #24563E;
+  --seele-ramal-claro-borda: #AFA9AB;
+  --seele-ramal-claro-forte: #71654D;
+  --seele-ramal-claro-trilho-texto: #FFF9E9;
+  --seele-ramal-claro-trilho-secundario: #E9E8F1;
+  --seele-ramal-claro-trilho-hover: #202F82;
+  --seele-ramal-claro-retorno: #293DA1;
+  --seele-ramal-claro-retorno-texto: #FFF9E9;
+  --seele-ramal-claro-placa-texto: #23203D;
+  --seele-ramal-claro-canal-fundo: #FFF6D7;
+  --seele-ramal-claro-campo: #FFF9E9;
+  --seele-ramal-claro-marca-canal: #293DA1;
+  --seele-ramal-claro-filete: #D8D2C9;
+  --seele-ramal-claro-linha-ramo: #71654D;
+  --seele-ramal-claro-avatar-fundo: #D9DFFB;
+  --seele-ramal-claro-avatar-texto: #293DA1;
+  --seele-ramal-claro-avatar-verde-fundo: #D2E9DC;
+  --seele-ramal-claro-avatar-verde-texto: #24563E;
+  --seele-ramal-claro-avatar-roxo-fundo: #E7DAF4;
+  --seele-ramal-claro-avatar-roxo-texto: #543171;
+  --seele-ramal-claro-filme: #23203D;
+  --seele-ramal-claro-filme-texto: #FFF9E9;
+  --seele-ramal-claro-pressionado: #F6E5AD;
+  --seele-ramal-claro-sombra: #23203D29;
+  --seele-ramal-claro-veu: #23203D76;
+  --seele-ramal-claro-acao: #F5D473;
+  --seele-ramal-claro-acao-texto: #23203D;
+  --seele-ramal-claro-foco: #293DA1;
+  --seele-ramal-claro-conectada: #24563E;
+  --seele-ramal-claro-conectada-fundo: #E0F0E9;
+  --seele-ramal-claro-falando: #24563E;
+  --seele-ramal-claro-mudo: #524959;
+  --seele-ramal-claro-alerta: #83371E;
+  --seele-ramal-claro-sair: #852E32;
+  --seele-ramal-fundo: var(--seele-ramal-escuro-fundo);
+  --seele-ramal-painel: var(--seele-ramal-escuro-painel);
+  --seele-ramal-mapa: var(--seele-ramal-escuro-mapa);
+  --seele-ramal-trilho: var(--seele-ramal-escuro-trilho);
+  --seele-ramal-texto: var(--seele-ramal-escuro-texto);
+  --seele-ramal-secundario: var(--seele-ramal-escuro-secundario);
+  --seele-ramal-inativo: var(--seele-ramal-escuro-inativo);
+  --seele-ramal-inativo-fundo: var(--seele-ramal-escuro-inativo-fundo);
+  --seele-ramal-chama: var(--seele-ramal-escuro-chama);
+  --seele-ramal-selecao: var(--seele-ramal-escuro-selecao);
+  --seele-ramal-selecao-texto: var(--seele-ramal-escuro-selecao-texto);
+  --seele-ramal-transmitindo: var(--seele-ramal-escuro-transmitindo);
+  --seele-ramal-tela-fundo: var(--seele-ramal-escuro-tela-fundo);
+  --seele-ramal-sucesso: var(--seele-ramal-escuro-sucesso);
+  --seele-ramal-borda: var(--seele-ramal-escuro-borda);
+  --seele-ramal-forte: var(--seele-ramal-escuro-forte);
+  --seele-ramal-trilho-texto: var(--seele-ramal-escuro-trilho-texto);
+  --seele-ramal-trilho-secundario: var(--seele-ramal-escuro-trilho-secundario);
+  --seele-ramal-trilho-hover: var(--seele-ramal-escuro-trilho-hover);
+  --seele-ramal-retorno: var(--seele-ramal-escuro-retorno);
+  --seele-ramal-retorno-texto: var(--seele-ramal-escuro-retorno-texto);
+  --seele-ramal-placa-texto: var(--seele-ramal-escuro-placa-texto);
+  --seele-ramal-canal-fundo: var(--seele-ramal-escuro-canal-fundo);
+  --seele-ramal-campo: var(--seele-ramal-escuro-campo);
+  --seele-ramal-marca-canal: var(--seele-ramal-escuro-marca-canal);
+  --seele-ramal-filete: var(--seele-ramal-escuro-filete);
+  --seele-ramal-linha-ramo: var(--seele-ramal-escuro-linha-ramo);
+  --seele-ramal-avatar-fundo: var(--seele-ramal-escuro-avatar-fundo);
+  --seele-ramal-avatar-texto: var(--seele-ramal-escuro-avatar-texto);
+  --seele-ramal-avatar-verde-fundo: var(--seele-ramal-escuro-avatar-verde-fundo);
+  --seele-ramal-avatar-verde-texto: var(--seele-ramal-escuro-avatar-verde-texto);
+  --seele-ramal-avatar-roxo-fundo: var(--seele-ramal-escuro-avatar-roxo-fundo);
+  --seele-ramal-avatar-roxo-texto: var(--seele-ramal-escuro-avatar-roxo-texto);
+  --seele-ramal-filme: var(--seele-ramal-escuro-filme);
+  --seele-ramal-filme-texto: var(--seele-ramal-escuro-filme-texto);
+  --seele-ramal-pressionado: var(--seele-ramal-escuro-pressionado);
+  --seele-ramal-sombra: var(--seele-ramal-escuro-sombra);
+  --seele-ramal-veu: var(--seele-ramal-escuro-veu);
+  --seele-ramal-acao: var(--seele-ramal-escuro-acao);
+  --seele-ramal-acao-texto: var(--seele-ramal-escuro-acao-texto);
+  --seele-ramal-foco: var(--seele-ramal-escuro-foco);
+  --seele-ramal-conectada: var(--seele-ramal-escuro-conectada);
+  --seele-ramal-conectada-fundo: var(--seele-ramal-escuro-conectada-fundo);
+  --seele-ramal-falando: var(--seele-ramal-escuro-falando);
+  --seele-ramal-mudo: var(--seele-ramal-escuro-mudo);
+  --seele-ramal-alerta: var(--seele-ramal-escuro-alerta);
+  --seele-ramal-sair: var(--seele-ramal-escuro-sair);
+}
+:root[data-tema="claro"] {
+  --seele-ramal-fundo: var(--seele-ramal-claro-fundo);
+  --seele-ramal-painel: var(--seele-ramal-claro-painel);
+  --seele-ramal-mapa: var(--seele-ramal-claro-mapa);
+  --seele-ramal-trilho: var(--seele-ramal-claro-trilho);
+  --seele-ramal-texto: var(--seele-ramal-claro-texto);
+  --seele-ramal-secundario: var(--seele-ramal-claro-secundario);
+  --seele-ramal-inativo: var(--seele-ramal-claro-inativo);
+  --seele-ramal-inativo-fundo: var(--seele-ramal-claro-inativo-fundo);
+  --seele-ramal-chama: var(--seele-ramal-claro-chama);
+  --seele-ramal-selecao: var(--seele-ramal-claro-selecao);
+  --seele-ramal-selecao-texto: var(--seele-ramal-claro-selecao-texto);
+  --seele-ramal-transmitindo: var(--seele-ramal-claro-transmitindo);
+  --seele-ramal-tela-fundo: var(--seele-ramal-claro-tela-fundo);
+  --seele-ramal-sucesso: var(--seele-ramal-claro-sucesso);
+  --seele-ramal-borda: var(--seele-ramal-claro-borda);
+  --seele-ramal-forte: var(--seele-ramal-claro-forte);
+  --seele-ramal-trilho-texto: var(--seele-ramal-claro-trilho-texto);
+  --seele-ramal-trilho-secundario: var(--seele-ramal-claro-trilho-secundario);
+  --seele-ramal-trilho-hover: var(--seele-ramal-claro-trilho-hover);
+  --seele-ramal-retorno: var(--seele-ramal-claro-retorno);
+  --seele-ramal-retorno-texto: var(--seele-ramal-claro-retorno-texto);
+  --seele-ramal-placa-texto: var(--seele-ramal-claro-placa-texto);
+  --seele-ramal-canal-fundo: var(--seele-ramal-claro-canal-fundo);
+  --seele-ramal-campo: var(--seele-ramal-claro-campo);
+  --seele-ramal-marca-canal: var(--seele-ramal-claro-marca-canal);
+  --seele-ramal-filete: var(--seele-ramal-claro-filete);
+  --seele-ramal-linha-ramo: var(--seele-ramal-claro-linha-ramo);
+  --seele-ramal-avatar-fundo: var(--seele-ramal-claro-avatar-fundo);
+  --seele-ramal-avatar-texto: var(--seele-ramal-claro-avatar-texto);
+  --seele-ramal-avatar-verde-fundo: var(--seele-ramal-claro-avatar-verde-fundo);
+  --seele-ramal-avatar-verde-texto: var(--seele-ramal-claro-avatar-verde-texto);
+  --seele-ramal-avatar-roxo-fundo: var(--seele-ramal-claro-avatar-roxo-fundo);
+  --seele-ramal-avatar-roxo-texto: var(--seele-ramal-claro-avatar-roxo-texto);
+  --seele-ramal-filme: var(--seele-ramal-claro-filme);
+  --seele-ramal-filme-texto: var(--seele-ramal-claro-filme-texto);
+  --seele-ramal-pressionado: var(--seele-ramal-claro-pressionado);
+  --seele-ramal-sombra: var(--seele-ramal-claro-sombra);
+  --seele-ramal-veu: var(--seele-ramal-claro-veu);
+  --seele-ramal-acao: var(--seele-ramal-claro-acao);
+  --seele-ramal-acao-texto: var(--seele-ramal-claro-acao-texto);
+  --seele-ramal-foco: var(--seele-ramal-claro-foco);
+  --seele-ramal-conectada: var(--seele-ramal-claro-conectada);
+  --seele-ramal-conectada-fundo: var(--seele-ramal-claro-conectada-fundo);
+  --seele-ramal-falando: var(--seele-ramal-claro-falando);
+  --seele-ramal-mudo: var(--seele-ramal-claro-mudo);
+  --seele-ramal-alerta: var(--seele-ramal-claro-alerta);
+  --seele-ramal-sair: var(--seele-ramal-claro-sair);
 }

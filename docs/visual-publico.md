@@ -1,28 +1,37 @@
-# Visual dos sites públicos
+# Documentação e catálogo de MODs
 
-A referência desta atualização é o HTML exportado `SEELE — novo design.html`, fornecido em novembro de 2026. A implementação usa o desenho, com os dados e contratos atuais dos repositórios. As versões, capacidades e placeholders do protótipo não são fonte de dados do produto.
+A documentação e o catálogo compartilham a navegação, as fontes locais e a paleta. O site de downloads continua independente. A aparência inicial é escura. O arquivo `site/tema.js` lê a escolha de tema por domínio antes das folhas de estilo. Se o navegador impedir a gravação, a troca ainda funciona na página atual.
 
-`site/visual.css` reúne as fontes locais, tokens `--web-*`, botões, painéis, cabeçalho e rodapé. Seu espelho em SEELE-SITE é `src/estilos/visual.css`; a única diferença deve ser o caminho das fontes (`fontes/` aqui, `/fontes/` no produto). Mascote em `site/mascote.svg`. Fundo `#101114`, texto `#F1F0EB`, acento `#FF924E`, Inter no corpo, Inter Tight nos títulos e JetBrains Mono nos dados. As licenças e a procedência ficam junto das fontes.
+## Fontes e saídas
 
-`site/catalogo-visual.css` compõe catálogo e detalhe. `site/docs-visual.css` compõe o índice, os artigos e o guia interativo. As folhas anteriores permanecem como base dos componentes e estados existentes. Os geradores incluem as novas folhas; não edite apenas uma cópia gerada.
+| Fonte | Uso |
+| --- | --- |
+| `ferramentas/biblioteca.py` | Navegação, rodapé e chamada para o Vinland nos dois sites. Reutiliza a marca e os endereços institucionais de `padrao.py`. |
+| `site/tokens.css` e `site/visual.css` | Cores, medidas, fontes e controles compartilhados. As licenças estão em `site/fontes/`. |
+| `site/index.html` e `site/catalogo-visual.css` | Catálogo, busca, fichas, revogações e publicação. Os testes comparam a marcação estática com os componentes comuns. |
+| `site/guia/guia.js` e `site/guia/guia.css` | Capítulos de `docs/guia-criacao-mods.md`, disponíveis em `/guia/` no catálogo e `/mods/` na documentação. |
+| `ferramentas/docs_site.json` e `ferramentas/gerar_docs.py` | Índice por tarefa, páginas por assunto, arquivos históricos e busca integral. A montagem registra a proveniência das fontes em `site-docs/fontes.json`. |
+| `site/docs.js` e `site/docs-visual.css` | Navegação, busca e apresentação dos guias. As folhas antigas continuam disponíveis nos endereços originais. |
+| `docs/entrar-por-convite.html` | Leitura breve baseada em “Entrar num servidor”, de `docs/primeiros-passos.md`. Revise as duas juntas se o fluxo mudar. |
+| `docs/vinland/guia.html` e `docs/vinland/exemplos/` | Guia de criação em `/vinland/`. Só os quatro JSON da lista `EXEMPLOS_VINLAND` são copiados. |
 
-## Novos MODs
+O catálogo usa os dados efetivos de cada versão para os cartões e as fichas. `site/previa.js` associa pictogramas locais a Estilo, Mesa e Multiplayer. Outros MODs recebem a inicial do título. Os textos entram no documento por `textContent`. Nenhum pacote fornece HTML, código executável ou imagens para a apresentação do site.
 
-Os cartões e o detalhe são gerados por `site/tela.js` a partir do catálogo assinado. Título, resumo, versão, API, alcance, arquivos, hash, commit e avaliação vêm dos dados reais. As regras de avaliação por versão, revogação e descontinuação continuam em seus módulos originais.
+A assinatura do catálogo e a das revogações são conferidas separadamente. Um item com `fora_da_lista` continua acessível pelo endereço da ficha. A lista de revogações continua sendo a referência para retiradas. A busca e os filtros rodam no navegador.
 
-`criarPrevia(mod, ampliada)` em `site/previa.js` é a única fábrica das ilustrações do catálogo e do detalhe. Qualquer MOD novo recebe automaticamente um monograma com seu título e identificador. Ele não precisa de alteração no site nem de uma imagem para ter uma apresentação consistente. As ilustrações conhecidas de Estilo, Mesa e Perfis são feitas no DOM/CSS, identificadas como ilustrações e separadas dos arquivos dos MODs. Para adicionar uma variante, reutilize o mesmo contêiner e preserve o fallback; não busque imagens ou código dentro de pacotes e não invente capacidades.
+## Validação local
 
-Os textos do catálogo entram no DOM por `textContent`. Mantenha essa regra; assinatura não torna HTML confiável. Não copie valores de hash, commit, versão ou métricas de protótipos para os componentes.
-
-## Validar e preparar localmente
+Defina `SEELE_RAIZ` com a cópia das fontes da documentação na revisão aprovada. Para reproduzir o conteúdo atual da série 2.0, use as fontes da 2.0.3 com o histórico das referências antigas. Confira a lista de origens em `fontes.json` depois de gerar.
 
 ```sh
-node --test site/testes/*.test.js
-SEELE_RAIZ=/caminho/SEELE .venv/bin/python -m pytest ferramentas/testes -q
 python3 -m ferramentas.gerar_guia
-SEELE_RAIZ=/caminho/SEELE python3 -m ferramentas.gerar_docs /tmp/seele-docs-preview
+python3 -m ferramentas.gerar_docs --producao
+python3 -m pytest -q -rs
+node --test site/testes/*.test.js
 ```
 
-O gerador completo do catálogo assina e materializa pacotes. Uma mudança visual não exige rodá-lo: atualize somente as cópias dos arquivos de apresentação em `publicado/`, preservando catálogo, assinaturas, revogações, chave e `publicado/mods/`. Não execute deploy como parte da validação visual.
+A opção `--producao` recusa fontes com condições em aberto. Sem essa opção, o gerador marca a prévia e os documentos que têm ressalvas. O destino padrão é `site-docs/`. Para uma segunda geração, passe um diretório descartável como último argumento. O gerador substitui o diretório indicado.
 
-A documentação mantém o estado e a proveniência de cada fonte. O guia Primeiros passos descreve a instalação da 1.2.0, o ícone do mascote e os convites curtos e completos usados no aplicativo e no navegador. Os guias históricos, inclusive o da 0.19, indicam a versão que documentam. O índice aponta a publicação da 1.2.0 e suas notas.
+Para uma prova visual, copie `site/` sem `testes/` para um diretório temporário. Complete essa cópia com os dados existentes de `publicado/`, inclusive os arquivos de assinatura, a chave pública, as listas e os pacotes. Sirva a cópia local em um contexto seguro para que o navegador confira as assinaturas. A publicação e a geração de novas assinaturas são etapas separadas.
+
+A navegação deve continuar funcionando em `#/catalogo`, `#/mod/seele/mesa`, `#/revogacoes`, `#/publicar` e nos dois endereços do guia de MODs. Confira os links das versões antigas e as âncoras internas, o teclado e os dois temas antes de publicar.

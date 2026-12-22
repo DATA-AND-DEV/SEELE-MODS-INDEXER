@@ -7,10 +7,16 @@ from pathlib import Path
 import html
 import hashlib
 import re
-import shutil
+import sys
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
+if __name__ == '__main__' and not __package__:
+    # Também aceita a chamada já documentada: python3 ferramentas/gerar_guia.py
+    sys.path.insert(0, str(ROOT))
+
+from ferramentas import biblioteca, padrao
+
 SOURCE = ROOT / 'docs/guia-criacao-mods.md'
 DEST = ROOT / 'site/guia'
 
@@ -38,6 +44,7 @@ def inline(text):
 
 def render(text):
     lines, out, i = text.strip().splitlines(), [], 0
+    numero_tabela = 0
     while i < len(lines):
         line = lines[i]
         if not line.strip():
@@ -64,7 +71,12 @@ def render(text):
                 i += 1
             head = '<thead><tr>' + ''.join('<th scope="col">'+inline(c)+'</th>' for c in rows[0]) + '</tr></thead>'
             body = '<tbody>' + ''.join('<tr>' + ''.join('<td>'+inline(c)+'</td>' for c in row) + '</tr>' for row in rows[1:]) + '</tbody>'
-            out.append('<div class="tabela" tabindex="0" role="region" aria-label="Tabela de referência">' + '<table>'+head+body+'</table></div>'); continue
+            numero_tabela += 1
+            colunas = ' / '.join(html.escape(c) for c in rows[0] if c)
+            nome = f'Tabela {numero_tabela}' + (f' · {colunas}' if colunas else '')
+            out.append(f'<div class="tabela" tabindex="0" role="region" aria-label="{nome}">'
+                       f'<table>{head}{body}</table></div>')
+            continue
         if re.match(r'^(- |\d+\. )', line):
             ordered = bool(re.match(r'^\d+\.', line)); tag = 'ol' if ordered else 'ul'; items = []
             pat = r'^\d+\. ' if ordered else r'^- '
@@ -112,29 +124,6 @@ def para_download(fonte):
     return re.sub(r'^## \[(?:guia|referencia):[a-z0-9-]+\] ', '## ', fonte, flags=re.M)
 
 
-def shell():
-    """Cabeçalho e rodapé vêm do catálogo; só destinos e busca são adaptados."""
-    source = (ROOT / 'site/index.html').read_text()
-    header = re.search(r'<header\b.*?</header>', source, re.S)[0]
-    header = re.sub(r'\s*<!--.*?-->', '', header, flags=re.S)
-    # As telas do catálogo moram no fragmento da página de cima, e `data-ir` é
-    # só a marca da tela atual para o app.js de lá, que aqui não roda.
-    header = re.sub(r'href="#/([^"]*)"', lambda m: 'href="../' + ('#/' + m[1] if m[1] else '') + '"', header)
-    header = re.sub(r' data-ir="[^"]+"', '', header)
-    # O cabeçalho comum (ferramentas/padrao.py) só tem links absolutos: o guia mora em mods.seele.sh/guia, e o «Mods»
-    # continua marcado como a página atual.
-    header = header.replace('src="mascote.svg"', 'src="../mascote.svg"')
-    busca = re.search(r'<label class="cabecalho__busca">.*?</label>', source, re.S)[0]
-    busca = busca.replace('id="busca"', 'id="buscar-guia" aria-controls="resultados"').replace('Buscar no catálogo', 'Buscar no guia')
-    busca = re.sub(r'placeholder="[^"]+"', 'placeholder="Buscar pedidos, arquivos e erros"', busca)
-    footer = re.search(r'<footer\b.*?</footer>', source, re.S)[0]
-    # Só os caminhos locais sobem um nível; os links absolutos (get.seele.sh) ficam.
-    # `mailto:` também é absoluto: só o que não tem esquema sobe.
-    footer = re.sub(r'href="(?![a-z][a-z0-9+.-]*:)([^"#]+)"', lambda m:'href="../'+m[1]+'"', footer)
-    footer = footer.replace('src="mascote.svg"', 'src="../mascote.svg"')
-    return header, busca, footer
-
-
 def generate():
     DEST.mkdir(exist_ok=True)
     entries = chapters()
@@ -148,36 +137,75 @@ def generate():
             nxt = own[i+1] if i+1<len(own) else None
             prevlink = f'<a href="#{mode}/{prev[1]}">← {html.escape(prev[2])}</a>' if prev else '<span></span>'
             nextlink = f'<a href="#{mode}/{nxt[1]}">{html.escape(nxt[2])} →</a>' if nxt else '<a href="#referencia/visao">Consultar a referência →</a>' if mode=='guia' else '<a href="#guia/comecar">Voltar ao início →</a>'
-            articles.append(f'<article role="tabpanel" tabindex="0" aria-labelledby="aba-{mode}-{slug}" id="artigo-{mode}-{slug}" data-mode="{mode}" data-slug="{slug}" data-title="{html.escape(title,quote=True)}"><span id="{mode}/{slug}"></span><p class="coordenada">{label} / {i+1:02d}</p><h2>{html.escape(title)}</h2>{render(body)}<nav class="proximo" aria-label="Próximos capítulos">{prevlink}{nextlink}</nav></article>')
-        panels.append(f'<section id="painel-{mode}" role="tabpanel" aria-labelledby="modo-{mode}" class="documentacao"><aside class="sumario"><nav role="tablist" aria-orientation="vertical" aria-label="Capítulos de {label}">{tabs}</nav></aside><div class="artigos">'+''.join(articles)+'</div></section>')
-    page = '''<!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Aprenda a criar MODs para o SEELE: guia passo a passo, API 8, 7 e 6, superfícies, contribuições, pedidos, eventos, arquivos, permissões, servidores de jogo, exemplos e publicação.">
+            articles.append(
+                f'<div role="tabpanel" tabindex="0" aria-labelledby="aba-{mode}-{slug}" id="artigo-{mode}-{slug}" '
+                f'data-mode="{mode}" data-slug="{slug}" data-title="{html.escape(title, quote=True)}">'
+                f'<article aria-labelledby="aba-{mode}-{slug}"><span id="{mode}/{slug}"></span>'
+                f'<p class="coordenada">{label} / {i+1:02d}</p><h2>{html.escape(title)}</h2>{render(body)}'
+                f'<nav class="proximo" aria-label="Próximos capítulos">{prevlink}{nextlink}</nav></article></div>')
+        panels.append(
+            f'<section id="painel-{mode}" role="tabpanel" aria-labelledby="modo-{mode}" class="documentacao">'
+            f'<details class="sumario" open><summary>Capítulos</summary><div role="tablist" aria-orientation="vertical" '
+            f'aria-label="Capítulos de {label}">{tabs}</div></details><div class="artigos">'
+            + ''.join(articles) + '</div></section>')
+    page = f'''<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Aprenda a criar MODs para o SEELE. Guia passo a passo, API 8, 7 e 6, superfícies, contribuições, pedidos, eventos, arquivos, permissões, servidores de jogo, exemplos e publicação.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
-<meta name="theme-color" content="#14151b">
-<title>SEELE MODS: como criar um MOD</title><link rel="icon" href="../favicon.ico" sizes="32x32"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><link rel="stylesheet" href="../fontes.css"><link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../casca.css"><link rel="stylesheet" href="guia.css"><link rel="stylesheet" href="../estilo.css"><link rel="stylesheet" href="../visual.css"><link rel="stylesheet" href="../docs-visual.css"><link rel="stylesheet" href="../frequencia.css"></head>
-<body class="guia-mods"><div class="pagina"><a class="pular" href="#conteudo">Pular para a documentação</a>
-__CABECALHO__
-<section class="painel guia-abertura" aria-labelledby="titulo-guia">
-  <div class="guia-apresentacao">
+<meta name="theme-color" content="#242F7B">
+<title>Criar um MOD · SEELE</title>
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script src="../tema.js"></script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../visual.css">
+<link rel="stylesheet" href="guia.css">
+</head>
+<body>
+{biblioteca.cabecalho('mods', 'conteudo')}
+<main id="conteudo" tabindex="-1">
+<a class="voltar" href="../#/catalogo">← Catálogo de MODs</a>
+<div class="guia-abertura">
+  <div>
     <h1 id="titulo-guia">Criar um MOD</h1>
-    <p class="cartao-resumo">Crie um contador compartilhado para seu servidor ou consulte a referência técnica da API.</p>
-    <p class="rotulo">API 8 (e 7, 6) · Schema 1 · Revisado em 01/11/2026</p>
+    <p>Crie um contador compartilhado para seu servidor ou consulte a referência técnica da API.</p>
+    <small>API 8 (e 7, 6) · Schema 1 · Revisado em 01/11/2026</small>
   </div>
-  <div class="guia-ferramentas">
-    <div class="guia-busca">__BUSCA__</div>
-    <div class="guia-recursos">
-      <a class="botao" href="guia-criacao-mods.md" download>Baixar guia (.md) ↓</a>
-      <a class="botao" href="exemplos/contador.zip" download>Baixar MOD de exemplo (.zip) ↓</a>
+  <div>
+    <div class="ferramentas" role="search">
+      <input id="buscar-guia" type="search" aria-label="Buscar no guia" autocomplete="off"
+             aria-controls="resultados" placeholder="Buscar pedidos, arquivos e erros">
+    </div>
+    <div class="linha">
+      <a href="guia-criacao-mods.md" download>Baixar guia (.md) ↓</a>
+      <a href="exemplos/contador.zip" download>Baixar MOD de exemplo (.zip) ↓</a>
     </div>
   </div>
+</div>
+<noscript><p>Todos os capítulos estão abaixo. Ative o JavaScript para usar a busca e as abas.</p></noscript>
+<div role="tablist" aria-label="Modo de leitura" class="modos linha">
+  <button type="button" role="tab" id="modo-guia" aria-controls="painel-guia">Guia passo a passo</button>
+  <button type="button" role="tab" id="modo-referencia" aria-controls="painel-referencia">Referência técnica</button>
+</div>
+<section id="resultados" aria-label="Resultados da busca" hidden>
+  <h2>Resultados</h2>
+  <p id="contagem" role="status"></p>
+  <button type="button" id="limpar-busca">Limpar busca</button>
+  <div id="lista-resultados"></div>
 </section>
-<div class="barra-consulta"><div role="tablist" aria-label="Modo de leitura" class="modos"><button type="button" role="tab" class="botao botao-forte" id="modo-guia" aria-controls="painel-guia">Guia passo a passo</button><button type="button" role="tab" class="botao" id="modo-referencia" aria-controls="painel-referencia">Referência técnica</button></div></div>
-<main class="corpo" id="conteudo" tabindex="-1"><section id="resultados" aria-label="Resultados da busca" hidden><h2>Resultados</h2><p id="contagem" role="status"></p><div id="lista-resultados"></div><button type="button" id="limpar-busca" class="botao">Limpar busca</button></section>'''+''.join(panels)+'''</main>
-<p class="status-copia" id="status-copia" role="status" aria-live="polite"></p>__RODAPE__
-<noscript><p>JavaScript está desativado. O conteúdo completo permanece disponível abaixo dos índices. Busca e abas requerem JavaScript; você também pode baixar o Markdown.</p></noscript></div><script type="module" src="../menu.js"></script><script type="module" src="guia.js"></script></body></html>'''
-    header, busca, footer = shell()
-    page = page.replace('__CABECALHO__', header).replace('__BUSCA__', busca).replace('__RODAPE__', footer)
+{''.join(panels)}
+<p class="status-copia" id="status-copia" role="status"></p>
+</main>
+{biblioteca.rodape(padrao.CREDITOS_MODS.replace('href="', 'href="../'))}
+<script type="module" src="../menu.js"></script>
+<script type="module" src="guia.js"></script>
+</body>
+</html>
+'''
     for asset in ('guia.css', 'guia.js'):
         version = hashlib.sha256((DEST / asset).read_bytes()).hexdigest()[:12]
         page = page.replace(f'"{asset}"', f'"{asset}?v={version}"')

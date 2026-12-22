@@ -1,32 +1,26 @@
-// Ilustrações do site, independentes dos pacotes de MODs.
-// O padrão genérico atende qualquer novo MOD sem inventar funcionalidades.
-function no(tag, classe, texto) {
-  const el = document.createElement(tag);
-  el.className = classe;
-  if (texto !== undefined) el.textContent = texto;
-  return el;
-}
+// Pictogramas locais. O pacote de um MOD nunca fornece marcação para o site.
+const TRACOS = new Map([
+  ["seele/estilo", "M4 6h6m4 0h6M4 12h11m4 0h1M4 18h2m4 0h10M10 4h4v4h-4zM15 10h4v4h-4zM6 16h4v4H6z"],
+  ["seele/mesa", "M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M12 2l-5 7m5-7 5 7"],
+  ["seele/multiplayer", "M8 6h8q4 0 5 7l1 4q0 4-5 0l-2-2H9l-2 2q-5 4-5 0l1-4q1-7 5-7M6 11h4m-2-2v4m7-2h.1M18 10h.1"],
+]);
 
-export function criarPrevia(mod, ampliada = false) {
-  const previa = no('span', `mod-previa${ampliada ? ' mod-previa--ampliada' : ''}`);
-  const nome = mod.id.split('/').pop();
-  previa.dataset.mod = nome;
-  previa.setAttribute('aria-hidden', 'true');
-  const desenho = no('span', 'previa-desenho');
-  if (mod.id === 'seele/estilo') {
-    desenho.classList.add('previa-paleta');
-    for (let i = 0; i < 4; i++) desenho.append(no('i', 'previa-cor'));
-  } else if (mod.id === 'seele/mesa') {
-    desenho.classList.add('previa-mapa');
-    for (const simbolo of ['◇', '○', '△']) desenho.append(no('i', 'previa-peca', simbolo));
-  } else if (mod.id === 'seele/perfis') {
-    desenho.classList.add('previa-pessoas');
-    for (const letra of ['A', 'B', 'C']) desenho.append(no('i', 'previa-pessoa', letra));
+export function criarPrevia(mod) {
+  const icone = document.createElement("span");
+  icone.className = "icone-mod";
+  icone.dataset.mod = mod.id;
+  icone.setAttribute("aria-hidden", "true");
+  const traco = TRACOS.get(mod.id);
+  if (traco) {
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    const linha = document.createElementNS(ns, "path");
+    linha.setAttribute("d", traco);
+    svg.append(linha);
+    icone.append(svg);
   } else {
-    desenho.classList.add('previa-generica');
-    desenho.append(no('span', 'previa-monograma', Array.from(mod.titulo)[0] ?? '+'));
-    desenho.append(no('span', 'previa-identificador', mod.id));
+    icone.textContent = Array.from(mod.titulo)[0] ?? "+";
   }
-  previa.append(desenho, no('span', 'previa-aviso', 'Ilustração · ' + mod.titulo));
-  return previa;
+  return icone;
 }

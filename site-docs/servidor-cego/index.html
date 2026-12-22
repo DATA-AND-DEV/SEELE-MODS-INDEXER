@@ -3,33 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#14151b">
+<meta name="theme-color" content="#242F7B">
 <title>Como funciona o servidor cego (ADR 0076) · Documentação do SEELE</title>
+<script src="../tema.js"></script>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../fontes.css"><link rel="stylesheet" href="../casca.css"><link rel="stylesheet" href="../estilo.css"><link rel="stylesheet" href="../docs.css"><link rel="stylesheet" href="../visual.css"><link rel="stylesheet" href="../docs-visual.css"><link rel="stylesheet" href="../frequencia.css">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../visual.css">
+<link rel="stylesheet" href="../docs-visual.css">
 </head>
 <body>
-<a class="proto-pular pular" href="#conteudo">Pular para o conteúdo</a>
-<header class="proto-header" id="topo">
-<div class="proto-nav">
-<a class="proto-marca" href="https://get.seele.sh/" aria-label="SEELE, início"><svg class="marca-chama" viewBox="0 0 64 64" width="36" height="36" aria-hidden="true" focusable="false"><g transform="translate(32 32) scale(1.148) translate(-32 -33)"><path fill="#E0560F" d="M13.5 36C13 28 17.5 22 22 17c2.5-3 3.5-6 3-10 4.5 3 7 7.5 7.5 12C34 14 38 9.5 44 6c-1 5 0 9 2.5 13 3 4.5 5 10 4 17Z"/><ellipse fill="#E0560F" cx="32" cy="42" rx="20" ry="18"/><circle fill="#1C1410" cx="25.8" cy="42.1" r="4.1"/><circle fill="#1C1410" cx="38.8" cy="42.1" r="4.1"/></g></svg><span class="dupla-nome">SEE<span>LE</span></span></a>
-<button type="button" class="proto-menu" aria-expanded="false" aria-controls="links-principais">Menu</button>
-<nav id="links-principais" aria-label="Navegação principal"><a href="https://get.seele.sh/#recursos">Recursos</a><a href="https://get.seele.sh/planos/">Planos</a><a href="https://docs.seele.sh/" aria-current="page">Docs</a><a href="https://mods.seele.sh/">Mods</a><a href="https://get.seele.sh/duvidas/">Dúvidas</a></nav>
-<a class="proto-conta" href="https://seele.sh/">Abrir no navegador</a>
-<a class="proto-download" href="https://get.seele.sh/downloads/">Baixar <span aria-hidden="true">↓</span></a>
-</div>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header id="topo">
+  <a class="marca" href="https://get.seele.sh/" aria-label="SEELE, início"><svg class="marca-chama" viewBox="0 0 64 64" width="32" height="32" aria-hidden="true" focusable="false"><g transform="translate(32 32) scale(1.148) translate(-32 -33)"><path fill="#E0560F" d="M13.5 36C13 28 17.5 22 22 17c2.5-3 3.5-6 3-10 4.5 3 7 7.5 7.5 12C34 14 38 9.5 44 6c-1 5 0 9 2.5 13 3 4.5 5 10 4 17Z"/><ellipse fill="#E0560F" cx="32" cy="42" rx="20" ry="18"/><circle fill="#1C1410" cx="25.8" cy="42.1" r="4.1"/><circle fill="#1C1410" cx="38.8" cy="42.1" r="4.1"/></g></svg><span class="dupla-nome">SEE<span>LE</span></span></a>
+  <nav id="links-principais" aria-label="Navegação principal"><a href="https://docs.seele.sh/" aria-current="page">Documentação</a><a href="https://mods.seele.sh/#/catalogo">MODs</a><a href="https://docs.seele.sh/vinland/">Vinland</a></nav>
+  <button type="button" id="tema" hidden>☼ Claro</button>
 </header>
-<div class="docs">
-<aside class="docs-lateral">
-<label class="docs-busca" for="docs-busca">Buscar na documentação<span class="docs-campo"><input id="docs-busca" type="search" placeholder="Buscar…" autocomplete="off" aria-controls="busca-resultados"><kbd aria-hidden="true">/</kbd></span></label>
-<div id="busca-resultados" role="region" aria-label="Resultados da busca" hidden><p id="busca-status" role="status" aria-live="polite"></p><ul></ul></div>
-<details class="docs-menu" open><summary>Navegar na documentação</summary><nav class="docs-nav" aria-label="Documentação"><a href="../">Visão geral</a><div class="docs-tarefas"><span class="rotulo">Por tarefa</span><a href="../primeiros-passos/#instalar">Instalar o SEELE</a><a href="../primeiros-passos/#hospedar">Hospedar um servidor</a><a href="../primeiros-passos/#entrar-num-servidor">Entrar por convite</a><a href="../servidor-na-vps/">Servidor numa VPS</a><a href="../novidades-2-0/">O que mudou na 2.0</a><a href="../mods/">Criar um MOD</a></div><ul><li><span class="rotulo">Começar</span><ul><li><a href="../primeiros-passos/">Primeiros passos no SEELE 2.0</a></li><li><a href="../novidades-2-0-3/">O que mudou na 2.0.3</a></li><li><a href="../novidades-2-0/">O que mudou na 2.0</a></li></ul></li><li><span class="rotulo">Servidor sempre no ar</span><ul><li><a href="../servidor-na-vps/">Servidor cego numa VPS</a></li><li><a href="../vps-se-anuncia/">O servidor de VPS se anuncia no ponto (ADR 0079)</a></li><li><a href="../servidor-cego/" aria-current="page">Como funciona o servidor cego (ADR 0076)</a></li></ul></li><li><span class="rotulo">Conexão, voz e vídeo</span><ul><li><a href="../nuvem/">A nuvem de voz e tela, opcional (ADR 0075)</a></li><li><a href="../webrtc/">A linha 2 fala WebRTC (ADR 0063)</a></li></ul></li><li><span class="rotulo">Identidade e permissões</span><ul><li><a href="../identidade/">A identidade é uma por máquina (ADR 0061)</a></li><li><a href="../codigo/">O código de uma pessoa (ADR 0060)</a></li><li><a href="../codigo-do-servidor/">O código e o nome seele:// de um servidor (ADR 0069)</a></li><li><a href="../registro-assinado/">O registro assinado no ponto de encontro (ADR 0062)</a></li><li><a href="../cargos/">Cargos e permissões (ADR 0064)</a></li></ul></li><li><span class="rotulo">MODs</span><ul><li><a href="../api-dos-mods/">A API dos MODs (contratos congelados)</a></li></ul></li><li><span class="rotulo">Arquitetura</span><ul><li><a href="../decisoes/">As decisões de arquitetura (índice dos ADRs)</a></li></ul></li><li><details><summary>Referências (históricas, 1.2)</summary><ul><li><a href="../primeiros-passos-1-2/">Primeiros passos no SEELE 1.2.0</a></li></ul></details></li><li><details><summary>Referências (históricas, 0.19)</summary><ul><li><a href="../usar-a-0-19/">Usar o SEELE 0.19</a></li><li><a href="../como-se-faz-um-mod/">Como se faz um MOD (por dentro)</a></li></ul></details></li><li><details><summary>Referências (históricas, 0.18)</summary><ul><li><a href="../usar-a-0-18/">Usar o SEELE 0.18 (histórico)</a></li></ul></details></li><li><details><summary>Referências (históricas, até a 0.17.3)</summary><ul><li><a href="../usar-a-0-17/">Usar o SEELE até a 0.17.3 (histórico)</a></li><li><a href="../novidades-0-17/">A 0.17: o que mudou e a compatibilidade</a></li></ul></details></li><li><details><summary>Referências (históricas, escritas para a 0.16)</summary><ul><li><a href="../inicio/">O SEELE: instalar, começar, compartilhar a tela (0.16)</a></li><li><a href="../windows/">Windows (0.16)</a></li><li><a href="../homebrew/">Instalar pelo Homebrew (0.16)</a></li><li><a href="../versoes-lado-a-lado/">Versões lado a lado (0.16)</a></li><li><a href="../glossario/">Glossário</a></li><li><a href="../alcance-pela-internet/">Alcançar de fora (a linha 1)</a></li><li><a href="../ponto-de-encontro/">O ponto de encontro</a></li><li><a href="../atualizacao/">Assinatura e atualização (0.16)</a></li></ul></details></li></ul></nav></details></aside>
-<main id="conteudo" tabindex="-1" class="painel docs-artigo"><h1>Como funciona o servidor cego (ADR 0076)</h1><aside class="painel aviso" aria-label="De onde vem esta página"><p><strong>DECISÃO PROPOSTA.</strong> Registro de arquitetura ainda com status «proposto» no repositório. O que já saiu está nas notas da versão. O que o servidor guarda, o que ele vê e como a chave do grupo chega a cada pessoa.</p><details><summary>Fonte e revisão</summary><p class="docs-origem">SEELE/docs/adr/0076-o-servidor-cego.md · igual ao commit a7ae24cf0548 · sha256 1464af70714a</p></details></aside><p>Status: <strong>proposto</strong> (frente C do plano <code>docs/superpowers/plans/2026-12-03-seele-2.0.md</code>) Data: 2026-12-03 <strong>Depende de:</strong> 0004 (a identidade Ed25519), 0027 (anexos num fluxo próprio), 0058 (variante nova só no fim, e só para quem negociou), <a href="../cargos/">0064</a> (cargos e o dono declarado) e <a href="../nuvem/">0075</a> (a cifra de quadro da voz e da tela). <strong>O porquê:</strong> <code>docs/superpowers/specs/2026-12-02-negocio-e-premium.md</code>.</p>
-<h3 id="contexto">Contexto</h3>
+<main id="conteudo" tabindex="-1">
+<a class="voltar" href="../"><span aria-hidden="true">←</span> Documentação</a>
+<div class="leitura">
+<article class="docs-artigo">
+  <span class="categoria">SERVIDOR SEMPRE NO AR</span>
+  <h1>Como funciona o servidor cego (ADR 0076)</h1>
+  <aside class="painel aviso" aria-label="De onde vem esta página"><p><strong>DECISÃO PROPOSTA.</strong> Registro de arquitetura ainda com status «proposto» no repositório. O que já saiu está nas notas da versão. O que o servidor guarda, o que ele vê e como a chave do grupo chega a cada pessoa.</p><details><summary>Fonte e revisão</summary><p class="docs-origem">SEELE/docs/adr/0076-o-servidor-cego.md · igual ao commit a7ae24cf0548 · sha256 1464af70714a</p></details></aside>
+<details class="sumario"><summary>Nesta página</summary><nav id="docs-sumario" aria-label="Nesta página"><a href="#contexto">Contexto</a><a href="#o-modelo-de-ameaca">O modelo de ameaça</a><a href="#decisao">Decisão</a><a href="#a-chave-do-grupo-por-epoca">A chave do grupo, por época</a><a href="#a-chave-de-envelope-de-cada-pessoa">A chave de envelope de cada pessoa</a><a href="#o-envelope-selado">O envelope selado</a><a href="#as-chaves-de-uso-derivadas-da-chave-da-epoca">As chaves de uso, derivadas da chave da época</a><a href="#o-texto">O texto</a><a href="#os-anexos">Os anexos</a><a href="#a-voz-e-a-tela">A voz e a tela</a><a href="#o-convite-com-a-chave">O convite com a chave</a><a href="#o-convite-do-dono-vps">O convite do dono (VPS)</a><a href="#o-fio-o-15-ainda-nao-publicado">O fio (o 15, ainda não publicado)</a><a href="#o-banco">O banco</a><a href="#a-lista-de-quem-tem-a-chave">A lista de quem tem a chave</a><a href="#a-decisao">A decisão</a><a href="#cada-entrada-registrodachave">Cada entrada (RegistroDaChave)</a><a href="#o-que-o-servidor-guarda">O que o servidor guarda</a><a href="#como-o-app-confere-sem-confiar-no-servidor">Como o app confere, sem confiar no servidor</a><a href="#o-aviso-que-o-app-mostra">O aviso que o app mostra</a><a href="#o-fio-17">O fio 17</a><a href="#limites">Limites</a><a href="#o-que-a-interface-diz">O que a interface diz</a><a href="#consequencias">Consequências</a></nav></details>
+  <p>Status: <strong>proposto</strong> (frente C do plano <code>docs/superpowers/plans/2026-12-03-seele-2.0.md</code>) Data: 2026-12-03 <strong>Depende de:</strong> 0004 (a identidade Ed25519), 0027 (anexos num fluxo próprio), 0058 (variante nova só no fim, e só para quem negociou), <a href="../cargos/">0064</a> (cargos e o dono declarado) e <a href="../nuvem/">0075</a> (a cifra de quadro da voz e da tela). <strong>O porquê:</strong> <code>docs/superpowers/specs/2026-12-02-negocio-e-premium.md</code>.</p>
+<h2 id="contexto" tabindex="-1">Contexto</h2>
 <p>O Premium do SEELE é um servidor sempre ligado numa VPS. O dono decidiu (02/12/2026) que ele é <strong>cego</strong>: o dado de quem usa nunca fica sob o poder do SEELE, e o SEELE não tem acesso a ele. Até a 1.2.0 o <code>seeled</code> guarda o texto em claro no SQLite, os anexos em claro no disco, e repassa a voz e a tela decifradas do DTLS de cada conexão (<code>specs/08-seguranca.md</code>: «não há E2EE»). Quem opera a máquina lê tudo.</p>
 <p>O <code>Hello</code> já tem, desde o Servidor 1.0, o assento <code>material_e2ee</code> («sempre <code>None</code> no Servidor 1.0; o lugar que uma 1.x vai ocupar sem quebrar o fio»), e o <code>PersonProfile</code> o repassa. Este ADR o ocupa.</p>
-<h3 id="o-modelo-de-ameaca">O modelo de ameaça</h3>
+<h2 id="o-modelo-de-ameaca" tabindex="-1">O modelo de ameaça</h2>
 <p><strong>Adversários honestos-mas-curiosos:</strong> quem opera a VPS e o próprio SEELE. Eles rodam o <code>seeled</code> como foi publicado, guardam o que ele guarda e podem ler tudo o que passa pela máquina: o banco, a pasta de anexos, a memória, os pacotes. Não queremos que leiam <strong>o conteúdo</strong>: o texto, os nomes e os bytes dos arquivos, a voz, a tela e a câmera.</p>
 <p><strong>Fora do modelo</strong> (dito no documento, <code>docs/servidor-na-vps.md</code>, e nas notas da versão, sem esconder; a interface diz os metadados, no painel do selo):</p>
 <ul><li><strong>Um servidor ativo e malicioso</strong> — um <code>seeled</code> adulterado — pode declarar</li></ul>
@@ -38,7 +41,7 @@
 <p>  IP<strong>, </strong>quando<strong>, em que sala e canal, e </strong>o tamanho** do que trafega (o   texto vai enchido até múltiplos de 32 bytes, o que esconde o tamanho exato,   não a ordem de grandeza). Cargos, permissões, convites, banimentos, apelidos,   nomes de canais e salas e os ícones continuam sendo do servidor: são o que   ele precisa para autorizar.</p>
 <ul><li><strong>Um membro.</strong> Quem tem a chave lê, inclusive o que foi escrito antes de ele</li></ul>
 <p>  entrar (decisão abaixo). Tirá-lo do grupo protege só o que vier depois.</p>
-<h3 id="decisao">Decisão</h3>
+<h2 id="decisao" tabindex="-1">Decisão</h2>
 <p>Um servidor é <strong>cego</strong> quando nasce cego: <code>seeled --cego</code> grava no banco que ele é cego, sorteia o <strong>id do grupo</strong> (16 bytes) e nunca mais muda. Não há conversão de um banco em claro para cego (o <code>--cego</code> num banco que já tem mensagens em claro é recusado com uma frase), nem volta: um banco cego sobe cego mesmo sem a opção. Num servidor cego:</p>
 <ol><li><strong>O texto e os anexos chegam cifrados</strong> com a chave do grupo e são</li></ol>
 <p>   guardados como vieram. O servidor recusa um corpo que não seja um envelope    cego (<code>MessageRefusal::ServidorCego</code>) e um anexo que não tenha o nome e o    tipo neutros (<code>AttachmentRefusal::Malformed</code>). Ele confere o tamanho e o    SHA-256 <strong>do que está cifrado</strong>, como confere hoje.</p>
@@ -50,7 +53,7 @@
 <p>   esses rodam nos apps dos membros. A menção (o alerta <code>Mentioned</code>) passa a    ser conferida pelo app que decifrou.</p>
 <ol><li><strong>A nuvem (ADR 0075) não liga num servidor cego na 2.0</strong>: lá quem sorteia a</li></ol>
 <p>   chave é quem hospeda, e aqui quem hospeda não pode tê-la. <code>--cego --nuvem</code>    é recusado; juntar os dois (a chave de mídia da época cega levada à nuvem)    fica para depois.</p>
-<h3 id="a-chave-do-grupo-por-epoca">A chave do grupo, por época</h3>
+<h2 id="a-chave-do-grupo-por-epoca" tabindex="-1">A chave do grupo, por época</h2>
 <ul><li><strong>Nasce no app do dono.</strong> Quando o dono (o declarado por <code>--proprietario</code> ou</li></ul>
 <p>  o que entrou pelo convite do dono, abaixo) entra num servidor cego sem época   nenhuma, o servidor lhe pede a época 1 (<code>CegoGire</code>); o app sorteia 32 bytes,   sela para si e para quem mais houver, e manda <code>CegoNovaEpoca</code>.</p>
 <ul><li><strong>Cada membro recebe a chave selada para ele.</strong> O servidor guarda só o</li></ul>
@@ -63,7 +66,7 @@
 <p>  sai pela tabela <code>bans</code>; o expulso, pela <code>cego_expulsos</code> (migração 26): fica   fora das listas de giro, dos pedidos de entrega e dos envelopes <strong>até entrar   de novo por um convite válido</strong>, que é o que expulsar quer dizer. Expulsar   não é banir: ele pode reconectar, mas sem convite não recebe época nova, nem   depois de um reinício do <code>seeled</code> (na primeira versão a expulsão vivia só na   memória do processo, e o reinício devolvia a chave a quem tinha sido   expulso). Quem volta por convite recebe o envelope do convite e as épocas   que lhe faltam de quem as tem.</p>
 <ul><li><strong>Quem entra com o dono offline</strong> lê assim que qualquer membro com a chave</li></ul>
 <p>  estiver conectado (o servidor lhe manda <code>CegoFaltaChave</code> e o app entrega   sozinho, sem perguntar: quem decide quem é membro é a portaria, que já   decidiu), ou <strong>na hora</strong>, se quem convidou deixou a chave no convite.</p>
-<h3 id="a-chave-de-envelope-de-cada-pessoa">A chave de envelope de cada pessoa</h3>
+<h2 id="a-chave-de-envelope-de-cada-pessoa" tabindex="-1">A chave de envelope de cada pessoa</h2>
 <p>O envelope é selado para uma chave <strong>X25519</strong> da pessoa, publicada no <code>material_e2ee</code> do <code>Hello</code> e assinada pela identidade Ed25519 dela:</p>
 <div class="codigo"><div class="codigo-topo"><span>text</span><button type="button" class="copiar botao">Copiar código</button></div><pre tabindex="0"><code>material_e2ee = 0x01 ‖ X25519 pública (32) ‖ assinatura Ed25519 (64)      97 bytes
 assinado      = &quot;SEELE-CEGO-v1 chave\0&quot; ‖ X25519 pública</code></pre></div>
@@ -73,54 +76,54 @@ assinado      = &quot;SEELE-CEGO-v1 chave\0&quot; ‖ X25519 pública</code></pr
 <p>  de propósito: <code>identidade-web.js</code>), então não dá para derivar. A página   sorteia uma X25519 por servidor, guarda os 32 bytes no mesmo banco da   identidade cifrados por uma chave AES do WebCrypto que não exporta, e a   assina com a Ed25519 dela.</p>
 <ul><li><strong>Quem sela confere a assinatura</strong> contra a identidade que o servidor diz</li></ul>
 <p>  ser daquela pessoa. O servidor guarda o material (<code>cego_materiais</code>) e o   repassa em <code>ChaveDeMembro</code>.</p>
-<h3 id="o-envelope-selado">O envelope selado</h3>
+<h2 id="o-envelope-selado" tabindex="-1">O envelope selado</h2>
 <p>A selagem anônima do <code>encontro::aceite</code> (como o <code>crypto_box_seal</code>), com outro rótulo e os dados associados que prendem o envelope ao grupo, à época e à pessoa:</p>
 <div class="codigo"><div class="codigo-topo"><span>text</span><button type="button" class="copiar botao">Copiar código</button></div><pre tabindex="0"><code>selado = efêmera pública (32) ‖ chave cifrada (32) ‖ etiqueta (16)          80 bytes
 k      = SHA-256(&quot;SEELE-CEGO-v1 envelope\0&quot; ‖ X25519(e, B) ‖ E ‖ B)
 nonce  = 0¹² (k é de uso único)
 AD     = &quot;SEELE-CEGO-v1 envelope\0&quot; ‖ grupo (16) ‖ época u32 BE ‖ para u64 BE</code></pre></div>
-<h3 id="as-chaves-de-uso-derivadas-da-chave-da-epoca">As chaves de uso, derivadas da chave da época</h3>
+<h2 id="as-chaves-de-uso-derivadas-da-chave-da-epoca" tabindex="-1">As chaves de uso, derivadas da chave da época</h2>
 <div class="codigo"><div class="codigo-topo"><span>text</span><button type="button" class="copiar botao">Copiar código</button></div><pre tabindex="0"><code>k_texto = SHA-256(&quot;SEELE-CEGO-v1 texto\0&quot; ‖ k)
 k_anexo = SHA-256(&quot;SEELE-CEGO-v1 anexo\0&quot; ‖ k)     e, por arquivo, SHA-256(k_anexo ‖ sal)
 k_midia = SHA-256(&quot;SEELE-CEGO-v1 midia\0&quot; ‖ k)     a chave do Cifrador do ADR 0075</code></pre></div>
-<h3 id="o-texto">O texto</h3>
+<h2 id="o-texto" tabindex="-1">O texto</h2>
 <p>O corpo de <code>SendMessage</code>, <code>EditMessage</code> e do cabeçalho do anexo continua <code>String</code> (nada muda no fio das mensagens de texto, no histórico, na edição, na resposta nem na remoção):</p>
 <div class="codigo"><div class="codigo-topo"><span>text</span><button type="button" class="copiar botao">Copiar código</button></div><pre tabindex="0"><code>corpo  = &quot;cego1:&quot; ‖ base64url sem preenchimento(bruto)
 bruto  = 0x01 ‖ época u32 BE ‖ nonce (12, sorteado) ‖ cifrado ‖ etiqueta (16)
 AD     = &quot;SEELE-CEGO-v1 texto\0&quot; ‖ grupo (16) ‖ canal u32 BE ‖ autor u64 BE ‖ 0x01 ‖ época u32 BE
 claro  = 0x01 ‖ texto (u32 BE + UTF-8) ‖ 0x00 | 0x01 ‖ [nome (u16 BE + UTF-8) ‖ tipo (u16 BE + UTF-8) ‖ tamanho u64 BE] ‖ zeros até múltiplo de 32</code></pre></div>
 <p>O canal e o autor nos dados associados impedem o servidor de mudar uma mensagem de canal ou de autor sem que ela pare de abrir. O teto do corpo continua <code>MAX_BODY_LEN</code> (4 KiB) no fio; com o base64 e o enchimento, o texto de uma mensagem cega cabe em <strong>até 3.000 bytes</strong> (<code>cego::MAX_TEXTO</code>).</p>
-<h3 id="os-anexos">Os anexos</h3>
+<h2 id="os-anexos" tabindex="-1">Os anexos</h2>
 <p>O app cifra o arquivo antes de subir, em blocos (a construção STREAM), e sobe com <code>file_name = &quot;cifrado&quot;</code> e <code>declared_type = &quot;application/octet-stream&quot;</code>; o nome, o tipo e o tamanho de verdade vão <strong>dentro</strong> do corpo cifrado:</p>
 <div class="codigo"><div class="codigo-topo"><span>text</span><button type="button" class="copiar botao">Copiar código</button></div><pre tabindex="0"><code>arquivo = &quot;SCA1&quot; ‖ época u32 BE ‖ sal (32) ‖ bloco₀ ‖ bloco₁ ‖ …
 bloco   = cifrado (até 64 KiB de claro) ‖ etiqueta (16)
 chave   = SHA-256(k_anexo ‖ sal)
 nonce   = 0³ ‖ índice u64 BE ‖ (1 no último bloco, 0 nos outros)
 AD      = os 40 bytes do cabeçalho</code></pre></div>
-<h3 id="a-voz-e-a-tela">A voz e a tela</h3>
+<h2 id="a-voz-e-a-tela" tabindex="-1">A voz e a tela</h2>
 <p>O <code>Cifrador</code> do ADR 0075 com <code>k_midia</code> e o <strong>rodapé cego</strong>, que leva o remetente (quem recebe pelo servidor não tem o <code>FaixaAssinada</code> da nuvem):</p>
 <div class="codigo"><div class="codigo-topo"><span>text</span><button type="button" class="copiar botao">Copiar código</button></div><pre tabindex="0"><code>[ em claro ][ cifrado ][ etiqueta: 16 ][ remetente u32 BE ‖ época u8 ‖ contador u64 BE ]</code></pre></div>
 <p>O remetente é dado pelo servidor (<code>CegoPedirRemetente</code> → <code>CegoRemetente</code>), um por cifrador, de um contador <strong>gravado no banco</strong> e reservado em blocos, para nunca se repetir sob a mesma chave, nem depois de um reinício. Um cifrador vivo que recebe uma época nova continua com o mesmo remetente (o contrato da N5).</p>
-<h3 id="o-convite-com-a-chave">O convite com a chave</h3>
+<h2 id="o-convite-com-a-chave" tabindex="-1">O convite com a chave</h2>
 <p>Quem convida pelo app (<code>CegoCriarConvite</code>, exige <code>AdministerServer</code>) pode deixar a chave no convite: o app sorteia 32 bytes, que vão <strong>só no link</strong> (<code>cego=</code> no <code>seele://</code>, ao lado do <code>convite=</code>), nunca no <code>Hello</code>. O servidor guarda o envelope do convite junto ao token e o entrega a quem o gastou (<code>CegoEnvelopeDoConvite</code>). Quem entra abre, sela as chaves para si (<code>CegoEntregar</code>) e lê na hora.</p>
 <div class="codigo"><div class="codigo-topo"><span>text</span><button type="button" class="copiar botao">Copiar código</button></div><pre tabindex="0"><code>k_conv   = SHA-256(&quot;SEELE-CEGO-v1 convite\0&quot; ‖ os 32 bytes do link)
 envelope = nonce (12) ‖ cifrado ‖ etiqueta (16)
 claro    = n × (época u32 BE ‖ chave 32), até 64 épocas
 AD       = &quot;SEELE-CEGO-v1 convite\0&quot; ‖ grupo (16)</code></pre></div>
 <p>Uma época que gira depois do convite não está nele: quem entra lê o que ele leva e espera o resto de um membro conectado.</p>
-<h3 id="o-convite-do-dono-vps">O convite do dono (VPS)</h3>
+<h2 id="o-convite-do-dono-vps" tabindex="-1">O convite do dono (VPS)</h2>
 <p><code>seeled convite --dono</code> grava um convite de uso único que, gasto num servidor sem dono declarado, <strong>declara dono</strong> quem o gastou (gravado no banco; o <code>--proprietario</code> da linha de comando continua valendo acima dele). É o que o <code>install.sh --servidor --cego</code> imprime no fim.</p>
-<h3 id="o-fio-o-15-ainda-nao-publicado">O fio (o 15, ainda não publicado)</h3>
+<h2 id="o-fio-o-15-ainda-nao-publicado" tabindex="-1">O fio (o 15, ainda não publicado)</h2>
 <p>Tudo no fim das listas do 15, para quem o negociou (<code>vocabulario::desde</code>). Um par 14 ou anterior <strong>não entra</strong> num servidor cego (<code>Incompatible</code>): ele mandaria texto em claro e não leria nada.</p>
-<div class="tabela" tabindex="0" role="region" aria-label="Tabela de referência"><table><thead><tr><th scope="col">Do app</th><th scope="col">Do servidor</th></tr></thead><tbody><tr><td><code>CegoNovaEpoca { epoca, envelopes }</code></td><td><code>CegoEstado { grupo, epoca }</code> — logo depois da <code>Session</code></td></tr><tr><td><code>CegoEntregar { envelopes }</code></td><td><code>CegoChaves { envelopes }</code> — as suas, na entrada e quando chegam</td></tr><tr><td><code>CegoCriarConvite { observacao, entra_direto, envelope }</code></td><td><code>CegoGire { epoca, membros }</code> — crie esta época para estes membros</td></tr><tr><td><code>CegoPedirRemetente</code></td><td><code>CegoFaltaChave { membro, epocas }</code> — entregue a este membro</td></tr><tr><td></td><td><code>CegoEnvelopeDoConvite { envelope }</code></td></tr><tr><td></td><td><code>CegoConviteCriado { token }</code></td></tr><tr><td></td><td><code>CegoRemetente { remetente }</code></td></tr><tr><td></td><td><code>CegoRecusado { motivo }</code></td></tr></tbody></table></div>
+<div class="tabela" tabindex="0" role="region" aria-label="Tabela 1 · Do app / Do servidor"><table><thead><tr><th scope="col">Do app</th><th scope="col">Do servidor</th></tr></thead><tbody><tr><td><code>CegoNovaEpoca { epoca, envelopes }</code></td><td><code>CegoEstado { grupo, epoca }</code> — logo depois da <code>Session</code></td></tr><tr><td><code>CegoEntregar { envelopes }</code></td><td><code>CegoChaves { envelopes }</code> — as suas, na entrada e quando chegam</td></tr><tr><td><code>CegoCriarConvite { observacao, entra_direto, envelope }</code></td><td><code>CegoGire { epoca, membros }</code> — crie esta época para estes membros</td></tr><tr><td><code>CegoPedirRemetente</code></td><td><code>CegoFaltaChave { membro, epocas }</code> — entregue a este membro</td></tr><tr><td></td><td><code>CegoEnvelopeDoConvite { envelope }</code></td></tr><tr><td></td><td><code>CegoConviteCriado { token }</code></td></tr><tr><td></td><td><code>CegoRemetente { remetente }</code></td></tr><tr><td></td><td><code>CegoRecusado { motivo }</code></td></tr></tbody></table></div>
 <p><code>EnvelopeDaChave { para, epoca, selado }</code> e <code>ChaveDeMembro { pessoa, identidade, material }</code>. Os tetos (<code>cego::MAX_*</code>) estão no <code>seele-proto</code>.</p>
 <p><strong>O app só manda texto depois do <code>CegoEstado</code></strong> num servidor que ele já sabe cego (lembrado pela impressão do certificado, ou o <code>cego=</code> do link); num servidor que ele ainda não conhece, o servidor recusa o claro de qualquer jeito e nada é guardado, mas aquele texto passou pela memória do servidor.</p>
 <p>Desde o fio 17, a lista de quem tem a chave acrescenta <code>CegoRegistrar</code> (app) e <code>CegoLista</code> (servidor), na seção dela abaixo.</p>
-<h3 id="o-banco">O banco</h3>
+<h2 id="o-banco" tabindex="-1">O banco</h2>
 <p>Migração embutida (como todas): <code>config</code> ganha <code>cego</code>, <code>cego_grupo</code>, <code>cego_epoca</code>, <code>cego_giro_pendente</code> e <code>cego_proximo_remetente</code>; tabelas <code>cego_envelopes (epoca, pessoa, selado)</code>, <code>cego_materiais (pessoa, material)</code> e <code>cego_convites (token, envelope)</code>. As mensagens ficam em <code>mensagens.body</code>, como <code>cego1:…</code>; os anexos, como os blobs cifrados, na pasta de sempre.</p>
-<h3 id="a-lista-de-quem-tem-a-chave">A lista de quem tem a chave</h3>
+<h2 id="a-lista-de-quem-tem-a-chave" tabindex="-1">A lista de quem tem a chave</h2>
 <p>*Adendo de 03/12/2026, fio 17.*</p>
-<h3 id="a-decisao">A decisão</h3>
+<h2 id="a-decisao" tabindex="-1">A decisão</h2>
 <p>O modelo de ameaça deixava de fora o servidor ativo e malicioso: um <code>seeled</code> adulterado pode pôr no grupo uma identidade que ninguém convidou, pedir a um membro que sele a chave para ela, e ler tudo dali em diante. O app sela para quem o servidor diz que é membro; sem uma lista, ninguém vê a mais.</p>
 <p><strong>Cada entrega da chave vira uma entrada assinada por quem a entregou</strong>, e o servidor guarda essas entradas junto do envelope e as entrega a todos os membros. O app de cada membro confere a lista sozinho, sem confiar no servidor, e mostra quem tem a chave: o nome, quem o adicionou, quando, e um aviso quando algo não confere. O servidor pode <strong>esconder</strong> uma entrada ou <strong>recusar</strong> guardá-la, mas não consegue <strong>mudá-la</strong> nem <strong>inventá-la</strong> sem a identidade de um membro: a assinatura quebra, e cada app vê.</p>
 <p>Por que assim, e não outra coisa:</p>
@@ -132,16 +135,16 @@ AD       = &quot;SEELE-CEGO-v1 convite\0&quot; ‖ grupo (16)</code></pre></div>
 <p>  cada entrada antes de selar (um acordo entre apps que nem sempre estão   ligados). A lista deixa o grupo funcionar como antes e põe o alarme na   frente de todos, que é o que dá para fazer sem mudar como a chave anda.</p>
 <ul><li><strong>Um código para ler em voz alta.</strong> Um servidor que mostre listas</li></ul>
 <p>  diferentes a membros diferentes (esconder o estranho de uns e não de   outros) é pego por duas pessoas que comparam o código da lista.</p>
-<h3 id="cada-entrada-registrodachave">Cada entrada (<code>RegistroDaChave</code>)</h3>
+<h2 id="cada-entrada-registrodachave" tabindex="-1">Cada entrada (<code>RegistroDaChave</code>)</h2>
 <p>Em <code>seele_proto::quem_tem_a_chave</code>:</p>
-<div class="tabela" tabindex="0" role="region" aria-label="Tabela de referência"><table><thead><tr><th scope="col">Campo</th><th scope="col">O quê</th></tr></thead><tbody><tr><td><code>epoca</code></td><td>a época da chave entregue</td></tr><tr><td><code>para</code></td><td>o <code>PersonId</code> de quem recebeu</td></tr><tr><td><code>identidade_para</code></td><td>a identidade Ed25519 de quem recebeu (32 bytes)</td></tr><tr><td><code>material_para</code></td><td>o material de chave dela, o do <code>Hello</code> (97 bytes: a X25519 assinada pela identidade)</td></tr><tr><td><code>nome_para</code></td><td>o nome de quem recebeu, como quem entregou o via (até 64 bytes)</td></tr><tr><td><code>por</code></td><td>o <code>PersonId</code> de quem entregou</td></tr><tr><td><code>identidade_por</code></td><td>a identidade de quem entregou (32 bytes)</td></tr><tr><td><code>quando</code></td><td>segundos desde 1970, no relógio de quem entregou</td></tr><tr><td><code>resumo</code></td><td>SHA-256 do envelope selado (32 bytes)</td></tr><tr><td><code>assinatura</code></td><td>Ed25519 de <code>identidade_por</code> sobre o texto abaixo (64 bytes)</td></tr></tbody></table></div>
+<div class="tabela" tabindex="0" role="region" aria-label="Tabela 2 · Campo / O quê"><table><thead><tr><th scope="col">Campo</th><th scope="col">O quê</th></tr></thead><tbody><tr><td><code>epoca</code></td><td>a época da chave entregue</td></tr><tr><td><code>para</code></td><td>o <code>PersonId</code> de quem recebeu</td></tr><tr><td><code>identidade_para</code></td><td>a identidade Ed25519 de quem recebeu (32 bytes)</td></tr><tr><td><code>material_para</code></td><td>o material de chave dela, o do <code>Hello</code> (97 bytes: a X25519 assinada pela identidade)</td></tr><tr><td><code>nome_para</code></td><td>o nome de quem recebeu, como quem entregou o via (até 64 bytes)</td></tr><tr><td><code>por</code></td><td>o <code>PersonId</code> de quem entregou</td></tr><tr><td><code>identidade_por</code></td><td>a identidade de quem entregou (32 bytes)</td></tr><tr><td><code>quando</code></td><td>segundos desde 1970, no relógio de quem entregou</td></tr><tr><td><code>resumo</code></td><td>SHA-256 do envelope selado (32 bytes)</td></tr><tr><td><code>assinatura</code></td><td>Ed25519 de <code>identidade_por</code> sobre o texto abaixo (64 bytes)</td></tr></tbody></table></div>
 <p>O texto assinado tem rótulo e domínio próprios, e o tamanho na frente de cada campo variável (dois registros diferentes nunca assinam os mesmos bytes):</p>
 <div class="codigo"><div class="codigo-topo"><span>text</span><button type="button" class="copiar botao">Copiar código</button></div><pre tabindex="0"><code>&quot;SEELE-CEGO-v1 registro\0&quot; ‖ grupo (16) ‖ época u32 BE ‖ para u64 BE
   ‖ identidade_para (u16 BE + bytes) ‖ material_para (u16 BE + bytes)
   ‖ nome_para (u16 BE + UTF-8) ‖ por u64 BE ‖ identidade_por (u16 BE + bytes)
   ‖ quando u64 BE ‖ resumo (u16 BE + bytes)</code></pre></div>
 <p>Os vetores fixos estão em <code>crates/seele-proto/tests/vetores/quem-tem-a-chave.txt</code>.</p>
-<h3 id="o-que-o-servidor-guarda">O que o servidor guarda</h3>
+<h2 id="o-que-o-servidor-guarda" tabindex="-1">O que o servidor guarda</h2>
 <p>A migração 27 cria <code>cego_registros (epoca, pessoa, identidade_para, material_para, nome_para, por, identidade_por, quando, resumo, assinatura)</code>, chave (época, pessoa). O servidor guarda um registro só se:</p>
 <ul><li>quem o mandou é o <code>por</code> dele, e a <code>identidade_por</code> é a identidade com que</li></ul>
 <p>  essa pessoa entrou;</p>
@@ -149,7 +152,7 @@ AD       = &quot;SEELE-CEGO-v1 convite\0&quot; ‖ grupo (16)</code></pre></div>
 <p>  <code>seele-proto</code>, as mesmas do app);</p>
 <ul><li>existe o envelope (época, para), e o <code>resumo</code> bate com ele;</li><li>ainda não há registro para (época, para): o primeiro vale.</li></ul>
 <p>A lista que ele manda é <code>cego_envelopes</code> com <code>cego_registros</code> ao lado (LEFT JOIN): uma entrega sem registro (de um app 2.0.0) aparece como linha sem registro, e não some.</p>
-<h3 id="como-o-app-confere-sem-confiar-no-servidor">Como o app confere, sem confiar no servidor</h3>
+<h2 id="como-o-app-confere-sem-confiar-no-servidor" tabindex="-1">Como o app confere, sem confiar no servidor</h2>
 <p><code>conferir_lista</code> (pura, no <code>seele-proto</code>; o chaveiro do <code>seele-sessao</code> a chama no app e na página) olha cada linha e dá a ela uma situação, da melhor à pior:</p>
 <ul><li><strong>Conferida:</strong> a assinatura é de <code>identidade_por</code> sobre o texto acima, o</li></ul>
 <p>  material é da <code>identidade_para</code>, e quem entregou já tinha a chave naquela   época (a cadeia, abaixo).</p>
@@ -160,7 +163,7 @@ AD       = &quot;SEELE-CEGO-v1 convite\0&quot; ‖ grupo (16)</code></pre></div>
 <p><strong>A cadeia.</strong> A raiz é a entrada da época 1 que alguém fez para si mesmo (quem criou a chave). Duas raízes acendem o alarme («duas pessoas aparecem como quem criou a chave») e nenhuma vale. A identidade deste app também é âncora. Uma entrada de outra pessoa precisa de quem entregou já na cadeia na mesma época; a entrada que alguém faz para si numa época nova precisa dele na cadeia na época anterior (é o giro).</p>
 <p><strong>O que este app sabe sozinho.</strong> O resumo do envelope que ele recebeu, que o servidor não consegue trocar sem que a linha dele deixe de conferir; e as entregas que ele mesmo fez e o servidor confirmou: uma delas que suma da lista vira «Você entregou a chave a X, e o servidor não mostra isso».</p>
 <p><strong>O código da lista</strong> é o SHA-256 das linhas em ordem (época, pessoa), com o texto assinado e a assinatura de cada uma, em quatro grupos de hex: quem recebeu a mesma lista vê o mesmo código, e um campo mudado muda o código.</p>
-<h3 id="o-aviso-que-o-app-mostra">O aviso que o app mostra</h3>
+<h2 id="o-aviso-que-o-app-mostra" tabindex="-1">O aviso que o app mostra</h2>
 <p>No painel do selo «Servidor cego», a seção <strong>Quem tem a chave</strong> (a mesma no app, na página e no celular; frases em <code>FRASES_DO_CEGO</code>):</p>
 <ul><li>cada pessoa com o nome, «Criou a chave» ou «Adicionada por Lia», e quando;</li><li>«Confira» (tracejado, sem vermelho) para sem registro e sem origem, com o</li></ul>
 <p>  porquê em palavras simples;</p>
@@ -173,9 +176,9 @@ AD       = &quot;SEELE-CEGO-v1 convite\0&quot; ‖ grupo (16)</code></pre></div>
 <ul><li>num servidor que não guarda a lista: «Este servidor ainda não mostra a lista</li></ul>
 <p>  de quem tem a chave. Ele precisa ser atualizado para isso.»</p>
 <p>Sem «época», «envelope» nem nome de algoritmo na tela.</p>
-<h3 id="o-fio-17">O fio 17</h3>
+<h2 id="o-fio-17" tabindex="-1">O fio 17</h2>
 <p><code>PROTOCOL_VERSION</code> vai a 17, com as variantes no fim das listas (ADR 0058):</p>
-<div class="tabela" tabindex="0" role="region" aria-label="Tabela de referência"><table><thead><tr><th scope="col">Do app</th><th scope="col">Do servidor</th></tr></thead><tbody><tr><td>74–77 reservadas ao importador (ADR 0077)</td><td>86 reservada ao importador</td></tr><tr><td>78 <code>CegoRegistrar { registros }</code> (até 32)</td><td>87 <code>CegoLista { entradas, de_novo, resposta }</code> (até 32 linhas por mensagem)</td></tr></tbody></table></div>
+<div class="tabela" tabindex="0" role="region" aria-label="Tabela 3 · Do app / Do servidor"><table><thead><tr><th scope="col">Do app</th><th scope="col">Do servidor</th></tr></thead><tbody><tr><td>74–77 reservadas ao importador (ADR 0077)</td><td>86 reservada ao importador</td></tr><tr><td>78 <code>CegoRegistrar { registros }</code> (até 32)</td><td>87 <code>CegoLista { entradas, de_novo, resposta }</code> (até 32 linhas por mensagem)</td></tr></tbody></table></div>
 <p>As reservas são variantes sem campo que <code>validate</code> recusa (<code>ControlError::Reservado</code>) e que o decodificador da lista trata como desconhecidas: nada as manda, e um quadro com elas não vira mensagem.</p>
 <ul><li><strong>Na entrada</strong>, logo depois do <code>CegoEstado</code>, o servidor manda a lista</li></ul>
 <p>  inteira em partes (<code>de_novo</code> na primeira; uma lista vazia ainda é uma   mensagem), antes de qualquer <code>CegoGire</code> ou <code>CegoFaltaChave</code>.</p>
@@ -191,7 +194,7 @@ AD       = &quot;SEELE-CEGO-v1 convite\0&quot; ‖ grupo (16)</code></pre></div>
 <ul><li><strong>App 17 num servidor 2.0.0:</strong> negocia 16; nenhum <code>CegoLista</code> chega, o app</li></ul>
 <p>  nunca manda <code>CegoRegistrar</code>, e a interface diz que este servidor ainda não   mostra a lista.</p>
 <p>Provado com binários reais da v2.0.0 (<code>tools/bancada-cega.py</code>, a página de verdade contra o <code>seeled --cego</code> de verdade): a página 2.0.0 no servidor novo e a página nova no servidor 2.0.0 negociam 16 e fazem o roteiro inteiro; a nova no novo negocia 17, as duas páginas veem o mesmo código, e um registro mudado no banco não confere na página que volta.</p>
-<h3 id="limites">Limites</h3>
+<h2 id="limites" tabindex="-1">Limites</h2>
 <ul><li><strong>Detecta, não impede.</strong> O estranho recebe a chave; o alarme diz isso a</li></ul>
 <p>  todos, e o remédio é humano (tirar, banir, não usar aquele servidor).</p>
 <ul><li><strong>Esconder é possível.</strong> O servidor pode não mostrar uma entrega. O app</li></ul>
@@ -208,7 +211,7 @@ AD       = &quot;SEELE-CEGO-v1 convite\0&quot; ‖ grupo (16)</code></pre></div>
 <p>  sumida.</p>
 <ul><li>O nome em <code>nome_para</code> é o que quem entregou via: um apelido trocado depois</li></ul>
 <p>  não muda a entrada.</p>
-<h3 id="o-que-a-interface-diz">O que a interface diz</h3>
+<h2 id="o-que-a-interface-diz" tabindex="-1">O que a interface diz</h2>
 <p>Em linguagem simples (o glossário da interface nova), num servidor cego:</p>
 <ul><li>«<strong>Servidor cego.</strong> O que vocês escrevem, mandam, falam e mostram fica</li></ul>
 <p>  trancado com uma chave que só quem está no grupo tem. Quem cuida da máquina   não consegue ler.»</p>
@@ -216,7 +219,7 @@ AD       = &quot;SEELE-CEGO-v1 convite\0&quot; ‖ grupo (16)</code></pre></div>
 <p>  tamanho do que passa. Não vê o conteúdo.»</p>
 <ul><li>«<strong>Ainda sem a chave.</strong> Assim que alguém do grupo estiver conectado, as</li></ul>
 <p>  mensagens abrem sozinhas.» — no lugar de cada mensagem que não abre.</p>
-<h3 id="consequencias">Consequências</h3>
+<h2 id="consequencias" tabindex="-1">Consequências</h2>
 <ul><li>O operador de uma VPS deixa de ser alguém em quem é preciso confiar o</li></ul>
 <p>  conteúdo; continua sendo alguém em quem se confia a disponibilidade e os   metadados.</p>
 <ul><li>O servidor não consegue moderar o que não lê. Moderar volta a ser coisa de</li></ul>
@@ -226,15 +229,38 @@ AD       = &quot;SEELE-CEGO-v1 convite\0&quot; ‖ grupo (16)</code></pre></div>
 <ul><li>Perder todos os apps que têm a chave é perder o histórico: o servidor não tem</li></ul>
 <p>  como devolver. É o preço de ele não ter a chave, e a interface diz isso ao   dono na criação.</p>
 <ul><li>O texto de uma mensagem cega cabe em até 3.000 bytes, não 4 KiB.</li><li>Testes que prendem a promessa: o texto enviado <strong>não aparece</strong> em nenhum</li></ul>
-<p>  byte do SQLite (com o WAL) nem da pasta de anexos; o giro tira quem saiu; a   entrada com o dono desligado; a voz e a tela passam cifradas pelo servidor.</p></main><aside class="docs-sumario"><details open><summary>Nesta página</summary><nav id="docs-sumario" aria-label="Nesta página"></nav></details></aside>
+<p>  byte do SQLite (com o WAL) nem da pasta de anexos; o giro tira quem saiu; a   entrada com o dono desligado; a voz e a tela passam cifradas pelo servidor.</p>
+</article>
+<aside class="painel relacionados">
+  <div class="ferramentas" role="search">
+  <input type="search" id="docs-busca" aria-label="Buscar nos guias" placeholder="Buscar nos guias"
+         autocomplete="off" aria-controls="busca-resultados" aria-keyshortcuts="/">
+  <button type="button" id="limpar-busca" hidden>Limpar</button>
 </div>
-<footer class="proto-footer">
-<div class="proto-footgrid">
-<div><a class="proto-marca" href="https://get.seele.sh/" aria-label="SEELE, início"><svg class="marca-chama" viewBox="0 0 64 64" width="44" height="44" aria-hidden="true" focusable="false"><g transform="translate(32 32) scale(1.148) translate(-32 -33)"><path fill="#E0560F" d="M13.5 36C13 28 17.5 22 22 17c2.5-3 3.5-6 3-10 4.5 3 7 7.5 7.5 12C34 14 38 9.5 44 6c-1 5 0 9 2.5 13 3 4.5 5 10 4 17Z"/><ellipse fill="#E0560F" cx="32" cy="42" rx="20" ry="18"/><ellipse fill="#FFF8EF" cx="25.5" cy="43" rx="4.4" ry="5.2"/><circle fill="#1C1410" cx="25.8" cy="42.1" r="2.3"/><circle fill="#FFF8EF" cx="24.926" cy="41.134" r=".782"/><ellipse fill="#FFF8EF" cx="38.5" cy="43" rx="4.4" ry="5.2"/><circle fill="#1C1410" cx="38.8" cy="42.1" r="2.3"/><circle fill="#FFF8EF" cx="37.926" cy="41.134" r=".782"/></g></svg><span class="dupla-nome">SEE<span>LE</span></span></a><p>Voz, tela e mensagens em grupo.</p></div>
-<div><h2>Produto</h2><a href="https://get.seele.sh/downloads/">Downloads</a><a href="https://seele.sh/">SEELE no navegador</a><a href="https://get.seele.sh/planos/">Planos</a><a href="https://get.seele.sh/servidor-na-vps/">Servidor na VPS</a><a href="https://get.seele.sh/empresas/">Empresas</a></div><div><h2>Projeto</h2><a href="https://docs.seele.sh/">Documentação</a><a href="https://mods.seele.sh/">Catálogo de Mods</a><a href="https://get.seele.sh/premium/">Premium (em breve)</a><a href="https://get.seele.sh/#apoie">Apoie o SEELE</a><a href="https://get.seele.sh/video/seele-em-2min.mp4">Vídeo da versão anterior</a></div><div><h2>Ajuda</h2><a href="https://get.seele.sh/duvidas/">Dúvidas</a><a href="https://get.seele.sh/conta/">Conta</a><a href="https://get.seele.sh/privacidade/">Privacidade</a><a href="mailto:contact@seele.sh">Escreva para o SEELE</a></div>
+<p id="busca-status" role="status"></p>
+<nav id="busca-resultados" aria-label="Resultados da busca" hidden><ul></ul></nav>
+  <h2>Continue lendo</h2>
+  <a class="atalho" href="../servidor-na-vps/">Servidor cego numa VPS<span aria-hidden="true">→</span></a><a class="atalho" href="../vps-se-anuncia/">O servidor de VPS se anuncia no ponto (ADR 0079)<span aria-hidden="true">→</span></a><a class="atalho" href="../">Todos os guias<span aria-hidden="true">→</span></a>
+</aside>
 </div>
-<div class="proto-creditos"><span>SEELE 2.0 · AGPL-3.0-only</span></div>
+</main>
+<footer class="rodape">
+  <div class="distribuir">
+    <span>SEELE 2.0 · AGPL-3.0-only</span>
+    <nav class="linha" aria-label="Acessar o SEELE">
+      <a class="proto-conta" href="https://seele.sh/">Abrir no navegador</a>
+      <a href="https://get.seele.sh/downloads/">Baixar <span aria-hidden="true">↓</span></a>
+    </nav>
+  </div>
+  <div class="distribuir">
+    <details><summary>Mais sobre o SEELE</summary>
+      <nav class="institucional" aria-label="Links institucionais"><div><h2>Produto</h2><a href="https://get.seele.sh/downloads/">Downloads</a><a href="https://seele.sh/">SEELE no navegador</a><a href="https://get.seele.sh/planos/">Planos</a><a href="https://get.seele.sh/servidor-na-vps/">Servidor na VPS</a><a href="https://get.seele.sh/empresas/">Empresas</a></div><div><h2>Projeto</h2><a href="https://docs.seele.sh/">Documentação</a><a href="https://mods.seele.sh/">Catálogo de Mods</a><a href="https://get.seele.sh/premium/">Premium (em breve)</a><a href="https://get.seele.sh/#apoie">Apoie o SEELE</a><a href="https://get.seele.sh/video/seele-em-2min.mp4">Vídeo da versão anterior</a></div><div><h2>Ajuda</h2><a href="https://get.seele.sh/duvidas/">Dúvidas</a><a href="https://get.seele.sh/conta/">Conta</a><a href="https://get.seele.sh/privacidade/">Privacidade</a><a href="mailto:contact@seele.sh">Escreva para o SEELE</a></div></nav>
+      <a href="https://get.seele.sh/#recursos">Recursos do SEELE</a>
+    </details>
+
+  </div>
 </footer>
-<script type="module" src="../menu.js"></script><script type="module" src="../docs.js"></script>
+<script type="module" src="../menu.js"></script>
+<script type="module" src="../docs.js"></script>
 </body>
 </html>

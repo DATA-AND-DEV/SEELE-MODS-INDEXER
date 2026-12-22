@@ -1,0 +1,94 @@
+<div class="leitura">
+<article class="vinland">
+  <p class="chegada" role="note"><strong>O Vinland chega com o SEELE 2.1.0.</strong></p>
+  <span class="categoria">VINLAND / PRIMEIROS PASSOS</span>
+  <h1>Guia de criação para o Vinland</h1>
+  <p>Crie seu primeiro tipo de personagem em um livro de regras versão 1 ou consulte os outros formatos.</p>
+  <a class="contorno" href="#outros">Ver outros formatos <span aria-hidden="true">↓</span></a>
+
+  <h2>Seu primeiro livro</h2>
+  <details id="passo-1" open>
+    <summary><span>01</span> Escolha um ponto de partida</summary>
+    <p>O livro de regras define os tipos de personagem, chamados de origens, e os poderes da mesa.
+      O exemplo mínimo traz uma única origem, Viajante, e nenhum poder.</p>
+    <a class="acao" href="#passo-2">Próxima etapa <span aria-hidden="true">→</span></a>
+  </details>
+  <details id="passo-2">
+    <summary><span>02</span> Baixe o exemplo mínimo</summary>
+    <p>Guarde o original e abra uma cópia em um editor de texto. Mantenha a extensão
+      <code>.json</code> e salve o texto em UTF-8. O livro pode ter até 16 KiB.</p>
+    <a class="atalho" href="exemplos/livro-v1-minimo.json" download>Livro mínimo · JSON <span aria-hidden="true">↓</span></a>
+    <a class="acao" href="#passo-3">Próxima etapa <span aria-hidden="true">→</span></a>
+  </details>
+  <details id="passo-3">
+    <summary><span>03</span> Encontre a origem</summary>
+    <p>Procure a lista <code>origens</code>. Nela, encontre <code>"nome": "Viajante"</code>.
+      O primeiro campo <code>nome</code> do arquivo é o título do livro. Deixe esse título como está.</p>
+    <a class="acao" href="#passo-4">Próxima etapa <span aria-hidden="true">→</span></a>
+  </details>
+  <details id="passo-4">
+    <summary><span>04</span> Dê outro nome à origem</summary>
+    <p>Troque apenas <code>Viajante</code> por <code>Explorador</code>.
+      Confira se o trecho ficou <code>"nome": "Explorador"</code>, com as aspas. Salve a cópia.</p>
+    <a class="acao" href="#passo-5">Próxima etapa <span aria-hidden="true">→</span></a>
+  </details>
+  <details id="passo-5">
+    <summary><span>05</span> Teste um personagem</summary>
+    <p>Ao criar uma mesa no Vinland, carregue a cópia do livro. Crie um personagem e confira se
+      Explorador aparece entre as origens. Se o arquivo não abrir, compare as aspas, as vírgulas
+      e os nomes dos campos com o original.</p>
+    <a class="acao" href="#passo-6">Próxima etapa <span aria-hidden="true">→</span></a>
+  </details>
+  <details id="passo-6">
+    <summary><span>06</span> Explore o livro completo</summary>
+    <p>Compare as três origens e os seis poderes do segundo exemplo. Mude um item por vez e teste
+      cada origem e cada poder antes de continuar. Um livro admite até 24 origens e 16 poderes.</p>
+    <a class="atalho" href="exemplos/livro-v1-completo.json" download>Livro completo · JSON <span aria-hidden="true">↓</span></a>
+    <a class="acao" href="#passo-1">Voltar ao começo <span aria-hidden="true">↑</span></a>
+  </details>
+
+  <h2 id="outros" tabindex="-1">Outros formatos</h2>
+  <details id="efeitos">
+    <summary>Efeitos no seu aparelho</summary>
+    <p>Abra um arquivo <code>.efeito.json</code> de até 16 KiB para ver o efeito. Depois de editar,
+      carregue o arquivo de novo. Só você vê o teste. O efeito fica fora da campanha e do jogo do grupo.</p>
+    <a class="atalho" href="exemplos/faisca-minima.efeito.json" download>Faísca · JSON <span aria-hidden="true">↓</span></a>
+    <a class="atalho" href="exemplos/geada-completa.efeito.json" download>Geada · JSON <span aria-hidden="true">↓</span></a>
+  </details>
+  <details id="imagens">
+    <summary>Imagens</summary>
+    <p>Adicione mapas e retratos em PNG, JPEG ou WebP de até 16 MiB por imagem.
+      O arquivo original fica intacto no computador.</p>
+  </details>
+  <details id="mapas">
+    <summary>Mapas Universal VTT</summary>
+    <p>Importe um arquivo <code>.dd2vtt</code>, <code>.df2vtt</code> ou <code>.uvtt</code>
+      com a imagem embutida e até 144 × 108 quadrados. A importação cria outra região na campanha.
+      Confira a grade, as paredes, as portas e a iluminação.</p>
+  </details>
+  <details id="objetos">
+    <summary>Objetos 3D</summary>
+    <p>Adicione um modelo GLB ou glTF 2.0 de até 64 MiB. Mantenha junto do glTF os arquivos
+      que ele usa. Cada modelo admite até 120 mil triângulos, 200 mil vértices e 16 texturas.</p>
+  </details>
+  <details id="audio">
+    <summary>Áudio</summary>
+    <p>Use MP3, Ogg, WAV, FLAC, M4A ou AAC. Cada efeito sonoro pode durar até 30 segundos
+      e cada música, até 12 minutos.</p>
+  </details>
+  <details id="ficha">
+    <summary>Importar uma ficha</summary>
+    <p>Com uma ficha de D&amp;D 5e aberta para edição, importe o JSON do D&amp;D Beyond ou do Foundry 5e.
+      O arquivo pode ter até 8 MB e 2.500 entradas por lista. Confira a ficha depois da importação.
+      Alguns dados podem ficar de fora.</p>
+  </details>
+</article>
+<aside class="painel">
+  <h2>Livros de exemplo</h2>
+  <a class="atalho" href="exemplos/livro-v1-minimo.json" download>Livro mínimo · JSON <span aria-hidden="true">↓</span></a>
+  <a class="atalho" href="exemplos/livro-v1-completo.json" download>Livro completo · JSON <span aria-hidden="true">↓</span></a>
+  <h2 class="outros-guias">Outros guias</h2>
+  <a class="atalho" href="../mods/">Criar um MOD <span aria-hidden="true">→</span></a>
+  <a class="atalho" href="https://mods.seele.sh/#/catalogo">Explorar MODs <span aria-hidden="true">→</span></a>
+</aside>
+</div>
