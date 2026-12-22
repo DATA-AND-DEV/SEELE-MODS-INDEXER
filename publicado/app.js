@@ -7,10 +7,11 @@
 
 "use strict";
 
-import { cruzarRevogacoes, filtrar, listaveis, ordenar } from "./catalogo.js";
+import { ORDENS, cruzarRevogacoes, filtrar, listaveis, ordenar } from "./catalogo.js";
 import { CONSULTANDO, carregarRevogacoes } from "./revogacoes.js";
-import { analisar, paraHash } from "./rotas.js";
-import { desenhar, desenharAviso } from "./tela.js?v=novo-design";
+import { frase } from "./frases.js";
+import { analisar } from "./rotas.js";
+import { desenhar, desenharAviso } from "./tela.js";
 import { temEd25519, verificar } from "./verificar.js";
 
 const estado = {
@@ -18,7 +19,7 @@ const estado = {
   // as revogações. Dois campos e não um porque as duas consultas são
   // independentes e chegam em qualquer ordem — quem chegar por último
   // recruza com o que o outro já deixou aqui.
-  catalogo: [], todos: [], lista: [], revogacoes: CONSULTANDO,
+  carregamento: "consultando", catalogo: [], todos: [], lista: [], revogacoes: CONSULTANDO,
   tela: "catalogo", id: null, nivel: null, ordem: "recentes", busca: "",
   // A versão escolhida em cada MOD, por id. Um MOD ausente do mapa quer dizer
   // «a mais recente», e não «nenhuma»: é estado de tela, e por isso não entra
@@ -39,33 +40,65 @@ const estado = {
 
 const corpo = document.getElementById("corpo");
 const aviso = document.getElementById("aviso");
+const situacao = aviso.parentElement;
+const resumo = document.getElementById("resumo");
 const busca = document.getElementById("busca");
-const topo = document.getElementById("topo");
+const nivel = document.getElementById("nivel");
+const ordem = document.getElementById("ordem");
+const resultados = document.getElementById("resultados");
+
+for (const valor of ["oficial", "verificado", "com-notas"]) {
+  nivel.add(new Option(frase("rotulos", valor), valor));
+}
+for (const opcao of ORDENS) ordem.add(new Option(opcao.nome, opcao.id));
 
 const acoes = {
-  abrir: (id) => { location.hash = paraHash({ tela: "mod", id }); },
-  filtrarNivel: (nivel) => { estado.nivel = nivel; redesenhar(); },
-  ordenar: (ordem) => { estado.ordem = ordem; redesenhar(); },
-  reconsultarRevogacoes: () => { atualizarRevogacoes(); },
-  escolherVersao: (versao) => { estado.escolhas.set(estado.id, versao); redesenhar(); },
+  limpar() {
+    busca.value = nivel.value = "";
+    consultar();
+    busca.focus();
+  },
+  reconsultarRevogacoes() {
+    atualizarRevogacoes();
+    corpo.focus();
+  },
+  escolherVersao(versao) {
+    estado.escolhas.set(estado.id, versao);
+    redesenhar();
+  },
 };
+
+function consultar() {
+  estado.busca = busca.value;
+  estado.nivel = nivel.value || null;
+  estado.ordem = ordem.value;
+  redesenhar();
+}
 
 function redesenhar() {
   estado.lista = ordenar(
     filtrar(listaveis(estado.todos), { nivel: estado.nivel, busca: estado.busca }),
     estado.ordem,
   );
-  desenhar(corpo, estado, acoes);
+  desenhar(resultados, estado, acoes);
+  // Um alerta sempre vem antes do conteúdo, inclusive na ordem de tabulação.
+  const catalogo = estado.tela === "catalogo";
+  const rodape = !catalogo && aviso.dataset.estado === "integro";
+  if (rodape && situacao.previousElementSibling !== resultados) resultados.after(situacao);
+  if (!rodape && situacao.nextElementSibling !== resumo) resumo.before(situacao);
+
+  const titulo = corpo.querySelector(catalogo ? "#consulta h1" : "#resultados h1")?.textContent || "MODs";
+  document.title = titulo + " · SEELE";
+  const contagem = resultados.querySelector("#total")?.textContent;
+  const versao = resultados.querySelector(".painel h2")?.textContent;
+  const leitura = catalogo ? contagem || "" : [titulo, versao].filter(Boolean).join(". ");
+  if (resumo.textContent !== leitura) resumo.textContent = leitura;
 }
 
-/**
- * A altura do cabeçalho vira a âncora das colunas grudentas — e é zero quando
- * ele não gruda (casca.css, na largura de telefone), senão a lateral pararia
- * a um cabeçalho de distância do topo, com nada no vão.
- */
-function medirTopo() {
-  const gruda = getComputedStyle(topo).position === "sticky";
-  document.documentElement.style.setProperty("--mods-topo", `${gruda ? topo.offsetHeight : 0}px`);
+function indisponivel(causa) {
+  estado.carregamento = "indisponivel";
+  if (aviso.dataset.estado !== "falhou") desenharAviso(aviso, { estado: "falhou", causa });
+  redesenhar();
 }
 
 async function baixar(nome) {
@@ -87,12 +120,11 @@ async function carregar() {
   } catch {
     // A falha que vai acontecer, e ela liga as duas coisas na mesma frase:
     // sem isto, não se entra em servidor com mod.
-    desenharAviso(aviso, { estado: "falhou", causa: "sem-resposta" });
+    indisponivel("sem-resposta");
     return;
   }
 
   const decodificador = new TextDecoder();
-  const catalogo = JSON.parse(decodificador.decode(catalogoCru));
 
   if (!(await temEd25519())) {
     // Diz que não conferiu, mostra o catálogo, e não finge.
@@ -120,6 +152,21 @@ async function carregar() {
     // porque esconder tudo esconderia a informação que explica a falha.
   }
 
+  // Mantemos o aviso da assinatura mesmo se o arquivo também estiver ilegível.
+  let catalogo;
+  try {
+    catalogo = JSON.parse(decodificador.decode(catalogoCru));
+    const textos = lista => Array.isArray(lista) && lista.every(item => typeof item === "string");
+    if (!Array.isArray(catalogo?.mods) || !catalogo.mods.every(mod =>
+      typeof mod?.id === "string" && typeof mod.titulo === "string" && textos(mod.notas ?? []) &&
+      Array.isArray(mod.versoes) && mod.versoes.length > 0 &&
+      mod.versoes.every(v => typeof v?.versao === "string" && textos(v.arquivos) &&
+        textos(v.notas ?? []) && textos(v.alcanca ?? []))
+    )) throw new Error();
+  } catch {
+    return indisponivel("json-ilegivel");
+  }
+  estado.carregamento = "pronto";
   estado.catalogo = catalogo.mods;
   recruzar();
 }
@@ -157,35 +204,30 @@ async function atualizarRevogacoes() {
   recruzar();
 }
 
-function aoTrocarRota() {
+function aoTrocarRota(evento) {
   const rota = analisar(location.hash);
-  // Nada a zerar ao trocar de MOD: a escolha mora sob o id de quem a fez, e
-  // por isso não alcança o vizinho. Era o que a limpeza daqui existia para
-  // impedir, e ela cobrava o preço de a escolha sumir ao voltar para a lista.
-  const mudou = estado.tela !== rota.tela || estado.id !== rota.id;
   estado.tela = rota.tela;
-  document.querySelector(".catalogo-intro").hidden = rota.tela !== "catalogo";
   estado.id = rota.id;
-  redesenhar();
-  if (mudou) window.scrollTo({ top: 0, behavior: "instant" });
+  const catalogo = rota.tela === "catalogo";
+  document.getElementById("consulta").hidden = !catalogo;
+  situacao.querySelector("nav").hidden = !catalogo;
+  document.querySelector(".chamada").hidden = !catalogo;
+  consultar();
+  if (evento) {
+    corpo.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
 }
 
-busca.addEventListener("input", () => {
-  estado.busca = busca.value;
-  // Se a busca acontecesse num servidor, o indexador aprenderia cada termo
-  // digitado. Ela acontece aqui, sobre o que já foi baixado.
-  if (estado.tela !== "catalogo") location.hash = paraHash({ tela: "catalogo", id: null });
-  else redesenhar();
-});
-
+busca.addEventListener("input", consultar);
+nivel.addEventListener("change", consultar);
+ordem.addEventListener("change", consultar);
 document.querySelector(".pular").addEventListener("click", (evento) => {
   evento.preventDefault();
   corpo.focus();
+  corpo.scrollIntoView();
 });
-
 window.addEventListener("hashchange", aoTrocarRota);
-new ResizeObserver(medirTopo).observe(topo);
-
 aoTrocarRota();
 carregar();
 atualizarRevogacoes();
