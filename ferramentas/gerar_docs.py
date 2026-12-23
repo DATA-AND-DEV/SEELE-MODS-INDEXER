@@ -295,6 +295,7 @@ def pagina_inicial(pendentes: dict[str, list[str]] | None = None) -> str:
 <div>
   <h1>Documentação</h1>
   <p>Encontre um guia para conversar, hospedar ou criar.</p>
+  <aside class="painel aviso" id="para-quem-e" aria-label="Para quem é o SEELE"><p><strong>Feito para adultos e grupos privados.</strong> Não é recomendado para menores de 18 anos. Só entra quem é chamado: não existe lista nem busca de servidores.</p><p>Quem hospeda aprova quem entra, dá permissões, apaga mensagens, expulsa e bane. É proibido usar o SEELE para explorar, aliciar ou expor crianças e adolescentes. Alguém em perigo: ligue 190. Violência contra criança ou adolescente: Disque 100.</p></aside>
 {previa}
   {BUSCA}
   <nav class="tarefas" id="docs-sumario" aria-label="Por tarefa">{tarefas}</nav>
