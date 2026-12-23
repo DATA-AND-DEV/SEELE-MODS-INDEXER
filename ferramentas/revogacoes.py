@@ -9,12 +9,18 @@ direto produz um arquivo cuja assinatura não confere, e a descoberta vem
 tarde — na forma de um cliente recusando."""
 
 import json
+import re
 import tomllib
 from pathlib import Path
 
 from ferramentas.recusa import Recusado
 
 ESQUEMA = 1
+
+# O resumo do conteúdo, como o app o escreve, e o nome `autor/nome`, com a mesma
+# regra do `seele_proto::mods`: um nome que o app aceita tem de caber aqui.
+_RESUMO = re.compile(r"[0-9a-f]{64}")
+_NOME = re.compile(r"[a-z0-9-]+/[a-z0-9-]+")
 
 
 def carregar_listas(raiz: Path) -> dict:
@@ -49,6 +55,52 @@ def _entrada(bruta: dict, listas: dict, onde: str) -> dict:
     }
 
 
+def _perigoso(bruta: dict, listas: dict) -> dict:
+    """Um MOD que o app não liga, **venha ele de onde vier**.
+
+    Diferente da revogação, que retira uma versão do catálogo e só alcança
+    quem ia baixá-la: esta alcança também o MOD instalado de uma pasta
+    (emenda de 23/12/2026 ao ADR 0045 do SEELE).
+
+    Com `hash`, o aviso é daqueles bytes, em qualquer nome. Sem ele, é do
+    MOD inteiro, em qualquer versão. Os dois juntos valem pelo `hash`, e o
+    nome fica só para quem lê o arquivo."""
+    resumo, nome = bruta.get("hash", ""), bruta.get("id", "")
+    onde = f"perigoso {nome or resumo or '?'}"
+    if not resumo and not nome:
+        # Uma linha sem alvo não avisa de nada, e quem a escreveu acha que sim.
+        raise Recusado("perigoso-sem-alvo", f"{onde}: falta hash ou id")
+    if resumo and not _RESUMO.fullmatch(resumo):
+        raise Recusado("resumo-invalido", f"{onde}: {resumo!r}")
+    if nome and not _NOME.fullmatch(nome):
+        raise Recusado("nome-invalido", f"{onde}: {nome!r}")
+    _exigir(bruta, ("desde",), onde)
+    lida = _entrada(bruta, listas, onde)
+    return {"hash": resumo, "id": nome, "motivo": lida["motivo"], "desde": lida["desde"]}
+
+
+def conferir_os_do_catalogo(revogacoes: dict, catalogo: dict) -> None:
+    """Um MOD perigoso não pode continuar oferecido.
+
+    O app o recusaria depois de baixado, e a pessoa leria que o SEELE oferece
+    um MOD que o próprio SEELE manda desligar. E pega o engano caro: um aviso
+    escrito só com o nome alcança **todas** as versões, e desligaria um MOD
+    oficial em todo servidor. Quem quer isso revoga as versões junto."""
+    retiradas = {(m["id"], m["versao"]) for m in revogacoes["mods"]}
+    for perigoso in revogacoes["perigosos"]:
+        for publicado in catalogo["mods"]:
+            for versao in publicado["versoes"]:
+                e_este = (
+                    versao["hash"] == perigoso["hash"]
+                    if perigoso["hash"]
+                    else publicado["id"] == perigoso["id"]
+                )
+                if e_este and (publicado["id"], versao["versao"]) not in retiradas:
+                    raise Recusado(
+                        "perigoso-ainda-no-catalogo", f'{publicado["id"]} {versao["versao"]}'
+                    )
+
+
 def montar(texto_toml: str, listas: dict, gerado_em: int) -> dict:
     """`revogacoes.toml` → o dicionário que vira `revogacoes.json`."""
     try:
@@ -75,4 +127,7 @@ def montar(texto_toml: str, listas: dict, gerado_em: int) -> dict:
         "gerado_em": gerado_em,
         "mods": mods,
         "versoes_do_produto": produto,
+        # Só acréscimo: um app anterior ao SEELE 2.1.0 ignora este campo e
+        # continua lendo as duas listas de cima.
+        "perigosos": [_perigoso(bruta, listas) for bruta in cru.get("perigosos", [])],
     }

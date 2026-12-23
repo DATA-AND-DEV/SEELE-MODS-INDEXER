@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 from ferramentas.recusa import Recusado
-from ferramentas.revogacoes import carregar_listas, montar
+from ferramentas.revogacoes import carregar_listas, conferir_os_do_catalogo, montar
 
 RAIZ = Path(__file__).resolve().parents[2]
 LISTAS = json.loads((RAIZ / "listas.json").read_text(encoding="utf-8"))
@@ -29,7 +29,12 @@ corrigido_em = "0.11.3"
 
 def test_vazio_produz_as_duas_listas_vazias():
     r = montar("", LISTAS, 1757100000)
-    assert r == {"esquema": 1, "gerado_em": 1757100000, "mods": [], "versoes_do_produto": []}
+    # As três chaves sempre, mesmo vazias: é por `versoes_do_produto` que o app
+    # sabe que este arquivo não é o catálogo, assinado pela mesma chave.
+    assert r == {
+        "esquema": 1, "gerado_em": 1757100000, "mods": [], "versoes_do_produto": [],
+        "perigosos": [],
+    }
 
 
 def test_uma_revogacao_de_mod():
@@ -133,3 +138,69 @@ def test_corrigido_em_realmente_nao_apertar_demais():
     sem_corrigido = UM_MOD.replace('corrigido_em = "1.2.1"\n', "")
     r = montar(sem_corrigido, LISTAS, 1757100000)
     assert r["mods"][0]["corrigido_em"] is None
+
+
+# ---- os MODs perigosos (SEELE 2.1.0)
+
+RESUMO = "ab" * 32
+PELOS_BYTES = f"""
+[[perigosos]]
+hash = "{RESUMO}"
+id = "alguem/ruim"
+motivo = "rouba-dados-da-pessoa"
+desde = 1798000000
+"""
+PELO_NOME = """
+[[perigosos]]
+id = "seele/mesa"
+motivo = "ataca-outras-maquinas"
+desde = 1798000000
+"""
+CATALOGO = {
+    "mods": [
+        {"id": "seele/mesa", "versoes": [
+            {"versao": "5.0.0", "hash": "cd" * 32}, {"versao": "5.1.0", "hash": RESUMO},
+        ]},
+    ]
+}
+
+
+def test_um_perigoso_pelos_bytes_e_um_pelo_nome():
+    r = montar(PELOS_BYTES + PELO_NOME, LISTAS, 1798100000)
+    assert r["perigosos"] == [
+        {"hash": RESUMO, "id": "alguem/ruim", "motivo": "rouba-dados-da-pessoa", "desde": 1798000000},
+        {"hash": "", "id": "seele/mesa", "motivo": "ataca-outras-maquinas", "desde": 1798000000},
+    ]
+    # As duas listas de antes não mudaram de forma.
+    assert r["mods"] == [] and r["versoes_do_produto"] == []
+
+
+@pytest.mark.parametrize(
+    ("trecho", "codigo"),
+    [
+        (PELOS_BYTES.replace(f'hash = "{RESUMO}"\nid = "alguem/ruim"\n', ""), "perigoso-sem-alvo"),
+        (PELOS_BYTES.replace(RESUMO, RESUMO[:-1]), "resumo-invalido"),
+        (PELOS_BYTES.replace(RESUMO, RESUMO.upper()), "resumo-invalido"),
+        (PELO_NOME.replace("seele/mesa", "seele"), "nome-invalido"),
+        (PELO_NOME.replace("ataca-outras-maquinas", "é ruim"), "motivo-desconhecido"),
+        (PELO_NOME.replace("desde = 1798000000\n", ""), "revogacao-incompleta"),
+    ],
+)
+def test_um_perigoso_torto_e_recusado(trecho, codigo):
+    with pytest.raises(Recusado) as erro:
+        montar(trecho, LISTAS, 1798100000)
+    assert erro.value.codigo == codigo
+
+
+def test_um_perigoso_que_o_catalogo_ainda_oferece_e_recusado():
+    # O engano caro: um aviso só com o nome desligaria um MOD oficial inteiro.
+    for trecho, versao in ((PELO_NOME, "5.0.0"), (PELOS_BYTES, "5.1.0")):
+        with pytest.raises(Recusado) as erro:
+            conferir_os_do_catalogo(montar(trecho, LISTAS, 1798100000), CATALOGO)
+        assert erro.value.codigo == "perigoso-ainda-no-catalogo"
+        assert versao in erro.value.detalhe
+    # Com a versão retirada junto, passa; e o que não está no catálogo, sempre.
+    retirada = UM_MOD.replace("alguem/ruim", "seele/mesa").replace("1.2.0", "5.1.0")
+    conferir_os_do_catalogo(montar(PELOS_BYTES + retirada, LISTAS, 1798100000), CATALOGO)
+    de_fora = PELOS_BYTES.replace(RESUMO, "ef" * 32)
+    conferir_os_do_catalogo(montar(de_fora, LISTAS, 1798100000), CATALOGO)

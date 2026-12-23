@@ -224,9 +224,28 @@ Para quem vai consumir isto de fora (o app SEELE, hoje o único previsto):
       "desde": 1757050000,
       "corrigido_em": "0.11.3"
     }
+  ],
+  "perigosos": [
+    {
+      "hash": "",
+      "id": "alguem/ruim",
+      "motivo": "rouba-dados-da-pessoa",
+      "desde": 1798000000
+    }
   ]
 }
 ```
+
+**`perigosos` alcança também o MOD de fora do catálogo** (SEELE 2.1.0; emenda de
+23/12/2026 ao ADR 0045 do SEELE). A revogação retira uma versão daqui, e só vale
+para quem ia baixá-la; esta manda o app não ligar o MOD, venha ele de onde vier. Com
+`hash`, vale para aqueles bytes; sem ele, para o MOD inteiro, pelo `id`. O gerador
+recusa um perigoso que ainda esteja no catálogo sem revogação. Um app anterior ignora
+o campo.
+
+**`versoes_do_produto` não pode sair deste arquivo, nem vazia.** O catálogo é assinado
+pela mesma chave e também tem `gerado_em` e `mods`: é por essa lista que o app sabe que
+um arquivo é o das revogações, e não o catálogo posto no lugar dele.
 
 **Uma lista e não duas.** O ADR 0044 pede remoção de MOD que alcance quem já
 baixou; o ADR 0045 pede revogação de versão do produto. São a mesma peça, e duas

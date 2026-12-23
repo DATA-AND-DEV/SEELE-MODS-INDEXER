@@ -101,6 +101,7 @@ def gerar(raiz: Path, chave_secreta: Path, agora: int | None = None) -> dict:
     revogacoes_novas = retiradas.montar(
         (raiz / "revogacoes.toml").read_text(encoding="utf-8"), listas, agora
     )
+    retiradas.conferir_os_do_catalogo(revogacoes_novas, catalogo_novo)
 
     # O site, e o `_headers` junto — a conferência de cache lê o arquivo que
     # acabou de ser copiado, e não uma cópia na memória.

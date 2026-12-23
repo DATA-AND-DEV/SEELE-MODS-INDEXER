@@ -22,3 +22,17 @@
 # motivo = "leitura-de-disco-fora-da-pasta"
 # desde = 1757050000
 # corrigido_em = "0.11.3"
+
+# Os MODs que o app não liga, **venham de onde vierem**: do catálogo ou de uma
+# pasta. O app os desliga antes de hospedar, e não roda nem o que já foi aceito.
+# A partir do SEELE 2.1.0; os anteriores ignoram esta lista.
+#
+# Com `hash`, vale para aqueles bytes, em qualquer nome. Sem `hash`, vale para o
+# MOD inteiro, em qualquer versão. O que está no catálogo tem de ser retirado
+# acima também, ou o gerador recusa.
+#
+# [[perigosos]]
+# hash = "64 dígitos hexadecimais, como a tela de MODs mostra"
+# id = "alguem/ruim"
+# motivo = "rouba-dados-da-pessoa"
+# desde = 1798000000
