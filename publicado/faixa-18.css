@@ -1,0 +1,19 @@
+/* A indicação de idade, no alto de toda página do catálogo: a primeira coisa que se lê.
+   O topo daqui é do mesmo azul, e um fio separa os dois. */
+.faixa-18 { background: var(--azul); color: var(--creme); border-bottom: 1px solid color-mix(in srgb, var(--creme) 32%, transparent); }
+.faixa-18 p {
+  max-width: none;
+  margin: 0;
+  padding: 10px max(5vw, calc(50% - 600px));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: inherit;
+  font-size: 16px;
+  line-height: 1.35;
+}
+.faixa-18 b { flex: none; padding: 1px 9px; border: 2px solid var(--acao); color: var(--acao); font-size: 19px; line-height: 1.25; }
+.faixa-18 strong { font-weight: 600; }
+@media (max-width: 720px) { .faixa-18 p { justify-content: flex-start; padding: 10px 5%; font-size: 15px; } }
+@media print { .faixa-18 { color: #000; background: none; border-color: #000; } .faixa-18 b { color: #000; border-color: #000; } }

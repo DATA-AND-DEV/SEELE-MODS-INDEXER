@@ -153,7 +153,7 @@ def generate():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Aprenda a criar MODs para o SEELE. Guia passo a passo, API 8, 7 e 6, superfícies, contribuições, pedidos, eventos, arquivos, permissões, servidores de jogo, exemplos e publicação.">
+<meta name="description" content="Aprenda a criar MODs para o SEELE. Guia passo a passo, API 8, 7 e 6, superfícies, contribuições, pedidos, eventos, arquivos, permissões, servidores de jogo, exemplos e publicação. Não recomendado para menores de 18 anos.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#242F7B">
 <title>Criar um MOD · SEELE</title>
@@ -163,6 +163,7 @@ def generate():
 <script src="../tema.js"></script>
 <link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../visual.css">
+<link rel="stylesheet" href="../faixa-18.css">
 <link rel="stylesheet" href="guia.css">
 </head>
 <body>

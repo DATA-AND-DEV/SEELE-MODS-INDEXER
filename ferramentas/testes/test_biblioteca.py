@@ -172,3 +172,19 @@ def test_previa_avisada_e_publicacao_bloqueada_mesmo_sem_fontes_pendentes_no_che
     with pytest.raises(SystemExit, match='PRODUÇÃO recusa'):
         gerar_docs.gerar(tmp_path / 'publico', tmp_path, producao=True)
     assert not (tmp_path / 'publico').exists()
+
+
+def test_a_indicacao_de_idade_esta_em_toda_pagina_do_catalogo_e_so_nele():
+    from ferramentas import biblioteca
+    from ferramentas.gerar_docs import para_o_indexador
+    frase = 'Não recomendado para menores de 18 anos'
+    for pagina in ('site/index.html', 'site/guia/index.html', 'publicado/index.html', 'publicado/guia/index.html'):
+        texto = (RAIZ / pagina).read_text(encoding='utf-8')
+        # Na descrição, na faixa e no rodapé.
+        assert texto.count(frase) == 3, pagina
+        assert texto.index('class="faixa-18"') < texto.index('id="topo"'), pagina
+        assert texto.count('faixa-18.css') == 1, pagina
+    guia = (RAIZ / 'site/guia/index.html').read_text(encoding='utf-8')
+    assert 'faixa-18' not in para_o_indexador(guia)
+    assert 'faixa-18' not in biblioteca.cabecalho('docs', 'conteudo')
+    assert frase not in biblioteca.rodape()

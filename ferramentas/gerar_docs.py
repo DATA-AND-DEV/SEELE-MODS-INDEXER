@@ -46,6 +46,8 @@ def para_o_indexador(pagina: str) -> str:
     pagina = re.sub(r'href="\.\./#/([^"]*)"', lambda m: f'href="{INDEXADOR}/#/{m[1]}"', pagina)
     for arquivo in ('catalogo.json', 'revogacoes.json', 'chave.pub'):
         pagina = pagina.replace(f'href="../{arquivo}"', f'href="{INDEXADOR}/{arquivo}"')
+    # A indicação de idade daqui é a do catálogo; a documentação diz isso na página inicial dela.
+    pagina = pagina.replace('<link rel="stylesheet" href="../faixa-18.css">\n', '').replace(biblioteca.IDADE_NO_RODAPE, '')
     return pagina.replace(biblioteca.cabecalho('mods', 'conteudo'), biblioteca.cabecalho('docs', 'conteudo'))
 
 
