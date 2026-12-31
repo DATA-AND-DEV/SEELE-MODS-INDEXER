@@ -58,13 +58,13 @@ test("o menu móvel fecha ao navegar e devolve o foco ao botão com Escape", () 
   const links = new EventTarget();
   const doc = new EventTarget();
   doc.getElementById = id => ({ "abrir-menu": botao, "links-principais": links })[id];
-  botao.hidden = true;
+  botao.disabled = true;
   botao.getAttribute = nome => botao[nome];
   botao.setAttribute = (nome, valor) => { botao[nome] = valor; };
   botao.focus = () => { doc.activeElement = botao; };
 
   ativarMenu(doc);
-  assert.equal(botao.hidden, false);
+  assert.equal(botao.disabled, false);
   botao.dispatchEvent(new Event("click"));
   assert.equal(botao["aria-expanded"], "true");
   links.dispatchEvent(new Event("click"));

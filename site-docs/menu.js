@@ -43,7 +43,7 @@ export function ativarMenu(doc) {
   if (!botao || !links) return;
   const aberto = () => botao.getAttribute('aria-expanded') === 'true';
   const mostrar = valor => botao.setAttribute('aria-expanded', String(valor));
-  botao.hidden = false;
+  botao.disabled = false;
   botao.addEventListener('click', () => mostrar(!aberto()));
   links.addEventListener('click', () => mostrar(false));
   doc.addEventListener('keydown', evento => {

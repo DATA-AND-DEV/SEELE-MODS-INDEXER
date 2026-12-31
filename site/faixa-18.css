@@ -18,7 +18,7 @@
   border-radius: 20px;
   background: var(--amarelo);
   color: var(--noite);
-  font: 700 1rem var(--forte);
+  font: 700 1rem/1.25 var(--forte);
 }
 .faixa-18 strong { font-weight: 600; }
 @media (max-width: 720px) {

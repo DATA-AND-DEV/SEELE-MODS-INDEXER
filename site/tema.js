@@ -17,7 +17,7 @@
       botao.setAttribute("aria-label", claro ? "Usar tema escuro" : "Usar tema claro");
     }
     rotular();
-    botao.hidden = false;
+    botao.disabled = false;
     botao.addEventListener("click", () => {
       raiz.dataset.tema = raiz.dataset.tema === "claro" ? "escuro" : "claro";
       rotular();

@@ -192,7 +192,12 @@ article :is(p, li, td) a, .painel p a {
   text-decoration: underline;
   text-underline-offset: 6px;
 }
-#tema, #abrir-menu { background: none; padding-inline: 17px; }
+/* tema.js define data-tema antes do corpo. Reservamos o espaço dos controles
+   até que estejam operantes, mesmo enquanto o HTML ainda está chegando. */
+#tema, #abrir-menu { background: none; padding-inline: 17px; justify-content: center; }
+#tema { min-width: 6.6em; }
+#topo button:disabled { visibility: hidden; }
+:root:not([data-tema]) #topo button:disabled { display: none; }
 #tema:hover, #abrir-menu:hover { color: var(--tinta); background: var(--acao); }
 #abrir-menu { display: none; }
 main {
@@ -262,9 +267,10 @@ details .atalho { margin-bottom: 12px; }
 @media (max-width: 980px) {
   #topo { gap: 10px; }
   .marca span { width: 100px; }
-  #abrir-menu { display: inline-flex; }
+  #abrir-menu { display: inline-flex; min-width: 4.25em; }
+  #tema { min-width: 6em; }
   #links-principais { order: 3; width: 100%; gap: 6px 14px; }
-  #abrir-menu:not([hidden])[aria-expanded="false"] + #links-principais { display: none; }
+  :is([data-tema] #abrir-menu, #abrir-menu:enabled)[aria-expanded="false"] + #links-principais { display: none; }
   #tema, #abrir-menu { font-size: .91rem; padding-inline: 10px; }
 }
 @media (max-width: 940px) {
@@ -285,6 +291,6 @@ details .atalho { margin-bottom: 12px; }
 }
 @media print {
   #topo, .pular, .rodape, .ferramentas, .voltar { display: none; }
-  body { color-scheme: light; --fundo: white; --painel: white; --texto: black; --secundario: black; --link: black; }
+  body { color-scheme: light; --fundo: white; --painel: white; --papel: white; --texto: black; --secundario: black; --link: black; }
   main { width: 100%; padding: 0; }
 }

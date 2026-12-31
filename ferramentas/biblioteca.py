@@ -17,9 +17,9 @@ def cabecalho(secao: str, alvo: str) -> str:
     return f'''<a class="pular" href="#{alvo}">Pular para o conteúdo</a>
 {FAIXA_18}<header id="topo">
   <a class="marca" href="https://get.seele.sh/" aria-label="SEELE, início"><span>SEELE</span></a>
-  <button type="button" id="abrir-menu" aria-controls="links-principais" aria-expanded="false" hidden>Menu</button>
+  <button type="button" id="abrir-menu" aria-controls="links-principais" aria-expanded="false" disabled>Menu</button>
   <nav id="links-principais" aria-label="Navegação principal">{itens}</nav>
-  <button type="button" id="tema" hidden>☾ Escuro</button>
+  <button type="button" id="tema" disabled>☾ Escuro</button>
 </header>'''
 
 
