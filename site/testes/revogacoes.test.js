@@ -295,3 +295,15 @@ test("toda causa de verificar.js é dobrada ou está na lista fechada daqui", ()
     );
   }
 });
+
+test("a lista com os MODs perigosos continua conferida, e a tela mostra as mesmas linhas", async () => {
+  // `perigosos` é do app, a partir do SEELE 2.1.0. Para a página é um campo a mais.
+  const comPerigosos = JSON.stringify({
+    ...JSON.parse(CHEIA),
+    perigosos: [{ hash: "", id: "alguem/ruim", motivo: "rouba-dados-da-pessoa", desde: 1798000000 }],
+  });
+  const antes = await carregarRevogacoes(baixarDe(servidoPor(assinado(CHEIA))));
+  const depois = await carregarRevogacoes(baixarDe(servidoPor(assinado(comPerigosos))));
+  assert.equal(depois.estado, "integro");
+  assert.deepEqual(paraTela(depois), paraTela(antes));
+});

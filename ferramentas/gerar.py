@@ -132,6 +132,7 @@ def gerar(raiz: Path, chave_secreta: Path, agora: int | None = None) -> dict:
         "mods": len(catalogo_novo["mods"]),
         "versoes": len(prontas),
         "revogacoes": len(revogacoes_novas["mods"]) + len(revogacoes_novas["versoes_do_produto"]),
+        "perigosos": len(revogacoes_novas["perigosos"]),
     }
 
 
@@ -149,7 +150,10 @@ def main() -> int:
         print(f"recusado [{erro.codigo}] {erro.detalhe}", file=sys.stderr)
         return 1
 
-    print(f'{resumo["mods"]} mods, {resumo["versoes"]} versões, {resumo["revogacoes"]} revogações')
+    print(
+        f'{resumo["mods"]} mods, {resumo["versoes"]} versões, '
+        f'{resumo["revogacoes"]} revogações, {resumo["perigosos"]} perigosos'
+    )
     print("agora comite publicado/ — o commit é o deploy")
     return 0
 

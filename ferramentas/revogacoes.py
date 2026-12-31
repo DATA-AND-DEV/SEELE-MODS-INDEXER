@@ -22,6 +22,9 @@ ESQUEMA = 1
 _RESUMO = re.compile(r"[0-9a-f]{64}")
 _NOME = re.compile(r"[a-z0-9-]+/[a-z0-9-]+")
 
+_TABELAS = ("mods", "versoes_do_produto", "perigosos")
+_CAMPOS_DO_PERIGOSO = {"hash", "id", "motivo", "desde"}
+
 
 def carregar_listas(raiz: Path) -> dict:
     """As listas fechadas de `motivo` e `nota`, da fonte única."""
@@ -67,16 +70,40 @@ def _perigoso(bruta: dict, listas: dict) -> dict:
     nome fica só para quem lê o arquivo."""
     resumo, nome = bruta.get("hash", ""), bruta.get("id", "")
     onde = f"perigoso {nome or resumo or '?'}"
+    estranhos = sorted(set(bruta) - _CAMPOS_DO_PERIGOSO)
+    if estranhos:
+        # Um `hsah` ignorado deixaria só o nome, e o aviso daqueles bytes viraria
+        # um aviso sobre o MOD inteiro.
+        raise Recusado("campo-desconhecido", f"{onde}: " + ", ".join(estranhos))
     if not resumo and not nome:
         # Uma linha sem alvo não avisa de nada, e quem a escreveu acha que sim.
         raise Recusado("perigoso-sem-alvo", f"{onde}: falta hash ou id")
-    if resumo and not _RESUMO.fullmatch(resumo):
+    if resumo and not (isinstance(resumo, str) and _RESUMO.fullmatch(resumo)):
         raise Recusado("resumo-invalido", f"{onde}: {resumo!r}")
-    if nome and not _NOME.fullmatch(nome):
+    if nome and not (isinstance(nome, str) and _NOME.fullmatch(nome)):
         raise Recusado("nome-invalido", f"{onde}: {nome!r}")
     _exigir(bruta, ("desde",), onde)
+    if type(bruta["desde"]) is not int or bruta["desde"] < 0:
+        # `type` e não `isinstance`: para o Python, `true` é um inteiro.
+        raise Recusado("desde-invalido", f"{onde}: {bruta['desde']!r}")
     lida = _entrada(bruta, listas, onde)
     return {"hash": resumo, "id": nome, "motivo": lida["motivo"], "desde": lida["desde"]}
+
+
+def _perigosos(brutos: list, listas: dict) -> list:
+    """Os avisos, sem repetição e em ordem fixa.
+
+    Os dos bytes antes dos do nome: o app mostra o motivo da primeira linha que
+    serve, e o dos bytes é o mais exato."""
+    lidos = [_perigoso(bruta, listas) for bruta in brutos]
+    alvos = set()
+    for lido in lidos:
+        alvo = lido["hash"] or lido["id"]
+        if alvo in alvos:
+            # Dois motivos para o mesmo alvo, e o app só mostraria um deles.
+            raise Recusado("perigoso-repetido", alvo)
+        alvos.add(alvo)
+    return sorted(lidos, key=lambda p: (not p["hash"], p["hash"], p["id"]))
 
 
 def conferir_os_do_catalogo(revogacoes: dict, catalogo: dict) -> None:
@@ -108,6 +135,15 @@ def montar(texto_toml: str, listas: dict, gerado_em: int) -> dict:
     except tomllib.TOMLDecodeError as erro:
         raise Recusado("toml-malformado", str(erro)) from erro
 
+    # Um `[[perigoso]]` ignorado sairia como lista vazia, e assinada.
+    desconhecidas = sorted(set(cru) - set(_TABELAS))
+    if desconhecidas:
+        raise Recusado("tabela-desconhecida", ", ".join(desconhecidas))
+    for tabela in _TABELAS:
+        linhas = cru.get(tabela, [])
+        if not isinstance(linhas, list) or not all(isinstance(linha, dict) for linha in linhas):
+            raise Recusado("tabela-invalida", f"{tabela}: escreva [[{tabela}]]")
+
     mods = []
     for bruta in cru.get("mods", []):
         onde = f'{bruta.get("id")} {bruta.get("versao")}'
@@ -129,5 +165,5 @@ def montar(texto_toml: str, listas: dict, gerado_em: int) -> dict:
         "versoes_do_produto": produto,
         # Só acréscimo: um app anterior ao SEELE 2.1.0 ignora este campo e
         # continua lendo as duas listas de cima.
-        "perigosos": [_perigoso(bruta, listas) for bruta in cru.get("perigosos", [])],
+        "perigosos": _perigosos(cru.get("perigosos", []), listas),
     }

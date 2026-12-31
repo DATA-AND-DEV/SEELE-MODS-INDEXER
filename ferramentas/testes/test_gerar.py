@@ -178,6 +178,40 @@ def test_trocar_o_commit_de_uma_versao_publicada_e_recusado(mundo):
     assert erro.value.codigo == "versao-editada"
 
 
+PERIGOSO = """
+[[perigosos]]
+id = "{}"
+motivo = "rouba-dados-da-pessoa"
+desde = 1757100000
+"""
+
+
+def test_um_perigoso_sai_assinado_e_contado(mundo):
+    raiz, secreta, _ = mundo
+    (raiz / "revogacoes.toml").write_text(PERIGOSO.format("alguem/ruim"), encoding="utf-8")
+    resumo = gerar(raiz, secreta, agora=1757100000)
+    assert resumo["perigosos"] == 1 and resumo["revogacoes"] == 0
+    publicado = raiz / "publicado"
+    lido = json.loads((publicado / "revogacoes.json").read_text(encoding="utf-8"))
+    assert [p["id"] for p in lido["perigosos"]] == ["alguem/ruim"]
+    pronto = subprocess.run(
+        ["minisign", "-V", "-p", str(publicado / "chave.pub"), "-m", str(publicado / "revogacoes.json")],
+        capture_output=True, text=True,
+    )
+    assert pronto.returncode == 0, pronto.stderr
+
+
+def test_um_perigoso_ainda_oferecido_nao_troca_o_publicado(mundo):
+    raiz, secreta, _ = mundo
+    gerar(raiz, secreta, agora=1757100000)
+    antes = _instantaneo(raiz / "publicado")
+    (raiz / "revogacoes.toml").write_text(PERIGOSO.format("juli/cinza-frio"), encoding="utf-8")
+    with pytest.raises(Recusado) as erro:
+        gerar(raiz, secreta, agora=1757200000)
+    assert erro.value.codigo == "perigoso-ainda-no-catalogo"
+    assert _instantaneo(raiz / "publicado") == antes
+
+
 def _autor_do_toml(raiz):
     """O caminho do repositório do autor, lido de volta do TOML da avaliação."""
     toml = raiz / "avaliacoes" / "juli" / "cinza-frio.toml"

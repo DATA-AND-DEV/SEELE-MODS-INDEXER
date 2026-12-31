@@ -184,12 +184,38 @@ def test_um_perigoso_pelos_bytes_e_um_pelo_nome():
         (PELO_NOME.replace("seele/mesa", "seele"), "nome-invalido"),
         (PELO_NOME.replace("ataca-outras-maquinas", "é ruim"), "motivo-desconhecido"),
         (PELO_NOME.replace("desde = 1798000000\n", ""), "revogacao-incompleta"),
+        # `hsah` calado viraria um aviso sobre o MOD inteiro, e não sobre os bytes.
+        (PELOS_BYTES.replace("hash =", "hsah ="), "campo-desconhecido"),
+        (PELO_NOME + 'versao = "5.0.0"\n', "campo-desconhecido"),
+        # E `[[perigoso]]` calado viraria uma lista vazia, assinada.
+        (PELO_NOME.replace("perigosos", "perigoso"), "tabela-desconhecida"),
+        (PELO_NOME.replace("[[perigosos]]", "[perigosos]"), "tabela-invalida"),
+        ("perigosos = 3\n", "tabela-invalida"),
+        (PELO_NOME.replace('"seele/mesa"', "3"), "nome-invalido"),
+        (PELOS_BYTES.replace(f'"{RESUMO}"', "3"), "resumo-invalido"),
+        (PELO_NOME.replace("1798000000", '"ontem"'), "desde-invalido"),
+        (PELO_NOME.replace("1798000000", "true"), "desde-invalido"),
+        (PELO_NOME.replace("1798000000", "-5"), "desde-invalido"),
+        (PELO_NOME.replace("1798000000", "2026-12-23"), "desde-invalido"),
+        (PELO_NOME * 2, "perigoso-repetido"),
+        # Os mesmos bytes com outro nome são o mesmo aviso: vale o `hash`.
+        (PELOS_BYTES + PELOS_BYTES.replace("alguem/ruim", "outro/nome"), "perigoso-repetido"),
     ],
 )
 def test_um_perigoso_torto_e_recusado(trecho, codigo):
     with pytest.raises(Recusado) as erro:
         montar(trecho, LISTAS, 1798100000)
     assert erro.value.codigo == codigo
+
+
+def test_a_ordem_de_quem_escreve_nao_muda_o_que_se_assina():
+    # E o aviso dos bytes vem antes do aviso do nome: o app mostra o motivo da
+    # primeira linha que serve, e o dos bytes é o mais exato.
+    do_mesmo = PELOS_BYTES.replace("alguem/ruim", "seele/mesa")
+    um = montar(PELO_NOME + do_mesmo, LISTAS, 1798100000)
+    outro = montar(do_mesmo + PELO_NOME, LISTAS, 1798100000)
+    assert json.dumps(um) == json.dumps(outro)
+    assert [p["hash"] for p in um["perigosos"]] == [RESUMO, ""]
 
 
 def test_um_perigoso_que_o_catalogo_ainda_oferece_e_recusado():

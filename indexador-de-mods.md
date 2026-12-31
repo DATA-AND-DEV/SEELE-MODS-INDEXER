@@ -240,8 +240,9 @@ Para quem vai consumir isto de fora (o app SEELE, hoje o único previsto):
 23/12/2026 ao ADR 0045 do SEELE). A revogação retira uma versão daqui, e só vale
 para quem ia baixá-la; esta manda o app não ligar o MOD, venha ele de onde vier. Com
 `hash`, vale para aqueles bytes; sem ele, para o MOD inteiro, pelo `id`. O gerador
-recusa um perigoso que ainda esteja no catálogo sem revogação. Um app anterior ignora
-o campo.
+recusa um perigoso que ainda esteja no catálogo sem revogação, o aviso repetido e o
+campo ou a tabela que não conhece. A ordem do arquivo é fixa: primeiro os avisos por
+`hash`, depois os por `id`. Um app anterior ignora o campo.
 
 **`versoes_do_produto` não pode sair deste arquivo, nem vazia.** O catálogo é assinado
 pela mesma chave e também tem `gerado_em` e `mods`: é por essa lista que o app sabe que
