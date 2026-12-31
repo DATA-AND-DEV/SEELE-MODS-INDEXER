@@ -47,9 +47,11 @@ def test_a_documentacao_do_guia_marca_docs_e_nao_mods():
 
 
 def test_menu_e_folha_vao_para_a_documentacao():
-    for nome in ('visual.css', 'tokens.css', 'menu.js', 'tema.js', 'chama.svg'):
+    for nome in ('visual.css', 'tokens.css', 'menu.js', 'tema.js', 'chama.svg', 'faixa-18.css', 'marca.svg', 'marca-noturna.svg'):
         assert nome in gerar_docs.COMPARTILHADOS
-        assert (RAIZ / 'site' / nome).is_file()
+        fonte = (RAIZ / 'site' / nome).read_bytes()
+        for destino in ('site-docs', 'publicado'):
+            assert (RAIZ / destino / nome).read_bytes() == fonte, (destino, nome)
 
 
 def test_a_navegacao_de_downloads_continua_separada_e_os_enderecos_continuam_disponiveis():
@@ -57,5 +59,5 @@ def test_a_navegacao_de_downloads_continua_separada_e_os_enderecos_continuam_dis
         anterior = padrao.cabecalho(site, 'conteudo') + padrao.rodape()
         atual = biblioteca.cabecalho(site, 'conteudo') + biblioteca.rodape()
         assert 'width="36" height="36"' in anterior and 'id="tema"' not in anterior
-        assert 'width="32" height="32"' in atual and 'id="tema"' in atual
+        assert 'class="marca"' in atual and 'id="tema"' in atual
         assert set(re.findall(r'href="([^"]+)"', anterior)) <= set(re.findall(r'href="([^"]+)"', atual))

@@ -20,8 +20,8 @@
 }
 .numero { flex: none; font: 14px/1.5 "JetBrains Mono", monospace; }
 .sumario a[aria-selected="true"], .sumario a:hover {
-  background: var(--seele-ramal-selecao);
-  color: var(--seele-ramal-selecao-texto);
+  background: var(--acao);
+  color: var(--tinta);
 }
 .artigos { min-width: 0; }
 .artigos article { max-width: 68ch; }
@@ -53,6 +53,7 @@
 }
 @media (max-width: 720px) {
   .documentacao { grid-template-columns: minmax(0, 1fr); }
+  .modos { align-items: stretch; }
   .modos button { flex: 1 1 130px; justify-content: center; }
   .guia-abertura .linha { gap: 0 16px; }
   .sumario { position: static; border: 1px solid var(--linha); border-radius: var(--raio); padding-inline: 12px; }

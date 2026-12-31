@@ -65,7 +65,7 @@ def test_links_arquivos_fragmentos_e_politica_da_biblioteca():
                     assert u.fragment in ('/', '/catalogo', '/publicar', '/revogacoes')
                 else:
                     assert unquote(u.fragment) in estruturas[caminho].ids, (pagina, link)
-        assert {'topo', 'links-principais', 'tema'} <= estrutura.ids
+        assert {'topo', 'links-principais', 'abrir-menu', 'tema'} <= estrutura.ids
         assert 'conteudo' in estrutura.ids or 'corpo' in estrutura.ids
 
 
@@ -174,7 +174,7 @@ def test_previa_avisada_e_publicacao_bloqueada_mesmo_sem_fontes_pendentes_no_che
     assert not (tmp_path / 'publico').exists()
 
 
-def test_a_indicacao_de_idade_esta_em_toda_pagina_do_catalogo_e_so_nele():
+def test_a_indicacao_de_idade_esta_no_topo_de_todo_o_catalogo_e_da_documentacao():
     from ferramentas import biblioteca
     from ferramentas.gerar_docs import para_o_indexador
     frase = 'Não recomendado para menores de 18 anos'
@@ -185,6 +185,10 @@ def test_a_indicacao_de_idade_esta_em_toda_pagina_do_catalogo_e_so_nele():
         assert texto.index('class="faixa-18"') < texto.index('id="topo"'), pagina
         assert texto.count('faixa-18.css') == 1, pagina
     guia = (RAIZ / 'site/guia/index.html').read_text(encoding='utf-8')
-    assert 'faixa-18' not in para_o_indexador(guia)
-    assert 'faixa-18' not in biblioteca.cabecalho('docs', 'conteudo')
+    assert biblioteca.FAIXA_18 in para_o_indexador(guia)
+    for pagina in DOCS.rglob('*.html'):
+        texto = pagina.read_text(encoding='utf-8')
+        assert texto.count(biblioteca.FAIXA_18) == 1, pagina
+        assert texto.index(biblioteca.FAIXA_18) < texto.index('id="topo"'), pagina
+        assert texto.count('faixa-18.css') == 1, pagina
     assert frase not in biblioteca.rodape()

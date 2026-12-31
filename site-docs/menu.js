@@ -36,4 +36,25 @@ export function mostrarAConta(doc) {
   return true;
 }
 
-if (typeof document !== 'undefined') mostrarAConta(document);
+// Sem JavaScript, os links continuam visíveis em qualquer largura.
+export function ativarMenu(doc) {
+  const botao = doc.getElementById('abrir-menu');
+  const links = doc.getElementById('links-principais');
+  if (!botao || !links) return;
+  const aberto = () => botao.getAttribute('aria-expanded') === 'true';
+  const mostrar = valor => botao.setAttribute('aria-expanded', String(valor));
+  botao.hidden = false;
+  botao.addEventListener('click', () => mostrar(!aberto()));
+  links.addEventListener('click', () => mostrar(false));
+  doc.addEventListener('keydown', evento => {
+    if (evento.key === 'Escape' && aberto()) {
+      mostrar(false);
+      botao.focus();
+    }
+  });
+}
+
+if (typeof document !== 'undefined') {
+  mostrarAConta(document);
+  ativarMenu(document);
+}

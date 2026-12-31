@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { estaLogado, INDICADOR, PAINEL } from "../menu.js";
+import { ativarMenu, estaLogado, INDICADOR, PAINEL } from "../menu.js";
 
 test("o indicador é o mesmo cookie que o get.seele.sh escreve", () => {
   assert.equal(INDICADOR, "seele_logado");
@@ -51,4 +51,27 @@ test("sem o indicador, o rodapé fica como veio", async () => {
   assert.equal(mostrarAConta(doc), false);
   assert.equal(doc.conta.href, "https://seele.sh/");
   assert.deepEqual(doc.conta.filhos, ["Abrir no navegador"]);
+});
+
+test("o menu móvel fecha ao navegar e devolve o foco ao botão com Escape", () => {
+  const botao = new EventTarget();
+  const links = new EventTarget();
+  const doc = new EventTarget();
+  doc.getElementById = id => ({ "abrir-menu": botao, "links-principais": links })[id];
+  botao.hidden = true;
+  botao.getAttribute = nome => botao[nome];
+  botao.setAttribute = (nome, valor) => { botao[nome] = valor; };
+  botao.focus = () => { doc.activeElement = botao; };
+
+  ativarMenu(doc);
+  assert.equal(botao.hidden, false);
+  botao.dispatchEvent(new Event("click"));
+  assert.equal(botao["aria-expanded"], "true");
+  links.dispatchEvent(new Event("click"));
+  assert.equal(botao["aria-expanded"], "false");
+
+  botao.dispatchEvent(new Event("click"));
+  doc.dispatchEvent(Object.assign(new Event("keydown"), { key: "Escape" }));
+  assert.equal(botao["aria-expanded"], "false");
+  assert.equal(doc.activeElement, botao);
 });

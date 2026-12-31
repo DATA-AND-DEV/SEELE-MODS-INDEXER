@@ -29,7 +29,7 @@ EXEMPLOS_VINLAND = (
 )
 COMPARTILHADOS = ['casca.css', 'estilo.css', 'tokens.css', 'fontes.css', 'fontes', 'mascote.svg',
                   'favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'docs.css', 'docs.js', 'visual.css', 'docs-visual.css',
-                  'frequencia.css', 'menu.js', 'tema.js', 'chama.svg']
+                  'frequencia.css', 'menu.js', 'tema.js', 'chama.svg', 'faixa-18.css', 'marca.svg', 'marca-noturna.svg']
 CABECALHOS = """# docs.seele.sh: páginas estáticas da documentação. Sem catálogo e sem MOD servido daqui.
 /*
   X-Content-Type-Options: nosniff
@@ -46,8 +46,9 @@ def para_o_indexador(pagina: str) -> str:
     pagina = re.sub(r'href="\.\./#/([^"]*)"', lambda m: f'href="{INDEXADOR}/#/{m[1]}"', pagina)
     for arquivo in ('catalogo.json', 'revogacoes.json', 'chave.pub'):
         pagina = pagina.replace(f'href="../{arquivo}"', f'href="{INDEXADOR}/{arquivo}"')
-    # A indicação de idade daqui é a do catálogo; a documentação diz isso na página inicial dela.
-    pagina = pagina.replace('<link rel="stylesheet" href="../faixa-18.css">\n', '').replace(biblioteca.IDADE_NO_RODAPE, '')
+    # Preserva a descrição e os créditos de Docs. A faixa no topo é comum aos dois sites.
+    pagina = pagina.replace(' Não recomendado para menores de 18 anos.">', '">', 1)
+    pagina = pagina.replace(biblioteca.IDADE_NO_RODAPE, '')
     return pagina.replace(biblioteca.cabecalho('mods', 'conteudo'), biblioteca.cabecalho('docs', 'conteudo'))
 
 
@@ -188,6 +189,7 @@ def casca(titulo: str, corpo: str, raiz: str, slug: str = '') -> str:
 <link rel="apple-touch-icon" href="{raiz}apple-touch-icon.png">
 <link rel="stylesheet" href="{raiz}tokens.css">
 <link rel="stylesheet" href="{raiz}visual.css">
+<link rel="stylesheet" href="{raiz}faixa-18.css">
 <link rel="stylesheet" href="{raiz}docs-visual.css">
 </head>
 <body>

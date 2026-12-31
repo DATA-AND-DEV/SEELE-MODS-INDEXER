@@ -7,10 +7,11 @@
 .arvore { border-right: 1px solid var(--linha); padding-right: 20px; }
 .arvore .categoria { margin: 18px 12px 8px; }
 .arvore .categoria:first-child { margin-top: 0; }
-.arvore a { display: flex; padding: 10px 12px; border-radius: var(--raio); font-size: 15px; }
+.arvore a { display: flex; padding: 10px 12px; border-radius: 8px; font-size: 15px; }
+.arvore a:hover { background: var(--acao); color: var(--tinta); }
 .atalhos-moveis { display: none; }
 .colecao section { margin: 16px 0 32px; }
-.colecao h2 { font-size: 23px; margin-top: 12px; }
+.colecao h2 { margin-top: 12px; }
 .colecao a, #busca-resultados a {
   display: flex;
   flex-wrap: wrap;

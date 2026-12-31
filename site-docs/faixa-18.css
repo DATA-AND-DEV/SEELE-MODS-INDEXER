@@ -1,0 +1,29 @@
+/* A frase completa antecede a navegação nos dois sites. */
+.faixa-18 { background: var(--noite); color: var(--creme); border-bottom: 1px solid #615d78; }
+.faixa-18 p {
+  max-width: none;
+  margin: 0;
+  padding: 9px var(--margem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: inherit;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.faixa-18 b {
+  flex: none;
+  padding: 2px 9px;
+  border-radius: 20px;
+  background: var(--amarelo);
+  color: var(--noite);
+  font: 700 1rem var(--forte);
+}
+.faixa-18 strong { font-weight: 600; }
+@media (max-width: 720px) {
+  .faixa-18 p { justify-content: flex-start; gap: 10px; font-size: 14px; }
+}
+@media print {
+  .faixa-18, .faixa-18 b { color: #000; background: none; border-color: #000; }
+}

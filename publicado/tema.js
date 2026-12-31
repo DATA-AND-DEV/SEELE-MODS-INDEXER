@@ -2,9 +2,9 @@
 (() => {
   const chave = "seele-tema";
   const raiz = document.documentElement;
-  raiz.dataset.tema = "escuro";
+  raiz.dataset.tema = "claro";
   try {
-    if (localStorage.getItem(chave) === "claro") raiz.dataset.tema = "claro";
+    if (localStorage.getItem(chave) === "escuro") raiz.dataset.tema = "escuro";
   } catch {
     // Armazenamento desativado. O controle ainda funciona nesta página.
   }

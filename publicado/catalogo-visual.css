@@ -1,4 +1,9 @@
 /* Filtros estáveis. Só os resultados são reconstruídos durante a busca. */
+#consulta { background: var(--papel); border-radius: 14px; padding: clamp(22px, 3vw, 46px); }
+#consulta p { color: var(--texto); }
+#consulta .ferramentas { margin-bottom: 0; }
+#consulta input { min-width: 0; }
+.titulo-mod h1 { font-size: clamp(42px, 5vw, 76px); }
 /* O seletor nativo do WebKit encolhe para 25 px com a aparência padrão. */
 .ferramentas select {
   appearance: none;
@@ -23,10 +28,9 @@
 #total { margin-bottom: 12px; }
 .grade { display: grid; gap: 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .cartao { display: flex; align-items: stretch; flex-direction: column; gap: 14px; font-weight: 400; }
-.cartao:hover { border-color: var(--link); text-decoration: none; }
+.cartao:hover { border-color: var(--link); box-shadow: 0 4px var(--link); text-decoration: none; }
 .cartao:hover .detalhes { text-decoration: underline; text-underline-offset: 4px; }
 .cartao h3, .cartao p, .titulo-mod h1 { margin: 0; }
-.cartao h3 { font-size: 28px; }
 .cartao .distribuir:last-child {
   margin-top: auto;
   border-top: 1px solid var(--linha);
@@ -89,8 +93,11 @@
   .grade { grid-template-columns: minmax(0, 1fr); }
   .icone-mod { width: 48px; height: 48px; }
   .cartao small { font-size: 12px; }
-  .cartao h3 { font-size: 25px; }
   .cartao .distribuir:last-child { gap: 6px; }
   .situacao { margin-bottom: 16px; }
   .situacao .linha { gap: 16px; }
+}
+@media (max-width: 600px) {
+  #consulta .ferramentas { display: grid; grid-template-columns: minmax(0, 1fr); }
+  #consulta select { width: 100%; }
 }

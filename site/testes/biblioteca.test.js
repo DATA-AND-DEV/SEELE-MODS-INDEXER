@@ -56,8 +56,9 @@ function tema(valor, bloquear = false) {
   return { inicial, botao, raiz, ler: () => valor };
 }
 
-test("tema escuro inicial, preferência antes do corpo e botão que anuncia o destino", () => {
-  for (const valor of [null, "", "outro", "escuro"]) assert.equal(tema(valor).inicial, "escuro");
+test("tema claro inicial, preferência antes do corpo e botão que anuncia o destino", () => {
+  for (const valor of [null, "", "outro", "claro"]) assert.equal(tema(valor).inicial, "claro");
+  assert.equal(tema("escuro").inicial, "escuro");
   const { inicial, raiz, botao, ler } = tema("claro");
   assert.equal(inicial, "claro");
   assert.match(botao["aria-label"], /escuro/i);
@@ -69,7 +70,7 @@ test("tema escuro inicial, preferência antes do corpo e botão que anuncia o de
 
 test("armazenamento bloqueado ainda permite alternar o tema do documento", () => {
   const { inicial, raiz, botao } = tema(null, true);
-  assert.equal(inicial, "escuro");
+  assert.equal(inicial, "claro");
   botao.click();
-  assert.equal(raiz.dataset.tema, "claro");
+  assert.equal(raiz.dataset.tema, "escuro");
 });
