@@ -41,6 +41,7 @@
 .sumario nav { padding: 0 0 16px; }
 .sumario a { display: flex; border-top: 1px solid var(--linha); }
 .docs-artigo h2 { scroll-margin-top: 8px; }
+.docs-artigo img { max-width: 100%; height: auto; }
 .docs-artigo table { margin-block: 12px; }
 .docs-artigo .tabela { margin-bottom: 18px; }
 .docs-artigo .codigo, .docs-artigo .tabela { min-width: 0; }
