@@ -117,3 +117,24 @@ commit = "1f4590cf8b12f2c5b7bd8bc8d2ff9567f1134a1f"
 nivel = "oficial"
 notas = ["roda-no-servidor", "guarda-dados-na-maquina", "fala-com-terceiro"]
 avaliado_em = 1796418918
+
+# 1.1.1 — o link do Modrinth pede só a versão de que precisa. Até a 1.1.0, o
+# MOD lia a lista inteira de versões e, num modpack com muitas, estourava os
+# 8 MiB do motor. Mesma API (8), mesmas plataformas, poderes, permissões e
+# alcance. Reconferida no diff 1f4590c..41816a3: mudam as três metades (fonte/
+# modpack.js, servidor.js e cliente.js), testes, README e DECISOES; as receitas
+# ficam iguais. A busca continua em mundo.buscar, na API do Modrinth; nada de
+# rede própria, eval, import() ou armazenamento novo. Build reprodutível; 250
+# testes, node --check e o QuickJS 0.12.2 com 8 MiB passam; a atualização da
+# 1.1.0 foi feita num servidor de teste, no app 2.0.9 recompilado. Sem prova no
+# Windows, no Linux nem com o Minecraft rodando. Mesmas notas.
+#
+# Hash do conteúdo da 1.1.1, pelo mesmo caminho (que reproduz o da 1.1.0):
+# 4411d768ec72f228680d486d5a6e1b13fc0e5864f7892ebe998e9f3b69ac45ae
+
+[[versoes]]
+versao = "1.1.1"
+commit = "41816a322df0e9495cdd171a49d0daa016a465a1"
+nivel = "oficial"
+notas = ["roda-no-servidor", "guarda-dados-na-maquina", "fala-com-terceiro"]
+avaliado_em = 1798783746
