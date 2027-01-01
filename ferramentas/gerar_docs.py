@@ -146,14 +146,6 @@ def preparar(texto: str, fonte: str, slugs: dict[str, str]) -> str:
     contador = iter(range(10**6))
     texto = CONDICAO.sub(lambda _m: '\n\n' + MARCA_DA_CONDICAO.format(next(contador)) + '\n\n', texto)
     texto = re.sub(r'<!--.*?-->', '', texto, flags=re.S)
-    linhas = []
-    for linha in texto.splitlines():
-        linha = re.sub(r'^> ?', '', linha)
-        if re.match(r'^# ', linha):
-            continue
-        linha = re.sub(r'^#{2,6} ', '### ', linha)
-        linhas.append(linha)
-    texto = '\n'.join(linhas)
     base = Path(fonte).parent
 
     def ligar(m):
@@ -166,10 +158,14 @@ def preparar(texto: str, fonte: str, slugs: dict[str, str]) -> str:
             if resolvido in slugs:
                 return f'[{rotulo}](../{slugs[resolvido]}/)'
         return rotulo
-    # Links e imagens dentro de exemplos são literais, inclusive nas listas.
+    # Só a prosa tem títulos e citações. Nos exemplos, até dentro de listas,
+    # um # pode ser um comentário do shell e > pode ser um redirecionamento.
     partes = re.split(r'(^ *```[^\n]*\n.*?^ *``` *$)', texto, flags=re.M | re.S)
     for i in range(0, len(partes), 2):
-        prosa = re.sub(r'!\[([^\]]*)\]\([^)]*\)', r'\1', partes[i])
+        prosa = re.sub(r'^> ?', '', partes[i], flags=re.M)
+        prosa = re.sub(r'^# .*\n?', '', prosa, flags=re.M)
+        prosa = re.sub(r'^#{2,6} ', '### ', prosa, flags=re.M)
+        prosa = re.sub(r'!\[([^\]]*)\]\([^)]*\)', r'\1', prosa)
         partes[i] = re.sub(r'\[([^\]]+)\]\(([^\s)]+)\)', ligar, prosa)
     return ''.join(partes)
 

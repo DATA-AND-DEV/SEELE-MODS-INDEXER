@@ -111,8 +111,10 @@ def _blocos(lines, tabelas, item=False):
                 items.append('<li>' + _blocos(trecho, tabelas, item=True) + '</li>')
             out.append(f'<{tag}{atributo}>' + ''.join(items) + f'</{tag}>')
             continue
+        # Só o primeiro item de uma lista iniciada em 1 pode interromper
+        # um parágrafo. Após uma linha vazia, vale qualquer número inicial.
         para = [line]; i += 1
-        while i < len(lines) and lines[i].strip() and not re.match(r'^(### |```| *\||- |\d+\. | *-{3,} *$)', lines[i]):
+        while i < len(lines) and lines[i].strip() and not re.match(r'^(### |```| *\||- |0*1\. | *-{3,} *$)', lines[i]):
             para.append(lines[i]); i += 1
         conteudo = inline(' '.join(para))
         out.append(conteudo if item and not out else '<p>' + conteudo + '</p>')

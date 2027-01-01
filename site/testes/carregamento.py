@@ -11,13 +11,16 @@ RAIZ = Path(__file__).resolve().parents[2]
 TELA = {"width": 390, "height": 844}
 
 
-def abrir(navegador, site, caminho, javascript=True):
+def abrir(navegador, site, caminho, javascript=True, sem_revogacoes=False):
     pagina = navegador.new_page(viewport=TELA, java_script_enabled=javascript)
     pagina.set_default_timeout(5000)
     pendente = []
 
     def servir(rota):
         nome = urlsplit(rota.request.url).path.lstrip("/")
+        if sem_revogacoes and nome == "revogacoes.json":
+            rota.abort()
+            return
         if nome == "menu.js":
             # Segura só este módulo para observar o primeiro layout sem depender do relógio.
             pendente.append(rota)
@@ -75,15 +78,23 @@ def conferir_tabelas(navegador):
     pagina.close()
 
 
-def conferir_selo_impresso(navegador):
-    site = RAIZ / "publicado"
-    pagina, pendente = abrir(navegador, site, "")
-    pendente.pop().fulfill(path=site / "menu.js")
-    pagina.locator("#tema").click()
-    assert pagina.locator("html").get_attribute("data-tema") == "escuro"
-    pagina.emulate_media(media="print")
+def conferir_impressao(navegador):
+    pagina, pendente = abrir(navegador, RAIZ / "publicado", "", sem_revogacoes=True)
+    pendente.pop().fulfill(path=RAIZ / "publicado/menu.js")
+    acao = pagina.locator("#consulta .acao")
+    alerta = pagina.locator('.alerta[data-estado="indisponivel"]')
     selo = pagina.locator('.selo[data-nivel="oficial"]').first
-    assert selo.evaluate("el => getComputedStyle(el).color") == "rgb(36, 86, 62)"
+    for tema in ("claro", "escuro"):
+        if tema == "escuro":
+            pagina.emulate_media(media="screen")
+            pagina.locator("#tema").click()
+        pagina.emulate_media(media="print")
+        assert pagina.locator("html").get_attribute("data-tema") == tema
+        # O texto precisa continuar legível mesmo se a impressão omitir o fundo.
+        assert acao.evaluate("el => getComputedStyle(el).color") == "rgb(41, 61, 161)"
+        assert acao.evaluate("el => getComputedStyle(el).backgroundColor") == "rgb(255, 255, 255)"
+        assert alerta.evaluate("el => getComputedStyle(el).color") == "rgb(131, 55, 30)"
+        assert selo.evaluate("el => getComputedStyle(el).color") == "rgb(36, 86, 62)"
     pagina.close()
 
 
@@ -96,7 +107,7 @@ if __name__ == "__main__":
                                    ("site-docs", "como-se-faz-um-mod/"), ("publicado", "")):
                     conferir(browser, RAIZ / pasta, url)
                 conferir_tabelas(browser)
-                conferir_selo_impresso(browser)
+                conferir_impressao(browser)
             finally:
                 browser.close()
             print(motor.name, "OK")
