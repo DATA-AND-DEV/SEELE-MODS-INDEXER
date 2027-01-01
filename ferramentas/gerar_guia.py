@@ -3,6 +3,7 @@
 Fonte: docs/guia-criacao-mods.md. Só aceita o subconjunto Markdown usado no guia;
 HTML cru é escapado. A saída integra o copytree de site/ do gerador do catálogo.
 """
+from itertools import count
 from pathlib import Path
 import html
 import hashlib
@@ -21,33 +22,48 @@ SOURCE = ROOT / 'docs/guia-criacao-mods.md'
 DEST = ROOT / 'site/guia'
 
 
+MARCAS = re.compile(
+    r'`(?P<codigo>[^`]+)`|\[(?P<rotulo>[^\]]+)\]\((?P<href>[^\s)]+)\)'
+    r'|\*\*(?P<strong>[^*]+)\*\*|\*(?!\s)(?P<em>[^*]+?)(?<!\s)\*'
+    r'|~~(?P<del>[^~]+)~~|<(?P<endereco>https?://[^<>\s]+)>'
+)
+
+
 def inline(text):
-    pattern = r'`([^`]+)`|\[([^\]]+)\]\(([^\s)]+)\)|\*\*([^*]+)\*\*'
     result, last = [], 0
-    for m in re.finditer(pattern, text):
+    for m in MARCAS.finditer(text):
         result.append(html.escape(text[last:m.start()]))
-        if m[1] is not None:
-            result.append('<code>' + html.escape(m[1]) + '</code>')
-        elif m[2] is not None:
-            href = m[3]
+        if m['codigo'] is not None:
+            result.append('<code>' + html.escape(m['codigo']) + '</code>')
+        elif m['href'] is not None:
+            href = m['href']
             if not (href.startswith(('https://', 'http://', '../', '#', 'exemplos/'))):
                 raise ValueError('Link não permitido: ' + href)
-            result.append('<a href="' + html.escape(href, quote=True) + '">' + html.escape(m[2]) + '</a>')
+            result.append('<a href="' + html.escape(href, quote=True) + '">' + inline(m['rotulo']) + '</a>')
+        elif m['endereco'] is not None:
+            # Preserve o endereço em texto, sem criar novos destinos.
+            result.append(html.escape(m['endereco']))
         else:
-            # O negrito leva o que a linha leva: código e link dentro dele
-            # saíam com as crases e os colchetes à vista.
-            result.append('<strong>' + inline(m[4]) + '</strong>')
+            tag = m.lastgroup  # strong, em ou del
+            result.append(f'<{tag}>' + inline(m[tag]) + f'</{tag}>')
         last = m.end()
     result.append(html.escape(text[last:]))
     return ''.join(result)
 
 
 def render(text):
-    lines, out, i = text.strip().splitlines(), [], 0
-    numero_tabela = 0
+    return _blocos(text.strip('\n').splitlines(), count(1))
+
+
+def _blocos(lines, tabelas, item=False):
+    out, i = [], 0
     while i < len(lines):
         line = lines[i]
         if not line.strip():
+            i += 1
+            continue
+        if re.fullmatch(r' *-{3,} *', line):
+            out.append('<hr>')
             i += 1
             continue
         if line.startswith('```'):
@@ -63,16 +79,17 @@ def render(text):
             continue
         if line.startswith('### '):
             out.append('<h3>' + inline(line[4:]) + '</h3>'); i += 1; continue
-        if line.startswith('|'):
+        if line.lstrip(' ').startswith('|'):
             rows = []
-            while i < len(lines) and lines[i].startswith('|'):
+            while i < len(lines) and lines[i].lstrip(' ').startswith('|'):
                 cells = [x.strip() for x in lines[i].strip().strip('|').split('|')]
                 if not all(re.fullmatch(r':?-+:?', c) for c in cells): rows.append(cells)
                 i += 1
-            head = '<thead><tr>' + ''.join('<th scope="col">'+inline(c)+'</th>' for c in rows[0]) + '</tr></thead>'
+            cabecalho = [inline(c) for c in rows[0]]
+            head = '<thead><tr>' + ''.join('<th scope="col">'+c+'</th>' for c in cabecalho) + '</tr></thead>'
             body = '<tbody>' + ''.join('<tr>' + ''.join('<td>'+inline(c)+'</td>' for c in row) + '</tr>' for row in rows[1:]) + '</tbody>'
-            numero_tabela += 1
-            colunas = ' / '.join(html.escape(c) for c in rows[0] if c)
+            numero_tabela = next(tabelas)
+            colunas = ' / '.join(re.sub(r'<[^>]+>', '', c) for c in cabecalho if c)
             nome = f'Tabela {numero_tabela}' + (f' · {colunas}' if colunas else '')
             out.append(f'<div class="tabela" tabindex="0" role="region" aria-label="{nome}">'
                        f'<table>{head}{body}</table></div>')
@@ -80,13 +97,25 @@ def render(text):
         if re.match(r'^(- |\d+\. )', line):
             ordered = bool(re.match(r'^\d+\.', line)); tag = 'ol' if ordered else 'ul'; items = []
             pat = r'^\d+\. ' if ordered else r'^- '
-            while i < len(lines) and re.match(pat, lines[i]):
-                items.append('<li>'+inline(re.sub(pat,'',lines[i]))+'</li>'); i += 1
-            out.append('<'+tag+'>'+''.join(items)+'</'+tag+'>'); continue
+            inicio = int(line.split('.')[0]) if ordered else 1
+            atributo = f' start="{inicio}"' if inicio != 1 else ''
+            while i < len(lines) and (marca := re.match(pat, lines[i])):
+                # Só retire o recuo do item. As quebras internas podem abrir
+                # outra lista, uma tabela ou um exemplo de código.
+                recuo = marca.end()
+                trecho = [lines[i][recuo:]]
+                i += 1
+                while i < len(lines) and (not lines[i].strip() or lines[i].startswith(' ' * recuo)):
+                    trecho.append(lines[i][recuo:])
+                    i += 1
+                items.append('<li>' + _blocos(trecho, tabelas, item=True) + '</li>')
+            out.append(f'<{tag}{atributo}>' + ''.join(items) + f'</{tag}>')
+            continue
         para = [line]; i += 1
-        while i < len(lines) and lines[i].strip() and not re.match(r'^(### |```|\||- |\d+\. )',lines[i]):
+        while i < len(lines) and lines[i].strip() and not re.match(r'^(### |```| *\||- |\d+\. | *-{3,} *$)', lines[i]):
             para.append(lines[i]); i += 1
-        out.append('<p>'+inline(' '.join(para))+'</p>')
+        conteudo = inline(' '.join(para))
+        out.append(conteudo if item and not out else '<p>' + conteudo + '</p>')
     return '\n'.join(out)
 
 

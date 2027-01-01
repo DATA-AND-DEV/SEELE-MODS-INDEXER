@@ -38,16 +38,7 @@
 <h2 id="decisao" tabindex="-1">Decisão</h2>
 <h2 id="a-forma-congelada-para-sempre" tabindex="-1">A forma, congelada para sempre</h2>
 <p>Mora em <code>crates/seele-proto/src/codigo.rs</code>, que é <strong>o único lugar</strong> que deriva, formata, lê e confere um código.</p>
-<ul><li><strong>Derivação:</strong> <code>SHA-256(chave pública Ed25519, 32 bytes crus)</code>. Os primeiros</li></ul>
-<p>  75 bits viram 15 símbolos de base32 Crockford.</p>
-<ul><li><strong>Verificador:</strong> um 16º símbolo, por Luhn mod 32. Ele pega toda troca de um</li></ul>
-<p>  símbolo e toda inversão de dois vizinhos, <strong>exceto a do par de valores 0 e   31</strong>, que é a fraqueza conhecida do Luhn mod N. Um teste afirma essa exceção.   É o verificador que deixa dizer «erro de digitação» sem consultar a rede.</p>
-<ul><li><strong>Exibição:</strong> <code>XXXX-XXXX-XXXX-XXXX</code>.</li><li><strong>Leitura:</strong> maiúsculas ou minúsculas, sem hífen nem espaço; O vale 0, e I e L</li></ul>
-<p>  valem 1; U é recusado; exatamente 16 símbolos.</p>
-<ul><li><strong>As marcas do quarto:</strong> <code>p</code> mais os 15 símbolos de dado, e <code>p…e</code> para a escuta</li></ul>
-<p>  e <code>p…s</code> para o socket do servidor. O <code>p</code> separa as marcas da sala das marcas   <code>fp16</code> dos servidores, porque não é hexadecimal. A caixa das letras também é   formato: o ponto compara a marca byte a byte.</p>
-<ul><li><strong>Os vetores</strong> em <code>vetores-de-codigo.json</code>, conferidos por</li></ul>
-<p>  <code>crates/seele-proto/tests/vetores_de_codigo.rs</code> contra uma implementação de   referência independente, <strong>são o contrato</strong>.</p>
+<ul><li><strong>Derivação:</strong> <code>SHA-256(chave pública Ed25519, 32 bytes crus)</code>. Os primeiros 75 bits viram 15 símbolos de base32 Crockford.</li><li><strong>Verificador:</strong> um 16º símbolo, por Luhn mod 32. Ele pega toda troca de um símbolo e toda inversão de dois vizinhos, <strong>exceto a do par de valores 0 e 31</strong>, que é a fraqueza conhecida do Luhn mod N. Um teste afirma essa exceção. É o verificador que deixa dizer «erro de digitação» sem consultar a rede.</li><li><strong>Exibição:</strong> <code>XXXX-XXXX-XXXX-XXXX</code>.</li><li><strong>Leitura:</strong> maiúsculas ou minúsculas, sem hífen nem espaço; O vale 0, e I e L valem 1; U é recusado; exatamente 16 símbolos.</li><li><strong>As marcas do quarto:</strong> <code>p</code> mais os 15 símbolos de dado, e <code>p…e</code> para a escuta e <code>p…s</code> para o socket do servidor. O <code>p</code> separa as marcas da sala das marcas <code>fp16</code> dos servidores, porque não é hexadecimal. A caixa das letras também é formato: o ponto compara a marca byte a byte.</li><li><strong>Os vetores</strong> em <code>vetores-de-codigo.json</code>, conferidos por <code>crates/seele-proto/tests/vetores_de_codigo.rs</code> contra uma implementação de referência independente, <strong>são o contrato</strong>.</li></ul>
 <h2 id="onde-o-codigo-e-conferido" tabindex="-1">Onde o código é conferido</h2>
 <p><strong>Dentro do TLS, antes do <code>Hello</code>.</strong> O <code>ConfereCodigo</code> lê a chave do certificado da sala, exige que seja Ed25519, confere o código e delega ao <code>ring</code> a prova de posse (o CertificateVerify). Uma chave que não bate vira <code>ConnectError::CodigoNaoBate</code>, e nada foi enviado. O <code>PinStore</code> por <code>host:porta</code> não é usado para código.</p>
 <p>O SNI é a constante <code>seele-sala</code>, e <strong>nunca o código</strong>: o SNI viaja legível no Initial do QUIC, e contaria para quem se está ligando.</p>
@@ -55,25 +46,13 @@
 <p>A sala apresenta um certificado Ed25519 feito da semente da <code>identity.key</code> (<code>seele_server::tls::Identity::da_semente</code>). O nome, o número de série, a validade e o SAN são fixos, e a assinatura é determinística, então o DER sai igual em toda abertura.</p>
 <p><strong>O DER é formato congelado.</strong> O dono entra na própria sala por <code>127.0.0.1:8385</code>, e o pino do TOFU é por endereço. Um DER que mudasse entre versões daria «A CHAVE MUDOU» na própria sala. O vetor da semente de zeros está em <code>crates/seele-server/tests/identidade_da_sala.rs</code>, e foi conferido fora do Rust: a chave do certificado é a da semente, e a autoassinatura confere.</p>
 <h2 id="forca" tabindex="-1">Força</h2>
-<ul><li>Achar uma chave com o mesmo código custa cerca de 2^75 gerações de chave.</li></ul>
-<p>  Contra qualquer um de N códigos no ar, custa 2^75/N.</p>
-<ul><li><strong>Depois da primeira ligação completa, a chave inteira fica pinada</strong> sob</li></ul>
-<p>  <code>@CÓDIGO</code>, no arquivo de pins. Daí em diante a conferência usa 256 bits, e uma   chave diferente com o mesmo código dá «ALGUÉM TENTOU SE PASSAR POR …».</p>
+<ul><li>Achar uma chave com o mesmo código custa cerca de 2^75 gerações de chave. Contra qualquer um de N códigos no ar, custa 2^75/N.</li><li><strong>Depois da primeira ligação completa, a chave inteira fica pinada</strong> sob <code>@CÓDIGO</code>, no arquivo de pins. Daí em diante a conferência usa 256 bits, e uma chave diferente com o mesmo código dá «ALGUÉM TENTOU SE PASSAR POR …».</li></ul>
 <h2 id="o-que-a-pessoa-expoe" tabindex="-1">O que a pessoa expõe</h2>
-<ul><li>Quem tem o código vê, sem ligar, **se a pessoa está com o SEELE aberto e qual</li></ul>
-<p>  é o IP público dela**. As dicas de rede local também vão. É a natureza de ser   encontrável, e a alavanca é «não receber ligações», que desliga a sala.</p>
-<ul><li>O ponto de encontro aprende quem está online, em qual IP, e quem procura quem.</li></ul>
-<p>  Isso vai para a página de privacidade (LGPD), que é do dono.</p>
+<ul><li>Quem tem o código vê, sem ligar, <strong>se a pessoa está com o SEELE aberto e qual é o IP público dela</strong>. As dicas de rede local também vão. É a natureza de ser encontrável, e a alavanca é «não receber ligações», que desliga a sala.</li><li>O ponto de encontro aprende quem está online, em qual IP, e quem procura quem. Isso vai para a página de privacidade (LGPD), que é do dono.</li></ul>
 <h2 id="alternativas" tabindex="-1">Alternativas</h2>
-<ol><li><strong>Um número curto, distribuído por um servidor central.</strong> Recusada: o SEELE</li></ol>
-<p>   não tem servidor central de contas, e um registro de números seria um.</p>
-<ol><li><strong>A impressão da chave inteira, em hexadecimal (64 símbolos).</strong> Recusada:</li></ol>
-<p>   não se dita, e não tem verificador.</p>
-<ol><li><strong>Menos bits, para um código mais curto.</strong> Não foi medido. Os 75 bits são o</li></ol>
-<p>   que cabe em 15 símbolos de base32 mais um verificador, em quatro grupos de    quatro. Quem tenta se passar por alguém depois da primeira ligação esbarra    no pino de 256 bits, e não nos 75.</p>
+<ol><li><strong>Um número curto, distribuído por um servidor central.</strong> Recusada: o SEELE não tem servidor central de contas, e um registro de números seria um.</li><li><strong>A impressão da chave inteira, em hexadecimal (64 símbolos).</strong> Recusada: não se dita, e não tem verificador.</li><li><strong>Menos bits, para um código mais curto.</strong> Não foi medido. Os 75 bits são o que cabe em 15 símbolos de base32 mais um verificador, em quatro grupos de quatro. Quem tenta se passar por alguém depois da primeira ligação esbarra no pino de 256 bits, e não nos 75.</li></ol>
 <h2 id="consequencias" tabindex="-1">Consequências</h2>
-<ul><li>Trocar ou revogar o código exige identidade nova, e fica fora da 1.0.</li><li>O código é da máquina (ADR 0061), então é o mesmo em toda versão aberta.</li><li>No celular, a 0.16 não liga pelo código: o navegador não abre UDP e perde o</li></ul>
-<p>  quarto (ADR 0057).</p>
+<ul><li>Trocar ou revogar o código exige identidade nova, e fica fora da 1.0.</li><li>O código é da máquina (ADR 0061), então é o mesmo em toda versão aberta.</li><li>No celular, a 0.16 não liga pelo código: o navegador não abre UDP e perde o quarto (ADR 0057).</li></ul>
 <h2 id="custo-de-reverter" tabindex="-1">Custo de reverter</h2>
 <p><strong>Não reverte.</strong> Mudar a derivação, o verificador, o alfabeto, as marcas ou o DER da sala invalida todo código já distribuído, ou faz todo dono ler «A CHAVE MUDOU» na própria sala. Por isso a forma nasce congelada e com vetores.</p>
 </article>

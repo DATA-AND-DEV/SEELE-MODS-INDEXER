@@ -36,7 +36,7 @@
 <p>Hoje o <code>install.sh</code> já contorna isso na unha, na linha 150:</p>
 <div class="codigo"><div class="codigo-topo"><span>sh</span><button type="button" class="copiar botao">Copiar código</button></div><pre tabindex="0"><code>xattr -d com.apple.quarantine &quot;$BIN/seeled&quot; 2&gt;/dev/null || true</code></pre></div>
 <p>Um contorno que funciona e que a pessoa tem de confiar que é inofensivo, num script que ela acabou de baixar da rede. Com a fórmula, ele deixa de ser necessário em vez de ser automatizado.</p>
-<p><strong>Não resolve o alerta do aplicativo gráfico.</strong> Um <code>cask</code> aplica quarentena por padrão, então o <code>.app</code> continuaria abrindo com aviso. Ali o conserto é <strong>notarização</strong> — Apple Developer Program, US$ 99/ano — e ela conserta *todos* os caminhos de instalação de uma vez, inclusive o download direto. Publicar um cask sem notarizar seria trocar um contorno por outro, com mais peças para manter.</p>
+<p><strong>Não resolve o alerta do aplicativo gráfico.</strong> Um <code>cask</code> aplica quarentena por padrão, então o <code>.app</code> continuaria abrindo com aviso. Ali o conserto é <strong>notarização</strong> — Apple Developer Program, US$ 99/ano — e ela conserta <em>todos</em> os caminhos de instalação de uma vez, inclusive o download direto. Publicar um cask sem notarizar seria trocar um contorno por outro, com mais peças para manter.</p>
 <p><strong>Não substitui o <code>install.sh</code> no Linux nem no Windows.</strong> O Homebrew existe nos dois primeiros, e no Linux ele não traz vantagem de assinatura nenhuma — lá o problema que o <code>xattr</code> resolve não existe.</p>
 <h2 id="onde-a-formula-mora" tabindex="-1">Onde a fórmula mora</h2>
 <p>Num <strong>tap</strong>, que é um repositório <code>homebrew-seele</code> da mesma organização:</p>
@@ -57,12 +57,7 @@ empacotar/homebrew.sh  0.7.0 &gt; seeled.rb</code></pre></div>
 <p>O <code>test do</code> da fórmula roda <code>seeled --versao</code> e compara com a versão que a fórmula declara. É o que a instalação promete: <strong>este</strong> binário, e não outro — um pacote da arquitetura errada não chega a executar, e um montado do commit errado responde um número que não bate.</p>
 <p>Isso só passou a ser possível quando a pendência 30 fechou. Antes, o <code>seeled</code> não tinha <code>--versao</code> e o teste se contentava com <code>--ajuda</code>, que prova que o binário roda e não prova qual build é.</p>
 <h2 id="o-que-conferir-antes-do-primeiro-tap" tabindex="-1">O que conferir antes do primeiro tap</h2>
-<ul><li><code>brew install --build-from-source</code> <strong>não</strong> vai funcionar: a fórmula instala um</li></ul>
-<p>  binário pronto, e compilar o <code>seeled</code> da fonte arrasta <code>libopus</code> e o resto. Se   alguém quiser build da fonte, é <code>cargo build --release --bin seeled</code>, que o   próprio <code>install.sh</code> sugere quando a plataforma não tem pacote;</p>
-<ul><li><code>brew audit --strict</code> reclama de <code>license :cannot_represent</code>. É verdade e é</li></ul>
-<p>  proposital: a licença do projeto ainda não foi definida (ver o README), e   declarar uma que não foi decidida seria pior que declarar que não se sabe;</p>
-<ul><li>o tap precisa do diretório <code>Formula/</code>. Um <code>.rb</code> na raiz funciona em versões</li></ul>
-<p>  antigas do Homebrew e não é mais o caminho documentado.</p>
+<ul><li><code>brew install --build-from-source</code> <strong>não</strong> vai funcionar: a fórmula instala um binário pronto, e compilar o <code>seeled</code> da fonte arrasta <code>libopus</code> e o resto. Se alguém quiser build da fonte, é <code>cargo build --release --bin seeled</code>, que o próprio <code>install.sh</code> sugere quando a plataforma não tem pacote;</li><li><code>brew audit --strict</code> reclama de <code>license :cannot_represent</code>. É verdade e é proposital: a licença do projeto ainda não foi definida (ver o README), e declarar uma que não foi decidida seria pior que declarar que não se sabe;</li><li>o tap precisa do diretório <code>Formula/</code>. Um <code>.rb</code> na raiz funciona em versões antigas do Homebrew e não é mais o caminho documentado.</li></ul>
 </article>
 <aside class="painel relacionados">
   <div class="ferramentas" role="search">
