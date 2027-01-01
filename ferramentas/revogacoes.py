@@ -36,12 +36,43 @@ _DESDE_MINIMO = 1577836800
 _DESDE_MAXIMO = 4102444800
 
 # O Python não converte texto decimal com mais dígitos do que isto.
-_DIGITOS_DEMAIS = re.compile(r"\d(?:_?\d){4300,}")
+_DIGITOS_DEMAIS = re.compile(r"[0-9](?:_?[0-9]){4300,}")
+
+# Um dia de folga para o relógio e o fuso de quem escreve. Não há agendamento: a
+# linha sai na hora, e a página mostraria uma data que ainda não chegou.
+_FOLGA_DO_DESDE = 86400
+
+# A versão do SEELE como as releases a escrevem, sem o `v` da tag: `2.0.9`, e
+# `0.10.5-1` quando o mesmo número foi refeito.
+_VERSAO_DO_PRODUTO = re.compile(
+    r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[1-9][0-9]*)?"
+)
 
 
 def carregar_listas(raiz: Path) -> dict:
     """As listas fechadas de `motivo` e `nota`, da fonte única."""
     return json.loads((raiz / "listas.json").read_text(encoding="utf-8"))
+
+
+def ler_arquivo(caminho: Path) -> str:
+    """O texto do `revogacoes.toml`, que tem de estar em UTF-8 e sem marca no início.
+
+    Um editor do Windows pode salvá-lo em ANSI ou UTF-16. Em UTF-16 sem acento, os
+    bytes ainda são UTF-8 válido, com um caractere nulo entre as letras."""
+    cru = caminho.read_bytes()
+    conserto = "salve o arquivo em UTF-8, sem BOM"
+    if cru.startswith((b"\xff\xfe", b"\xfe\xff")) or b"\0" in cru:
+        raise Recusado("codificacao-invalida", f"{caminho.name}: parece UTF-16; {conserto}")
+    if cru.startswith(b"\xef\xbb\xbf"):
+        raise Recusado("codificacao-invalida", f"{caminho.name}: começa com BOM; {conserto}")
+    try:
+        texto = cru.decode("utf-8")
+    except UnicodeDecodeError as erro:
+        linha = cru.count(b"\n", 0, erro.start) + 1
+        raise Recusado(
+            "codificacao-invalida", f"{caminho.name}, linha {linha}: não está em UTF-8; {conserto}"
+        ) from erro
+    return texto.replace("\r\n", "\n").replace("\r", "\n")
 
 
 def _mostrar(valor: object) -> str:
@@ -64,6 +95,33 @@ def _onde(tabela: str, numero: int, *partes: object) -> str:
     return f"[[{tabela}]] nº {numero}, {alvo}"
 
 
+def _linha_do_numero_gigante(texto: str) -> int | None:
+    """A linha do número que o Python recusou, ou nada, se não houver certeza.
+
+    Um comentário ou um texto também podem ter dígitos demais. Por isso cada trecho é
+    lido sozinho, com os outros encurtados: o que ainda derruba a leitura é número."""
+
+    def derruba(so_este: int | None) -> bool:
+        lido = _DIGITOS_DEMAIS.sub(
+            lambda a: a.group() if a.start() == so_este else "1", texto
+        )
+        try:
+            tomllib.loads(lido)
+        except tomllib.TOMLDecodeError:
+            return False
+        except ValueError:
+            return True
+        return False
+
+    if derruba(None):
+        # Com todos encurtados, ainda cai: o culpado não está entre eles.
+        return None
+    for achado in _DIGITOS_DEMAIS.finditer(texto):
+        if derruba(achado.start()):
+            return texto.count("\n", 0, achado.start()) + 1
+    return None
+
+
 def _ler_toml(texto: str) -> dict:
     try:
         return tomllib.loads(texto)
@@ -71,11 +129,9 @@ def _ler_toml(texto: str) -> dict:
         raise Recusado("toml-malformado", str(erro)) from erro
     except ValueError as erro:
         # O `tomllib` deixa passar o erro do `int`, que não diz a linha.
-        achado = _DIGITOS_DEMAIS.search(texto)
-        linha = f"linha {texto.count(chr(10), 0, achado.start()) + 1}: " if achado else ""
-        raise Recusado(
-            "numero-grande-demais", f"{linha}número com mais de 4300 dígitos"
-        ) from erro
+        linha = _linha_do_numero_gigante(texto)
+        onde = f"linha {linha}: " if linha else ""
+        raise Recusado("numero-grande-demais", f"{onde}número com mais de 4300 dígitos") from erro
 
 
 def _exigir(bruta: dict, campos: tuple[str, ...], onde: str) -> None:
@@ -113,12 +169,28 @@ def _exigir_versoes(bruta: dict, onde: str) -> None:
             raise Recusado("texto-invalido", f"{onde}: {campo} = {_mostrar(valor)}")
 
 
+def _exigir_versoes_do_produto(bruta: dict, onde: str) -> None:
+    """`v2.0.7` ou `2,0,7` não são a versão que o app diz ter: não retirariam nada.
+
+    Se a versão existe, não dá para saber aqui: este repositório não tem a lista."""
+    for campo in ("versao", "corrigido_em"):
+        if campo in bruta and not _VERSAO_DO_PRODUTO.fullmatch(bruta[campo]):
+            raise Recusado(
+                "versao-invalida",
+                f"{onde}: {campo} = {_mostrar(bruta[campo])} não é uma versão do SEELE, como 2.0.9",
+            )
+
+
+def _recusar_conserto(onde: str, versao: str, motivo: str) -> None:
+    raise Recusado("conserto-invalido", f"{onde}: corrigido_em = {_mostrar(versao)} {motivo}")
+
+
 def _exigir_nome(nome: object, onde: str) -> None:
     if not (isinstance(nome, str) and _NOME.fullmatch(nome)):
         raise Recusado("nome-invalido", f"{onde}: {_mostrar(nome)}")
 
 
-def _entrada(bruta: dict, listas: dict, onde: str) -> dict:
+def _entrada(bruta: dict, listas: dict, onde: str, gerado_em: int) -> dict:
     motivo = bruta.get("motivo", "")
     if motivo not in listas["motivos"]:
         # Um motivo livre é uma frase, e o núcleo nunca formata mensagem
@@ -133,6 +205,11 @@ def _entrada(bruta: dict, listas: dict, onde: str) -> dict:
             f"{onde}: desde = {_mostrar(desde)} não é uma data em segundos, "
             "de 01/01/2020 a 01/01/2100",
         )
+    if desde > gerado_em + _FOLGA_DO_DESDE:
+        raise Recusado(
+            "desde-no-futuro",
+            f"{onde}: desde = {desde} é mais de um dia depois da geração, {gerado_em}",
+        )
     return {
         "motivo": motivo,
         "desde": desde,
@@ -142,7 +219,7 @@ def _entrada(bruta: dict, listas: dict, onde: str) -> dict:
     }
 
 
-def _perigoso(bruta: dict, listas: dict, numero: int) -> dict:
+def _perigoso(bruta: dict, listas: dict, numero: int, gerado_em: int) -> dict:
     """Um MOD que o app não liga, **venha ele de onde vier**.
 
     Diferente da revogação, que retira uma versão do catálogo e só alcança
@@ -163,16 +240,16 @@ def _perigoso(bruta: dict, listas: dict, numero: int) -> dict:
     if "id" in bruta:
         _exigir_nome(nome, onde)
     _exigir(bruta, ("desde",), onde)
-    lida = _entrada(bruta, listas, onde)
+    lida = _entrada(bruta, listas, onde, gerado_em)
     return {"hash": resumo, "id": nome, "motivo": lida["motivo"], "desde": lida["desde"]}
 
 
-def _perigosos(brutos: list, listas: dict) -> list:
+def _perigosos(brutos: list, listas: dict, gerado_em: int) -> list:
     """Os avisos, sem repetição e em ordem fixa.
 
     Os dos bytes antes dos do nome: o app mostra o motivo da primeira linha que
     serve, e o dos bytes é o mais exato."""
-    lidos = [_perigoso(bruta, listas, n) for n, bruta in enumerate(brutos, 1)]
+    lidos = [_perigoso(bruta, listas, n, gerado_em) for n, bruta in enumerate(brutos, 1)]
     alvos = set()
     for lido in lidos:
         alvo = lido["hash"] or lido["id"]
@@ -203,6 +280,16 @@ def conferir_os_do_catalogo(revogacoes: dict, catalogo: dict) -> None:
                 + ": não é uma versão publicada no catálogo",
             )
     retiradas = {(m["id"], m["versao"]) for m in revogacoes["mods"]}
+    for numero, mod in enumerate(revogacoes["mods"], 1):
+        # A página escreve «Consertado na versão X»: X tem de existir e servir.
+        conserto = mod["corrigido_em"]
+        if conserto is None:
+            continue
+        onde = _onde("mods", numero, mod["id"], mod["versao"])
+        if (mod["id"], conserto) not in publicadas:
+            _recusar_conserto(onde, conserto, "não é uma versão deste MOD no catálogo")
+        if (mod["id"], conserto) in retiradas:
+            _recusar_conserto(onde, conserto, "também está revogada")
     for perigoso in revogacoes["perigosos"]:
         for publicado in catalogo["mods"]:
             for versao in publicado["versoes"]:
@@ -239,7 +326,8 @@ def montar(texto_toml: str, listas: dict, gerado_em: int) -> dict:
         _exigir_versoes(bruta, onde)
         if any((m["id"], m["versao"]) == (bruta["id"], bruta["versao"]) for m in mods):
             raise Recusado("revogacao-repetida", onde)
-        mods.append({"id": bruta["id"], "versao": bruta["versao"], **_entrada(bruta, listas, onde)})
+        lida = _entrada(bruta, listas, onde, gerado_em)
+        mods.append({"id": bruta["id"], "versao": bruta["versao"], **lida})
 
     produto = []
     for numero, bruta in enumerate(cru.get("versoes_do_produto", []), 1):
@@ -247,9 +335,16 @@ def montar(texto_toml: str, listas: dict, gerado_em: int) -> dict:
         _recusar_desconhecidos(bruta, "versoes_do_produto", onde)
         _exigir(bruta, ("versao", "desde"), onde)
         _exigir_versoes(bruta, onde)
+        _exigir_versoes_do_produto(bruta, onde)
         if any(p["versao"] == bruta["versao"] for p in produto):
             raise Recusado("revogacao-repetida", onde)
-        produto.append({"versao": bruta["versao"], **_entrada(bruta, listas, onde)})
+        produto.append({"versao": bruta["versao"], **_entrada(bruta, listas, onde, gerado_em)})
+    # Só depois de ler todas: a versão do conserto pode estar retirada mais abaixo.
+    retiradas = {p["versao"] for p in produto}
+    for numero, lida in enumerate(produto, 1):
+        if lida["corrigido_em"] in retiradas:
+            onde = _onde("versoes_do_produto", numero, lida["versao"])
+            _recusar_conserto(onde, lida["corrigido_em"], "também está revogada")
 
     return {
         "esquema": ESQUEMA,
@@ -258,5 +353,5 @@ def montar(texto_toml: str, listas: dict, gerado_em: int) -> dict:
         "versoes_do_produto": produto,
         # Só acréscimo: um app anterior ao SEELE 2.1.0 ignora este campo e
         # continua lendo as duas listas de cima.
-        "perigosos": _perigosos(cru.get("perigosos", []), listas),
+        "perigosos": _perigosos(cru.get("perigosos", []), listas, gerado_em),
     }

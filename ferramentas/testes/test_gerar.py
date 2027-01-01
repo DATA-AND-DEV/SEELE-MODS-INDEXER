@@ -226,9 +226,11 @@ desde = {}
     [
         ("v2.1.0", "1757100000", "revogacao-fora-do-catalogo"),
         ("2.1.0", "20261231", "desde-invalido"),
+        ("2.1.0", "2026123122", "desde-no-futuro"),
+        ("2.1.0", '1757100000\ncorrigido_em = "2.1.1"', "conserto-invalido"),
         ("2.1.0", "9" * 4301, "numero-grande-demais"),
     ],
-    ids=["versao-nao-publicada", "data-como-numero", "numero-gigante"],
+    ids=["versao-nao-publicada", "data-como-numero", "data-com-hora", "conserto", "numero-gigante"],
 )
 def test_uma_revogacao_errada_para_antes_de_assinar(mundo, monkeypatch, versao, desde, codigo):
     raiz, secreta, _ = mundo
@@ -241,6 +243,16 @@ def test_uma_revogacao_errada_para_antes_de_assinar(mundo, monkeypatch, versao, 
         gerar(raiz, secreta, agora=1757100000)
     assert erro.value.codigo == codigo
     assert assinados == [] and not (raiz / "publicado").exists()
+
+
+def test_revogacoes_em_ansi_param_antes_de_assinar(mundo):
+    raiz, secreta, _ = mundo
+    texto = "# não é UTF-8\n" + REVOGADO.format("2.1.0", 1757100000)
+    (raiz / "revogacoes.toml").write_bytes(texto.encode("cp1252"))
+    with pytest.raises(Recusado) as erro:
+        gerar(raiz, secreta, agora=1757100000)
+    assert erro.value.codigo == "codificacao-invalida"
+    assert not (raiz / "publicado").exists()
 
 
 def test_revogar_a_versao_publicada_passa(mundo):
