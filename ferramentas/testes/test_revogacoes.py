@@ -208,6 +208,40 @@ def test_um_perigoso_torto_e_recusado(trecho, codigo):
     assert erro.value.codigo == codigo
 
 
+PRODUTO_2_1 = """
+[[versoes_do_produto]]
+versao = "2.1.0"
+motivo = "credencial-vazada"
+desde = 1757050000
+corrigido_em = "2.1.1"
+"""
+
+
+# O app lê estes campos como texto: um número assinado derruba a lista inteira.
+@pytest.mark.parametrize(
+    ("trecho", "codigo"),
+    [
+        (PELO_NOME + "hash = false\n", "resumo-invalido"),
+        (PELO_NOME + "hash = 0\n", "resumo-invalido"),
+        (PELO_NOME + "hash = []\n", "resumo-invalido"),
+        # Um `hash` vazio calado viraria um aviso sobre o MOD inteiro.
+        (PELO_NOME + 'hash = ""\n', "resumo-invalido"),
+        (PELOS_BYTES.replace('"alguem/ruim"', "0"), "nome-invalido"),
+        (PELOS_BYTES.replace('"alguem/ruim"', '""'), "nome-invalido"),
+        (UM_MOD.replace('versao = "1.2.0"', "versao = 1.2"), "texto-invalido"),
+        (UM_MOD.replace('id = "alguem/ruim"', "id = 5"), "texto-invalido"),
+        (UM_MOD.replace('"1.2.1"', "1.3"), "texto-invalido"),
+        (UM_MOD.replace('"1.2.1"', "false"), "texto-invalido"),
+        (PRODUTO_2_1.replace('"2.1.0"', "2.1"), "texto-invalido"),
+        (PRODUTO_2_1.replace('"2.1.1"', "2.2"), "texto-invalido"),
+    ],
+)
+def test_o_que_o_app_le_como_texto_sai_como_texto(trecho, codigo):
+    with pytest.raises(Recusado) as erro:
+        montar(trecho, LISTAS, 1798100000)
+    assert erro.value.codigo == codigo
+
+
 def test_a_ordem_de_quem_escreve_nao_muda_o_que_se_assina():
     # E o aviso dos bytes vem antes do aviso do nome: o app mostra o motivo da
     # primeira linha que serve, e o dos bytes é o mais exato.

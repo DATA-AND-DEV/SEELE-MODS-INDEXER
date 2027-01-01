@@ -43,6 +43,14 @@ def _exigir(bruta: dict, campos: tuple[str, ...], onde: str) -> None:
         raise Recusado("revogacao-incompleta", f"{onde}: falta " + ", ".join(faltando))
 
 
+def _exigir_texto(bruta: dict, campos: tuple[str, ...], onde: str) -> None:
+    """O app lê estes campos como texto, e um `versao = 1.2` sem aspas sairia
+    como número: ele recusaria a lista inteira, já assinada."""
+    for campo in campos:
+        if campo in bruta and not isinstance(bruta[campo], str):
+            raise Recusado("texto-invalido", f"{onde}: {campo} = {bruta[campo]!r}")
+
+
 def _entrada(bruta: dict, listas: dict, onde: str) -> dict:
     motivo = bruta.get("motivo", "")
     if motivo not in listas["motivos"]:
@@ -75,12 +83,12 @@ def _perigoso(bruta: dict, listas: dict) -> dict:
         # Um `hsah` ignorado deixaria só o nome, e o aviso daqueles bytes viraria
         # um aviso sobre o MOD inteiro.
         raise Recusado("campo-desconhecido", f"{onde}: " + ", ".join(estranhos))
-    if not resumo and not nome:
+    if "hash" not in bruta and "id" not in bruta:
         # Uma linha sem alvo não avisa de nada, e quem a escreveu acha que sim.
         raise Recusado("perigoso-sem-alvo", f"{onde}: falta hash ou id")
-    if resumo and not (isinstance(resumo, str) and _RESUMO.fullmatch(resumo)):
+    if "hash" in bruta and not (isinstance(resumo, str) and _RESUMO.fullmatch(resumo)):
         raise Recusado("resumo-invalido", f"{onde}: {resumo!r}")
-    if nome and not (isinstance(nome, str) and _NOME.fullmatch(nome)):
+    if "id" in bruta and not (isinstance(nome, str) and _NOME.fullmatch(nome)):
         raise Recusado("nome-invalido", f"{onde}: {nome!r}")
     _exigir(bruta, ("desde",), onde)
     if type(bruta["desde"]) is not int or bruta["desde"] < 0:
@@ -148,6 +156,7 @@ def montar(texto_toml: str, listas: dict, gerado_em: int) -> dict:
     for bruta in cru.get("mods", []):
         onde = f'{bruta.get("id")} {bruta.get("versao")}'
         _exigir(bruta, ("id", "versao", "desde"), onde)
+        _exigir_texto(bruta, ("id", "versao", "corrigido_em"), onde)
         mods.append(
             {"id": bruta.get("id", ""), "versao": bruta.get("versao", ""), **_entrada(bruta, listas, onde)}
         )
@@ -156,6 +165,7 @@ def montar(texto_toml: str, listas: dict, gerado_em: int) -> dict:
     for bruta in cru.get("versoes_do_produto", []):
         onde = f'produto {bruta.get("versao")}'
         _exigir(bruta, ("versao", "desde"), onde)
+        _exigir_texto(bruta, ("versao", "corrigido_em"), onde)
         produto.append({"versao": bruta.get("versao", ""), **_entrada(bruta, listas, onde)})
 
     return {
