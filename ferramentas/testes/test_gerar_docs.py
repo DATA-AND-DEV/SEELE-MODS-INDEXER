@@ -190,3 +190,27 @@ def test_tabela_recuada_fora_de_lista():
     corpo = gerar_docs.gerar_guia.render('Antes\n  | a | b |\n  |---|---|\n  | 1 | 2 |')
     assert '<p>Antes</p>' in corpo
     assert '<td>1</td><td>2</td>' in corpo
+
+
+def test_comentarios_do_shell_ficam_no_exemplo_e_na_busca():
+    exemplo = '# usar o seu\n## Opções\n> arquivo\n# Linux com ufw\nsudo ufw status'
+    fonte = f'# Título\n\n```sh\n{exemplo}\n```\n\n## Próximos passos'
+    corpo = gerar_docs.gerar_guia.render(gerar_docs.preparar(fonte, 'docs/x.md', {}))
+    assert f'<code>{exemplo.replace(">", "&gt;")}</code>' in corpo
+    assert 'Título' not in corpo and corpo.endswith('<h3>Próximos passos</h3>')
+    assert exemplo.replace('\n', ' ') in gerar_docs.entrada_busca('x', '', '', corpo)['texto']
+
+
+@pytest.mark.parametrize('numero, frase', [('443', 'A página chama'), ('0031', 'O 0031 continua')])
+def test_numero_no_meio_do_paragrafo_nao_abre_lista(numero, frase):
+    fonte = f'Antes do\n{numero}. {frase}\naqui.'
+    corpo = gerar_docs.gerar_guia.render(gerar_docs.preparar(fonte, 'docs/x.md', {}))
+    assert corpo == f'<p>Antes do {numero}. {frase} aqui.</p>'
+    assert gerar_docs.entrada_busca('x', '', '', corpo)['texto'] == fonte.replace('\n', ' ')
+
+
+def test_lista_numerada_pode_interromper_com_um_ou_comecar_em_outro_numero_apos_linha_vazia():
+    fonte = 'Passos\n1. Um\n2. Dois\n\nRetome\n\n3. Três\n4. Quatro'
+    assert gerar_docs.gerar_guia.render(fonte) == (
+        '<p>Passos</p>\n<ol><li>Um</li><li>Dois</li></ol>\n'
+        '<p>Retome</p>\n<ol start="3"><li>Três</li><li>Quatro</li></ol>')

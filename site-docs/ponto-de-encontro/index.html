@@ -53,8 +53,11 @@
 <p><strong>O link fica com o seu endereço público dentro.</strong> O bilhete (<code>enc=</code>) carrega o endereço do ponto de encontro e o endereço público da sua escuta de avisos — quem tem o link aprende o seu endereço sem precisar conectar. Quem conecta aprenderia de qualquer forma; um link é para dar a quem se convida.</p>
 <h2 id="como-nao-usar-o-nosso" tabindex="-1">Como não usar o nosso</h2>
 <p>Uma variável de ambiente, na máquina que <strong>hospeda</strong>. O degrau 4 é do <strong>HOSPEDAR AQUI</strong> do app, e não do <code>seeled</code>: abra o SEELE com a variável no ambiente e aperte <strong>HOSPEDAR AQUI</strong>.</p>
-<div class="codigo"><div class="codigo-topo"><span>sh</span><button type="button" class="copiar botao">Copiar código</button></div><pre tabindex="0"><code>SEELE_ENCONTRO=encontro.suacasa.exemplo:8384 ./target/release/seele-app
+<div class="codigo"><div class="codigo-topo"><span>sh</span><button type="button" class="copiar botao">Copiar código</button></div><pre tabindex="0"><code># usar o seu
+SEELE_ENCONTRO=encontro.suacasa.exemplo:8384 ./target/release/seele-app
 
+# não usar nenhum: o degrau 4 deixa de existir, e nenhum pacote sai daqui
+# para ponto de encontro nenhum
 SEELE_ENCONTRO=nao ./target/release/seele-app</code></pre></div>
 <p>O app só vê a variável se nascer com ela: aberto pelo Finder, pelo Dock ou pelo menu Iniciar, ele herda o ambiente do sistema, e não o do seu terminal. Com o app instalado, rode do terminal o executável do app, de dentro da instalação (no macOS, em <code>SEELE.app/Contents/MacOS/</code>, ao lado do <code>seeled</code>).</p>
 <p>Quem entra não configura nada: o endereço do ponto de encontro viaja no próprio <code>seele://</code>, dentro do <code>enc=</code>. É isso que faz o serviço ser trocável de verdade — apontar para o seu não exige versão nova de nada, nem que a outra pessoa saiba que ele mudou.</p>
@@ -72,9 +75,7 @@ SEELE_ENCONTRO=nao ./target/release/seele-app</code></pre></div>
 <p>O navegador não fala UDP. Para ele chamar um anfitrião atrás de NAT, o ponto atende um <code>POST /sinal/1</code> em HTTP:</p>
 <div class="codigo"><div class="codigo-topo"><span>texto</span><button type="button" class="copiar botao">Copiar código</button></div><pre tabindex="0"><code>--sinal 127.0.0.1:8385     o HTTP do navegador, só no loopback
 --origem https://seele.sh   quem pode ler a resposta (repetível; este é o padrão)</code></pre></div>
-<p>O ponto <strong>não fala TLS</strong>, de propósito: ele continua Rust puro, sem certificado e sem ACME dentro dele. Quem termina o HTTPS é um proxy reverso na mesma máquina, no <strong>mesmo nome</strong> do ponto e na porta</p>
-<ol start="443"><li>A página chama <code>https://&lt;nome do ponto&gt;/sinal/1</code>, então um ponto escrito como IP no convite não</li></ol>
-<p>tem sinal, só o STUN. Se a máquina já tem um servidor em 443, o bloco vai nele (dois não sobem na mesma porta). Com o Caddy, que emite e renova o certificado sozinho, e o 404 dito para todo caminho que não é o sinal:</p>
+<p>O ponto <strong>não fala TLS</strong>, de propósito: ele continua Rust puro, sem certificado e sem ACME dentro dele. Quem termina o HTTPS é um proxy reverso na mesma máquina, no <strong>mesmo nome</strong> do ponto e na porta 443. A página chama <code>https://&lt;nome do ponto&gt;/sinal/1</code>, então um ponto escrito como IP no convite não tem sinal, só o STUN. Se a máquina já tem um servidor em 443, o bloco vai nele (dois não sobem na mesma porta). Com o Caddy, que emite e renova o certificado sozinho, e o 404 dito para todo caminho que não é o sinal:</p>
 <div class="codigo"><div class="codigo-topo"><span>texto</span><button type="button" class="copiar botao">Copiar código</button></div><pre tabindex="0"><code>encontro.suacasa.exemplo {
     handle /sinal/1 {
         reverse_proxy 127.0.0.1:8385
@@ -87,7 +88,8 @@ SEELE_ENCONTRO=nao ./target/release/seele-app</code></pre></div>
 <p>O ponto confia no <code>X-Forwarded-For</code> só quando a conexão vem do loopback, e lê o último endereço dele. É por esse IP que o limite de chamadas é contado. Sem <code>--sinal</code>, o navegador entra só pelo caminho direto (a rede local, o IPv6 e a porta aberta); o resto continua igual.</p>
 <p><strong>O que o sinal fica sabendo</strong>: o mesmo que o <code>LEVE</code> sempre soube. Ele vê o endereço público da página e o candidato que ela mandou, e conta à escuta do anfitrião que alguém quer entrar. A conversa não passa por ele: a página escreve a impressão do convite como a do anfitrião, e o navegador recusa outro certificado.</p>
 <p>Libere a porta no firewall da máquina:</p>
-<div class="codigo"><div class="codigo-topo"><span>sh</span><button type="button" class="copiar botao">Copiar código</button></div><pre tabindex="0"><code>sudo ufw allow 8384/udp</code></pre></div>
+<div class="codigo"><div class="codigo-topo"><span>sh</span><button type="button" class="copiar botao">Copiar código</button></div><pre tabindex="0"><code># Linux com ufw
+sudo ufw allow 8384/udp</code></pre></div>
 <p>E, para ele subir junto com a máquina, um serviço de systemd de nove linhas:</p>
 <div class="codigo"><div class="codigo-topo"><span>ini</span><button type="button" class="copiar botao">Copiar código</button></div><pre tabindex="0"><code>[Unit]
 Description=SEELE — ponto de encontro
