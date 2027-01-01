@@ -99,7 +99,7 @@ def gerar(raiz: Path, chave_secreta: Path, agora: int | None = None) -> dict:
     montagem.conferir_append_only(catalogo_novo, anterior)
 
     revogacoes_novas = retiradas.montar(
-        (raiz / "revogacoes.toml").read_text(encoding="utf-8"), listas, agora
+        retiradas.ler_arquivo(raiz / "revogacoes.toml"), listas, agora
     )
     retiradas.conferir_os_do_catalogo(revogacoes_novas, catalogo_novo)
 

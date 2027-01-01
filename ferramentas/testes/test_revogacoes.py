@@ -1,10 +1,11 @@
 import json
+import sys
 from pathlib import Path
 
 import pytest
 
 from ferramentas.recusa import Recusado
-from ferramentas.revogacoes import carregar_listas, conferir_os_do_catalogo, montar
+from ferramentas.revogacoes import carregar_listas, conferir_os_do_catalogo, ler_arquivo, montar
 
 RAIZ = Path(__file__).resolve().parents[2]
 LISTAS = json.loads((RAIZ / "listas.json").read_text(encoding="utf-8"))
@@ -17,6 +18,8 @@ motivo = "credencial-vazada"
 desde = 1757050000
 corrigido_em = "1.2.1"
 """
+# A mesma, sem versão para onde mandar quem lê.
+SEM_CONSERTO = UM_MOD.replace('corrigido_em = "1.2.1"\n', "")
 
 UM_PRODUTO = """
 [[versoes_do_produto]]
@@ -260,7 +263,7 @@ def test_um_perigoso_que_o_catalogo_ainda_oferece_e_recusado():
         assert erro.value.codigo == "perigoso-ainda-no-catalogo"
         assert versao in erro.value.detalhe
     # Com a versão retirada junto, passa; e o que não está no catálogo, sempre.
-    retirada = UM_MOD.replace("alguem/ruim", "seele/mesa").replace("1.2.0", "5.1.0")
+    retirada = SEM_CONSERTO.replace("alguem/ruim", "seele/mesa").replace("1.2.0", "5.1.0")
     conferir_os_do_catalogo(montar(PELOS_BYTES + retirada, LISTAS, 1798100000), CATALOGO)
     de_fora = PELOS_BYTES.replace(RESUMO, "ef" * 32)
     conferir_os_do_catalogo(montar(de_fora, LISTAS, 1798100000), CATALOGO)
@@ -294,7 +297,7 @@ def test_desde_que_nao_e_uma_data_em_segundos_e_recusado(tabela, valor):
 @pytest.mark.parametrize("tabela", TABELAS)
 def test_desde_aceita_de_2020_ate_2100_e_nao_aceita_zero(tabela):
     def com(valor):
-        return montar(TABELAS[tabela].replace(_DESDE[tabela], valor), LISTAS, 1798100000)
+        return montar(TABELAS[tabela].replace(_DESDE[tabela], valor), LISTAS, 4102444800)
 
     assert com("1577836800")[tabela][0]["desde"] == 1577836800
     assert com("4102444800")[tabela][0]["desde"] == 4102444800
@@ -344,7 +347,7 @@ def test_o_que_so_parece_repetido_continua_aceito():
     ]
     r = montar(UM_PRODUTO + PRODUTO_2_1, LISTAS, 1798100000)
     assert [p["versao"] for p in r["versoes_do_produto"]] == ["0.11.2", "2.1.0"]
-    # O formato da versão é de quem publica: aqui só não entra espaço.
+    # O formato da versão de um MOD é de quem o publica: aqui só não entra espaço.
     r = montar(UM_MOD.replace("1.2.0", "2.0.0-beta.1+mac"), LISTAS, 1798100000)
     assert r["mods"][0]["versao"] == "2.0.0-beta.1+mac"
 
@@ -363,7 +366,7 @@ def test_um_valor_certo_com_quebra_de_linha_no_fim_e_recusado(trecho, codigo):
 
 
 def test_uma_versao_retirada_nao_libera_as_outras():
-    uma = UM_MOD.replace("alguem/ruim", "seele/mesa").replace("1.2.0", "5.1.0")
+    uma = SEM_CONSERTO.replace("alguem/ruim", "seele/mesa").replace("1.2.0", "5.1.0")
     with pytest.raises(Recusado) as erro:
         conferir_os_do_catalogo(montar(PELO_NOME + uma, LISTAS, 1798100000), CATALOGO)
     assert erro.value.codigo == "perigoso-ainda-no-catalogo" and "5.0.0" in erro.value.detalhe
@@ -434,8 +437,8 @@ def test_numero_gigante_em_hexadecimal_tambem_e_recusa(trecho, codigo):
 )
 def test_revogar_o_que_nao_foi_publicado_e_recusado(nome, versao):
     # A revogação não retiraria nada, e quem a escreveu acharia que sim.
-    certa = UM_MOD.replace("alguem/ruim", "seele/mesa").replace("1.2.0", "5.1.0")
-    errada = UM_MOD.replace("alguem/ruim", nome).replace("1.2.0", versao)
+    certa = SEM_CONSERTO.replace("alguem/ruim", "seele/mesa").replace("1.2.0", "5.1.0")
+    errada = SEM_CONSERTO.replace("alguem/ruim", nome).replace("1.2.0", versao)
     conferir_os_do_catalogo(montar(certa, LISTAS, 1798100000), CATALOGO)
     with pytest.raises(Recusado) as erro:
         conferir_os_do_catalogo(montar(certa + errada, LISTAS, 1798100000), CATALOGO)
@@ -446,3 +449,203 @@ def test_revogar_o_que_nao_foi_publicado_e_recusado(nome, versao):
 
 def test_a_versao_do_produto_nao_se_procura_no_catalogo_de_mods():
     conferir_os_do_catalogo(montar(UM_PRODUTO, LISTAS, 1798100000), CATALOGO)
+
+
+# ---- o que ainda passava depois da primeira correção
+
+AGORA = 1798761600  # 01/01/2027
+UM_DIA = 86400
+
+
+@pytest.mark.parametrize("tabela", TABELAS)
+@pytest.mark.parametrize("valor", [AGORA + UM_DIA + 1, 2026123122])
+def test_desde_no_futuro_e_recusado(tabela, valor):
+    # `2026123122` é a data com hora escrita como número: sairia como 2034-03-16.
+    errada = TABELAS[tabela].replace(_DESDE[tabela], str(valor))
+    with pytest.raises(Recusado) as erro:
+        montar(errada, LISTAS, AGORA)
+    assert erro.value.codigo == "desde-no-futuro"
+    assert f"[[{tabela}]] nº 1" in erro.value.detalhe
+    assert f"desde = {valor}" in erro.value.detalhe
+
+
+@pytest.mark.parametrize("tabela", TABELAS)
+def test_desde_tem_um_dia_de_folga(tabela):
+    limite = TABELAS[tabela].replace(_DESDE[tabela], str(AGORA + UM_DIA))
+    assert montar(limite, LISTAS, AGORA)[tabela][0]["desde"] == AGORA + UM_DIA
+
+
+@pytest.mark.parametrize("campo", ["versao", "corrigido_em"])
+@pytest.mark.parametrize(
+    "valor",
+    [
+        "v2.0.7", "2,0,7", "2.0", "2.0.7.1", "2.0.07", "2.0.7-", "2.0.7-0", "2.0.7-beta",
+        "2.0.7+mac", "2.O.7", "２.0.7", "2.0.7\\u200b", "2.0.7\\n",
+    ],
+)
+def test_versao_do_produto_fora_do_formato_e_recusada(campo, valor):
+    certo = {"versao": '"2.1.0"', "corrigido_em": '"2.1.1"'}[campo]
+    with pytest.raises(Recusado) as erro:
+        montar(UM_PRODUTO + PRODUTO_2_1.replace(certo, f'"{valor}"'), LISTAS, AGORA)
+    # Com espaço ou quebra de linha, a recusa é a que já havia.
+    assert erro.value.codigo == ("texto-invalido" if "\\n" in valor else "versao-invalida")
+    assert "[[versoes_do_produto]] nº 2" in erro.value.detalhe
+    assert f"{campo} = " in erro.value.detalhe
+
+
+@pytest.mark.parametrize("versao", ["0.7.7", "0.9.17", "0.10.4-4", "0.10.5-1", "1.0.0", "2.0.9", "2.0.9-1"])
+def test_versao_do_produto_no_formato_das_releases_passa(versao):
+    r = montar(PRODUTO_2_1.replace("2.1.0", versao), LISTAS, AGORA)
+    assert r["versoes_do_produto"][0]["versao"] == versao
+    r = montar(PRODUTO_2_1.replace("2.1.1", versao), LISTAS, AGORA)
+    assert r["versoes_do_produto"][0]["corrigido_em"] == versao
+
+
+def _da_mesa(versao, corrigido_em):
+    return (
+        UM_MOD.replace("alguem/ruim", "seele/mesa")
+        .replace("1.2.0", versao)
+        .replace("1.2.1", corrigido_em)
+    )
+
+
+@pytest.mark.parametrize(
+    ("trecho", "numero"),
+    [
+        (_da_mesa("5.0.0", "9.9.9"), 1),
+        (_da_mesa("5.0.0", "v5.1.0"), 1),
+        # Existe, mas é de outro MOD.
+        (_da_mesa("5.0.0", "7.0.0"), 1),
+        (_da_mesa("5.0.0", "5.0.0"), 1),
+        # Revogada também, antes ou depois na lista.
+        (_da_mesa("5.0.0", "5.1.0") + SEM_CONSERTO.replace("alguem/ruim", "seele/mesa").replace("1.2.0", "5.1.0"), 1),
+        (SEM_CONSERTO.replace("alguem/ruim", "seele/mesa").replace("1.2.0", "5.1.0") + _da_mesa("5.0.0", "5.1.0"), 2),
+    ],
+    ids=["inexistente", "com-v", "de-outro-mod", "a-propria", "revogada-depois", "revogada-antes"],
+)
+def test_conserto_de_mod_que_nao_serve_e_recusado(trecho, numero):
+    catalogo = {"mods": CATALOGO["mods"] + [
+        {"id": "outro/mod", "versoes": [{"versao": "7.0.0", "hash": "ef" * 32}]},
+    ]}
+    with pytest.raises(Recusado) as erro:
+        conferir_os_do_catalogo(montar(trecho, LISTAS, AGORA), catalogo)
+    assert erro.value.codigo == "conserto-invalido"
+    assert f"[[mods]] nº {numero}, seele/mesa 5.0.0: corrigido_em = " in erro.value.detalhe
+
+
+def test_conserto_de_mod_publicado_e_nao_revogado_passa():
+    conferir_os_do_catalogo(montar(_da_mesa("5.0.0", "5.1.0"), LISTAS, AGORA), CATALOGO)
+
+
+@pytest.mark.parametrize(
+    ("trecho", "numero"),
+    [
+        (PRODUTO_2_1.replace("2.1.1", "2.1.0"), 1),
+        (PRODUTO_2_1.replace("2.1.1", "0.11.2") + UM_PRODUTO, 1),
+        (UM_PRODUTO + PRODUTO_2_1.replace("2.1.1", "0.11.2"), 2),
+    ],
+    ids=["a-propria", "revogada-depois", "revogada-antes"],
+)
+def test_conserto_do_produto_tambem_revogado_e_recusado(trecho, numero):
+    with pytest.raises(Recusado) as erro:
+        montar(trecho, LISTAS, AGORA)
+    assert erro.value.codigo == "conserto-invalido"
+    assert f"[[versoes_do_produto]] nº {numero}, 2.1.0: corrigido_em = " in erro.value.detalhe
+
+
+_GIGANTE = "9" * 5000
+
+
+@pytest.mark.parametrize(
+    "antes",
+    [
+        f"# {_GIGANTE}\n",
+        f'[[mods]]\nid = "{_GIGANTE}"\n',
+        f"[[mods]]\nid = \'\'\'\n{_GIGANTE}\n\'\'\'\n",
+        # Estes o Python lê: hexadecimal, e com ponto (sai infinito).
+        f"[[mods]]\ndesde = 0x{_GIGANTE}\n",
+        f"[[mods]]\ndesde = {_GIGANTE}.5\n",
+    ],
+    ids=["comentario", "texto", "texto-de-varias-linhas", "hexadecimal", "com-ponto"],
+)
+@pytest.mark.parametrize("numero", [_GIGANTE, "9_" * 4999 + "9"], ids=["direto", "com-sublinhado"])
+def test_a_linha_do_numero_gigante_e_a_dele(antes, numero):
+    texto = antes + UM_MOD.replace("1757050000", numero) + f"# {_GIGANTE}\n"
+    linha = next(n for n, l in enumerate(texto.split("\n"), 1) if l == f"desde = {numero}")
+    with pytest.raises(Recusado) as erro:
+        montar(texto, LISTAS, AGORA)
+    assert erro.value.codigo == "numero-grande-demais"
+    assert erro.value.detalhe.startswith(f"linha {linha}: ")
+
+
+def test_sem_certeza_da_linha_ela_nao_e_informada():
+    # Com um limite menor no Python, o número recusado não é dos que se procuram.
+    antes = sys.get_int_max_str_digits()
+    sys.set_int_max_str_digits(1000)
+    try:
+        with pytest.raises(Recusado) as erro:
+            montar(f"# {_GIGANTE}\n" + UM_MOD.replace("1757050000", "9" * 2000), LISTAS, AGORA)
+    finally:
+        sys.set_int_max_str_digits(antes)
+    assert erro.value.codigo == "numero-grande-demais"
+    assert "linha" not in erro.value.detalhe
+
+
+@pytest.mark.parametrize("codificacao", ["cp1252", "utf-16", "utf-16-le", "utf-16-be", "utf-8-sig"])
+@pytest.mark.parametrize("comentario", ["# só isto\n", "# nada\n"], ids=["com-acento", "sem-acento"])
+def test_arquivo_em_outra_codificacao_e_recusa_clara(tmp_path, codificacao, comentario):
+    arquivo = tmp_path / "revogacoes.toml"
+    arquivo.write_bytes((comentario + UM_MOD).encode(codificacao))
+    if codificacao == "cp1252" and comentario.isascii():
+        # Sem acento, os bytes em ANSI são os mesmos do UTF-8.
+        assert ler_arquivo(arquivo) == comentario + UM_MOD
+        return
+    with pytest.raises(Recusado) as erro:
+        ler_arquivo(arquivo)
+    assert erro.value.codigo == "codificacao-invalida"
+    assert "revogacoes.toml" in erro.value.detalhe and "UTF-8" in erro.value.detalhe
+
+
+def test_a_recusa_da_codificacao_diz_a_linha_do_primeiro_acento(tmp_path):
+    arquivo = tmp_path / "revogacoes.toml"
+    arquivo.write_bytes("# nada\r\n# só isto\r\n".encode("cp1252"))
+    with pytest.raises(Recusado) as erro:
+        ler_arquivo(arquivo)
+    assert "linha 2" in erro.value.detalhe
+
+
+def test_arquivo_em_utf8_e_lido_com_qualquer_fim_de_linha(tmp_path):
+    arquivo = tmp_path / "revogacoes.toml"
+    arquivo.write_bytes("# só isto\r\n# e isto\n".encode("utf-8"))
+    assert ler_arquivo(arquivo) == "# só isto\n# e isto\n"
+
+
+# ---- regras que já valiam, e que nenhum teste segurava
+
+
+def test_hash_em_versao_do_produto_e_campo_desconhecido():
+    with pytest.raises(Recusado) as erro:
+        montar(UM_PRODUTO + f'hash = "{RESUMO}"\n', LISTAS, AGORA)
+    assert erro.value.codigo == "campo-desconhecido"
+
+
+def test_a_recusa_em_versao_do_produto_conta_a_partir_de_um():
+    with pytest.raises(Recusado) as erro:
+        montar(UM_PRODUTO + PRODUTO_2_1.replace("1757050000", "20261231"), LISTAS, AGORA)
+    assert "[[versoes_do_produto]] nº 2, 2.1.0" in erro.value.detalhe
+
+
+def test_o_valor_longo_sai_cortado_na_recusa():
+    with pytest.raises(Recusado) as erro:
+        montar(UM_MOD.replace("credencial-vazada", "x" * 5000), LISTAS, AGORA)
+    assert erro.value.codigo == "motivo-desconhecido"
+    assert "xxx…" in erro.value.detalhe and len(erro.value.detalhe) < 200
+
+
+@pytest.mark.parametrize("campo", ["alguem/ruim", "1.2.0"], ids=["id", "versao"])
+def test_o_nome_e_a_versao_longos_saem_cortados_na_recusa(campo):
+    longa = UM_MOD.replace(campo, campo + "x" * 5000).replace("1757050000", "20261231")
+    with pytest.raises(Recusado) as erro:
+        montar(longa, LISTAS, AGORA)
+    assert erro.value.codigo == "desde-invalido"
+    assert "xxx…" in erro.value.detalhe and len(erro.value.detalhe) < 300

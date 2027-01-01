@@ -249,12 +249,18 @@ assinar um arquivo que o app não abre ou que não retira nada:
 - campo ou tabela que ele não conhece, e linha repetida: o mesmo `id` com a mesma
   `versao` em `mods`, a mesma `versao` em `versoes_do_produto`, o mesmo alvo em
   `perigosos`;
-- `desde` que não seja um inteiro de segundos, maior que zero e até 4102444800
-  (01/01/2100);
+- `desde` que não seja um inteiro de segundos, de 1577836800 (01/01/2020) a 4102444800
+  (01/01/2100), ou que passe da geração em mais de um dia: não há agendamento;
 - `id` fora de `autor/nome`, em minúsculas, dígitos e hífen; `hash` sem os 64 dígitos
   completos;
 - `versao` ou `corrigido_em` que não seja texto, ou com espaço. `corrigido_em` é
-  opcional: sem versão corrigida, omite-se o campo, e ele sai como `null`.
+  opcional: sem versão corrigida, omite-se o campo, e ele sai como `null`;
+- em `mods`, `versao` que não esteja no catálogo, e `corrigido_em` que não seja uma
+  versão do mesmo MOD no catálogo, ou que também esteja revogada;
+- em `versoes_do_produto`, versão fora do formato das releases, sem o `v` (`2.0.9` ou
+  `0.10.5-1`), e `corrigido_em` que também esteja revogada. Se a versão existe, o gerador
+  não confere: a lista das releases não está neste repositório;
+- o arquivo inteiro, se não estiver em UTF-8 sem BOM.
 
 **`versoes_do_produto` não pode sair deste arquivo, nem vazia.** O catálogo é assinado
 pela mesma chave e também tem `gerado_em` e `mods`: é por essa lista que o app sabe que
