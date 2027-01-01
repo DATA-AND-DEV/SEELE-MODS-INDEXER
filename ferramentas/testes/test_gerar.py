@@ -212,6 +212,43 @@ def test_um_perigoso_ainda_oferecido_nao_troca_o_publicado(mundo):
     assert _instantaneo(raiz / "publicado") == antes
 
 
+REVOGADO = """
+[[mods]]
+id = "juli/cinza-frio"
+versao = "{}"
+motivo = "credencial-vazada"
+desde = {}
+"""
+
+
+@pytest.mark.parametrize(
+    ("versao", "desde", "codigo"),
+    [
+        ("v2.1.0", "1757100000", "revogacao-fora-do-catalogo"),
+        ("2.1.0", "20261231", "desde-invalido"),
+        ("2.1.0", "9" * 4301, "numero-grande-demais"),
+    ],
+    ids=["versao-nao-publicada", "data-como-numero", "numero-gigante"],
+)
+def test_uma_revogacao_errada_para_antes_de_assinar(mundo, monkeypatch, versao, desde, codigo):
+    raiz, secreta, _ = mundo
+    assinados = []
+    monkeypatch.setattr(
+        "ferramentas.gerar.assinatura.assinar", lambda *args: assinados.append(args)
+    )
+    (raiz / "revogacoes.toml").write_text(REVOGADO.format(versao, desde), encoding="utf-8")
+    with pytest.raises(Recusado) as erro:
+        gerar(raiz, secreta, agora=1757100000)
+    assert erro.value.codigo == codigo
+    assert assinados == [] and not (raiz / "publicado").exists()
+
+
+def test_revogar_a_versao_publicada_passa(mundo):
+    raiz, secreta, _ = mundo
+    (raiz / "revogacoes.toml").write_text(REVOGADO.format("2.1.0", 1757100000), encoding="utf-8")
+    assert gerar(raiz, secreta, agora=1757100000)["revogacoes"] == 1
+
+
 def _autor_do_toml(raiz):
     """O caminho do repositório do autor, lido de volta do TOML da avaliação."""
     toml = raiz / "avaliacoes" / "juli" / "cinza-frio.toml"

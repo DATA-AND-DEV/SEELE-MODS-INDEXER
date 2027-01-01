@@ -281,6 +281,8 @@ _DESDE = {"mods": "1757050000", "versoes_do_produto": "1757050000", "perigosos":
         '"ontem"', "true", "[1]", "1.5", "-5", "2026-12-23",
         # Em milissegundos, e o primeiro segundo depois do teto.
         "1757050000000", "4102444801",
+        # A data escrita como número sairia na página como 1970-08-23.
+        "20261231", "1577836799",
     ],
 )
 def test_desde_que_nao_e_uma_data_em_segundos_e_recusado(tabela, valor):
@@ -290,11 +292,11 @@ def test_desde_que_nao_e_uma_data_em_segundos_e_recusado(tabela, valor):
 
 
 @pytest.mark.parametrize("tabela", TABELAS)
-def test_desde_aceita_ate_2100_e_nao_aceita_zero(tabela):
+def test_desde_aceita_de_2020_ate_2100_e_nao_aceita_zero(tabela):
     def com(valor):
         return montar(TABELAS[tabela].replace(_DESDE[tabela], valor), LISTAS, 1798100000)
 
-    assert com("1")[tabela][0]["desde"] == 1
+    assert com("1577836800")[tabela][0]["desde"] == 1577836800
     assert com("4102444800")[tabela][0]["desde"] == 4102444800
     with pytest.raises(Recusado):
         com("0")
@@ -307,6 +309,8 @@ def test_desde_aceita_ate_2100_e_nao_aceita_zero(tabela):
         (UM_MOD.replace("corrigido_em", "corrigdo_em"), "campo-desconhecido"),
         (UM_PRODUTO.replace("corrigido_em", "corrigdo_em"), "campo-desconhecido"),
         (UM_PRODUTO + 'id = "alguem/ruim"\n', "campo-desconhecido"),
+        # `hash` é de `[[perigosos]]`: aqui a revogação é por versão.
+        (UM_MOD + f'hash = "{RESUMO}"\n', "campo-desconhecido"),
         (UM_MOD * 2, "revogacao-repetida"),
         (UM_MOD + UM_MOD.replace("credencial-vazada", "pedido-do-autor"), "revogacao-repetida"),
         (UM_PRODUTO * 2, "revogacao-repetida"),
@@ -371,3 +375,74 @@ def test_com_hash_o_nome_nao_entra_na_comparacao():
     # Uma cópia ruim com o nome de um MOD oficial: o oficial continua oferecido.
     copia = PELOS_BYTES.replace(RESUMO, "ef" * 32).replace("alguem/ruim", "seele/mesa")
     conferir_os_do_catalogo(montar(copia, LISTAS, 1798100000), CATALOGO)
+
+
+# ---- enganos de digitação que passavam, ou que derrubavam o gerador
+
+
+def test_a_recusa_da_data_diz_qual_linha_e_por_que():
+    errada = UM_MOD.replace("alguem/ruim", "outro/mod").replace("1757050000", "20261231")
+    with pytest.raises(Recusado) as erro:
+        montar(UM_MOD + errada, LISTAS, 1798100000)
+    assert erro.value.codigo == "desde-invalido"
+    for parte in ("[[mods]] nº 2", "outro/mod 1.2.0", "20261231", "01/01/2020"):
+        assert parte in erro.value.detalhe
+
+
+def test_dois_perigosos_com_o_mesmo_nome_se_distinguem_na_recusa():
+    outro = PELOS_BYTES.replace(RESUMO, "ef" * 32).replace("1798000000", "20261231")
+    with pytest.raises(Recusado) as erro:
+        montar(PELOS_BYTES + outro, LISTAS, 1798100000)
+    assert "[[perigosos]] nº 2" in erro.value.detalhe
+
+
+@pytest.mark.parametrize("tabela", TABELAS)
+@pytest.mark.parametrize("sinal", ["", "-"])
+def test_numero_gigante_e_recusa_e_nao_erro_de_python(tabela, sinal):
+    # O Python não converte texto decimal com mais de 4.300 dígitos.
+    texto = "# comentário\n" + TABELAS[tabela].replace(_DESDE[tabela], sinal + "9" * 4301)
+    linha = next(n for n, l in enumerate(texto.split("\n"), 1) if l.startswith("desde"))
+    with pytest.raises(Recusado) as erro:
+        montar(texto, LISTAS, 1798100000)
+    assert erro.value.codigo == "numero-grande-demais"
+    assert f"linha {linha}:" in erro.value.detalhe
+    assert len(erro.value.detalhe) < 300
+
+
+@pytest.mark.parametrize(
+    ("trecho", "codigo"),
+    [
+        # Em hexadecimal o TOML é lido, e o erro vinha ao escrever a mensagem.
+        (UM_MOD.replace("1757050000", "0x" + "f" * 4000), "desde-invalido"),
+        (UM_MOD.replace('"1.2.0"', "0x" + "f" * 4000), "texto-invalido"),
+        (UM_MOD.replace('"alguem/ruim"', "0x" + "f" * 4000), "nome-invalido"),
+        (PELOS_BYTES.replace(f'"{RESUMO}"', "0x" + "f" * 4000), "resumo-invalido"),
+        (UM_MOD.replace('"credencial-vazada"', "0x" + "f" * 4000), "motivo-desconhecido"),
+    ],
+    ids=["desde", "versao", "id", "hash", "motivo"],
+)
+def test_numero_gigante_em_hexadecimal_tambem_e_recusa(trecho, codigo):
+    with pytest.raises(Recusado) as erro:
+        montar(trecho, LISTAS, 1798100000)
+    assert erro.value.codigo == codigo
+    assert len(erro.value.detalhe) < 300
+
+
+@pytest.mark.parametrize(
+    ("nome", "versao"),
+    [("seele/mesa", "v5.0.0"), ("seele/mesa", "9.9.9"), ("seele/meza", "5.0.0")],
+)
+def test_revogar_o_que_nao_foi_publicado_e_recusado(nome, versao):
+    # A revogação não retiraria nada, e quem a escreveu acharia que sim.
+    certa = UM_MOD.replace("alguem/ruim", "seele/mesa").replace("1.2.0", "5.1.0")
+    errada = UM_MOD.replace("alguem/ruim", nome).replace("1.2.0", versao)
+    conferir_os_do_catalogo(montar(certa, LISTAS, 1798100000), CATALOGO)
+    with pytest.raises(Recusado) as erro:
+        conferir_os_do_catalogo(montar(certa + errada, LISTAS, 1798100000), CATALOGO)
+    assert erro.value.codigo == "revogacao-fora-do-catalogo"
+    assert "[[mods]] nº 2" in erro.value.detalhe
+    assert f"{nome} {versao}" in erro.value.detalhe
+
+
+def test_a_versao_do_produto_nao_se_procura_no_catalogo_de_mods():
+    conferir_os_do_catalogo(montar(UM_PRODUTO, LISTAS, 1798100000), CATALOGO)
