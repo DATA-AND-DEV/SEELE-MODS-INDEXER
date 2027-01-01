@@ -7,7 +7,10 @@
     "dado-enviado-a-terceiro",
     "nao-corresponde-ao-commit",
     "pedido-do-autor",
-    "migracao-que-corrompe"
+    "migracao-que-corrompe",
+    "rouba-dados-da-pessoa",
+    "usa-a-maquina-para-outro-fim",
+    "ataca-outras-maquinas"
   ],
   "notas": [
     "fala-com-terceiro",

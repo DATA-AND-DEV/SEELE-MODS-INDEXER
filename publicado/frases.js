@@ -20,6 +20,9 @@ export const MOTIVOS = {
   "nao-corresponde-ao-commit": "os bytes servidos não saíam do commit avaliado",
   "pedido-do-autor": "quem escreveu pediu a retirada",
   "migracao-que-corrompe": "uma migração desta versão perde dados",
+  "rouba-dados-da-pessoa": "pegava senhas ou dados de quem o usa",
+  "usa-a-maquina-para-outro-fim": "usava o computador da pessoa para outra coisa, sem avisar",
+  "ataca-outras-maquinas": "atacava outros computadores ou serviços",
 };
 
 /** O que a avaliação achou de incomum, e que é legítimo. */
