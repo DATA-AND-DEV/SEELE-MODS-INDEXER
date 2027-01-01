@@ -101,3 +101,6 @@
   #consulta .ferramentas { display: grid; grid-template-columns: minmax(0, 1fr); }
   #consulta select { width: 100%; }
 }
+@media print {
+  .selo { color: var(--seele-ramal-claro-sucesso); }
+}

@@ -22,6 +22,10 @@ def test_o_site_de_docs_traz_o_guia_os_estilos_e_nenhum_link_local_quebrado(tmp_
     assert (destino / config['pages_build_output_dir']).resolve() == destino.resolve()
     for arquivo in ['index.html', 'mods/index.html', '_headers', 'casca.css', 'estilo.css', 'tokens.css', 'fontes.css']:
         assert (destino / arquivo).exists(), arquivo
+    inicio = (destino / 'inicio/index.html').read_text(encoding='utf-8')
+    assert '<img src="marca-cartela.png" alt="SEELE — dois nós e uma ligação" width="440">' in inicio
+    assert (destino / 'inicio/marca-cartela.png').read_bytes() == (Path(SEELE) / 'docs/imagens/marca-cartela.png').read_bytes()
+    assert '<img ' not in (destino / 'busca-indice.js').read_text(encoding='utf-8')
     for pagina in [destino / 'index.html', destino / 'mods/index.html'] + [destino / p['slug'] / 'index.html' for p in gerar_docs.paginas()]:
         texto = pagina.read_text(encoding='utf-8')
         assert not __import__('re').search(r'href="https?://[a-z.]*seele\.app\.br', texto), f'{pagina} LIGA o domínio aposentado'

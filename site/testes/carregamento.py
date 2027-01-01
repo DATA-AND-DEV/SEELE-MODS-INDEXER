@@ -61,6 +61,32 @@ def conferir(navegador, site, caminho):
     pagina.close()
 
 
+def conferir_tabelas(navegador):
+    pagina, _ = abrir(navegador, RAIZ / "site-docs", "como-se-faz-um-mod/", javascript=False)
+    campo = pagina.locator("td:first-child code").get_by_text("client", exact=True)
+    for largura in (390, 1440):
+        pagina.set_viewport_size({"width": largura, "height": 900})
+        pagina.evaluate("document.fonts.ready")
+        assert campo.evaluate("el => el.getClientRects().length === 1"), largura
+        assert pagina.evaluate("document.documentElement.scrollWidth <= innerWidth"), largura
+        assert pagina.locator(".tabela").evaluate_all("""tabelas => tabelas.every(el =>
+            el.scrollWidth <= el.clientWidth || (innerWidth === 390 && getComputedStyle(el).overflowX === 'auto')
+        )"""), largura
+    pagina.close()
+
+
+def conferir_selo_impresso(navegador):
+    site = RAIZ / "publicado"
+    pagina, pendente = abrir(navegador, site, "")
+    pendente.pop().fulfill(path=site / "menu.js")
+    pagina.locator("#tema").click()
+    assert pagina.locator("html").get_attribute("data-tema") == "escuro"
+    pagina.emulate_media(media="print")
+    selo = pagina.locator('.selo[data-nivel="oficial"]').first
+    assert selo.evaluate("el => getComputedStyle(el).color") == "rgb(36, 86, 62)"
+    pagina.close()
+
+
 if __name__ == "__main__":
     with sync_playwright() as pw:
         for motor in (pw.chromium, pw.webkit):
@@ -69,6 +95,8 @@ if __name__ == "__main__":
                 for pasta, url in (("publicado", "guia/"), ("site-docs", "mods/"),
                                    ("site-docs", "como-se-faz-um-mod/"), ("publicado", "")):
                     conferir(browser, RAIZ / pasta, url)
+                conferir_tabelas(browser)
+                conferir_selo_impresso(browser)
             finally:
                 browser.close()
             print(motor.name, "OK")

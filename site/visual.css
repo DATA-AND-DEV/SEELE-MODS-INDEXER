@@ -84,6 +84,10 @@ pre { white-space: break-spaces; overflow-wrap: anywhere; tab-size: 2; }
 .codigo .copiar { font-size: 14px; }
 hr { margin: 16px 0; border: 0; border-top: 1px solid var(--linha); }
 table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.6; }
+@media screen {
+  table { overflow-wrap: normal; }
+  th:first-child, td:first-child { word-break: keep-all; }
+}
 th, td { text-align: left; vertical-align: top; padding: 10px; border-bottom: 1px solid var(--linha); }
 th { background: var(--painel); }
 .tabela { max-width: 100%; overflow-x: auto; }
@@ -232,7 +236,12 @@ main a:not(.acao, .cartao, .atalho, .arvore a, [role="tab"]) {
 .ferramentas { margin: 24px 0 14px; gap: 12px; }
 .ferramentas input { flex: 1; min-width: 180px; }
 .leitura { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: min(5vw, 80px); }
-.leitura article { max-width: 68ch; }
+.leitura article {
+  /* Mantém a medida de leitura, mas cede o espaço livre da coluna às tabelas largas. */
+  width: min-content;
+  min-width: min(68ch, 100%);
+  max-width: 100%;
+}
 article, aside, .painel, .linha > *, .distribuir > * { min-width: 0; }
 .cartao, .painel, details {
   border: 1px solid var(--linha);

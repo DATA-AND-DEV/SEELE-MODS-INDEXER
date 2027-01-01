@@ -127,6 +127,17 @@ def avisos_das_condicoes(pagina_html: str, lista: list[str]) -> str:
     return pagina_html
 
 
+def cartela_do_readme(texto: str, raiz_seele: Path, pasta: Path) -> tuple[str, str]:
+    """Só a cartela local da abertura. O restante do HTML continua escapado pelo renderizador."""
+    linha, _, restante = texto.partition('\n')
+    marca = re.fullmatch(r'<img src="docs/imagens/marca-cartela\.png" alt="([^"]*)" width="440">', linha)
+    if not marca:
+        return '', texto
+    shutil.copyfile(raiz_seele / 'docs/imagens/marca-cartela.png', pasta / 'marca-cartela.png')
+    alt = html.escape(html.unescape(marca[1]))
+    return f'<p><img src="marca-cartela.png" alt="{alt}" width="440"></p>\n', restante
+
+
 def preparar(texto: str, fonte: str, slugs: dict[str, str]) -> str:
     """O Markdown do repositório no subconjunto que `gerar_guia.render` lê: os títulos `#`/`##`/`####` viram `###` (o `#` do
     topo sai: o título vem do manifesto), a citação `>` perde a marca, comentários e imagens saem (menos a CONDIÇÃO, que vira uma marca
@@ -370,11 +381,15 @@ def gerar(destino: Path, raiz_seele: Path | None = None, producao: bool = False)
         aviso = (f'<aside class="painel aviso" aria-label="De onde vem esta página"><p><strong>{rotulo}.</strong> {html.escape(explica)} '
                  f'{html.escape(p["nota"])}</p><details><summary>Fonte e revisão</summary><p class="docs-origem">{repositorio}/{html.escape(p["fonte"])} · '
                  f'{html.escape(DIZ[situacao](commit))} · sha256 {sha[:12]}</p></details></aside>')
-        conteudo = avisos_das_condicoes(gerar_guia.render(preparar(texto, p['fonte'], slugs)), dela)
+        pasta = destino / p['slug']
+        pasta.mkdir()
+        abertura = ''
+        if p['fonte'] == 'README.md' and repositorio == 'SEELE':
+            abertura, texto = cartela_do_readme(texto, raiz_seele, pasta)
+        conteudo = abertura + avisos_das_condicoes(gerar_guia.render(preparar(texto, p['fonte'], slugs)), dela)
         corpo = artigo(p, aviso, conteudo)
         indice_busca.append(entrada_busca(p['slug'], p['titulo'], rotulo, aviso + conteudo))
-        (destino / p['slug']).mkdir()
-        (destino / p['slug'] / 'index.html').write_text(casca(p['titulo'], corpo, '../', p['slug']), encoding='utf-8')
+        (pasta / 'index.html').write_text(casca(p['titulo'], corpo, '../', p['slug']), encoding='utf-8')
         fontes.append({'slug': p['slug'], 'repositorio': repositorio, 'fonte': p['fonte'], 'commit_base': commit, 'situacao': situacao,
                        'estado': p['estado'], 'sha256': sha, 'condicoes_abertas': dela})
     guia_html = indice.read_text(encoding='utf-8').split('<main', 1)[1].split('>', 1)[1].split('</main>', 1)[0]
