@@ -251,16 +251,33 @@ assinar um arquivo que o app não abre ou que não retira nada:
   `perigosos`;
 - `desde` que não seja um inteiro de segundos, de 1577836800 (01/01/2020) a 4102444800
   (01/01/2100), ou que passe da geração em mais de um dia: não há agendamento;
+- `desde` cujos dígitos formem dia, mês, ano (2020 a 2099) e hora válidos, como
+  `1612202622`, que é 16/12/2026 às 22h escrito como número. Se forem mesmo segundos, a
+  mensagem dá um valor próximo, até 24 segundos antes, que passa;
 - `id` fora de `autor/nome`, em minúsculas, dígitos e hífen; `hash` sem os 64 dígitos
   completos;
 - `versao` ou `corrigido_em` que não seja texto, ou com espaço. `corrigido_em` é
   opcional: sem versão corrigida, omite-se o campo, e ele sai como `null`;
 - em `mods`, `versao` que não esteja no catálogo, e `corrigido_em` que não seja uma
-  versão do mesmo MOD no catálogo, ou que também esteja revogada;
+  versão do mesmo MOD no catálogo, que também esteja revogada ou que seja mais antiga que
+  a `versao` revogada;
 - em `versoes_do_produto`, versão fora do formato das releases, sem o `v` (`2.0.9` ou
-  `0.10.5-1`), e `corrigido_em` que também esteja revogada. Se a versão existe, o gerador
-  não confere: a lista das releases não está neste repositório;
+  `0.10.5-1`), e `corrigido_em` que também esteja revogada ou que seja mais antiga que a
+  `versao` revogada. Se a versão existe, o gerador não confere: a lista das releases não
+  está neste repositório;
 - o arquivo inteiro, se não estiver em UTF-8 sem BOM.
+
+**O conserto nunca é mais antigo que a versão revogada,** porque a página escreve
+«Consertado na versão X». Para mandar as pessoas de volta a uma versão anterior boa,
+publique-a de novo com um número maior. As partes se comparam como números: `5.10.0` é
+mais nova que `5.9.0`.
+
+- **No SEELE, o sufixo vem depois:** `0.10.5`, `0.10.5-1`, `0.10.5-2`, `0.10.6`. É o
+  contrário do SemVer, e é o que as releases fizeram: a `0.10.5-1` é a `0.10.5` refeita,
+  publicada depois dela.
+- **Num MOD, só contam os números do começo,** e `1.2` vale o mesmo que `1.2.0`. O resto
+  é do autor, e o SEELE não o interpreta: entre `1.2.0` e `1.2.0-beta`, ou sem número no
+  começo, não há certeza da ordem, e o gerador aceita. Confira esses casos à mão.
 
 **`versoes_do_produto` não pode sair deste arquivo, nem vazia.** O catálogo é assinado
 pela mesma chave e também tem `gerado_em` e `mods`: é por essa lista que o app sabe que

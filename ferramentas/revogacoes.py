@@ -11,6 +11,7 @@ tarde — na forma de um cliente recusando."""
 import json
 import re
 import tomllib
+from datetime import datetime
 from pathlib import Path
 
 from ferramentas.recusa import Recusado
@@ -35,8 +36,10 @@ _CAMPOS = {
 _DESDE_MINIMO = 1577836800
 _DESDE_MAXIMO = 4102444800
 
-# O Python não converte texto decimal com mais dígitos do que isto.
-_DIGITOS_DEMAIS = re.compile(r"[0-9](?:_?[0-9]){4300,}")
+# Dia, mês, ano e hora escritos como número: `1612202622` é 16/12/2026, 22h, e em
+# segundos seria 2021-02-01. O ano vai até onde o `desde` vai, e não depende da
+# geração: uma linha aceita hoje não pode passar a ser recusada no ano que vem.
+_DATA_COM_HORA = re.compile(r"([0-9]{2})([0-9]{2})(20[2-9][0-9])([0-9]{2})")
 
 # Um dia de folga para o relógio e o fuso de quem escreve. Não há agendamento: a
 # linha sai na hora, e a página mostraria uma data que ainda não chegou.
@@ -45,8 +48,11 @@ _FOLGA_DO_DESDE = 86400
 # A versão do SEELE como as releases a escrevem, sem o `v` da tag: `2.0.9`, e
 # `0.10.5-1` quando o mesmo número foi refeito.
 _VERSAO_DO_PRODUTO = re.compile(
-    r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[1-9][0-9]*)?"
+    r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(?:-([1-9][0-9]*))?"
 )
+
+# Os números do começo da versão de um MOD. O resto é do autor, e não se interpreta.
+_NUMEROS_DO_MOD = re.compile(r"[0-9]+(?:\.[0-9]+)*")
 
 
 def carregar_listas(raiz: Path) -> dict:
@@ -95,31 +101,33 @@ def _onde(tabela: str, numero: int, *partes: object) -> str:
     return f"[[{tabela}]] nº {numero}, {alvo}"
 
 
-def _linha_do_numero_gigante(texto: str) -> int | None:
-    """A linha do número que o Python recusou, ou nada, se não houver certeza.
+def _linha_do_numero_gigante(texto: str) -> int:
+    """A linha do número que o Python recusou, num texto que ele já recusou.
 
-    Um comentário ou um texto também podem ter dígitos demais. Por isso cada trecho é
-    lido sozinho, com os outros encurtados: o que ainda derruba a leitura é número."""
+    O `tomllib` lê em ordem e para no primeiro erro, e um número não passa de uma
+    linha para outra. Por isso as primeiras N linhas, sozinhas, dão o mesmo erro se,
+    e só se, o número está nelas: o menor N é a linha dele. Procurar pela metade
+    custa poucas leituras, por mais números que o arquivo tenha."""
+    linhas = texto.split("\n")
 
-    def derruba(so_este: int | None) -> bool:
-        lido = _DIGITOS_DEMAIS.sub(
-            lambda a: a.group() if a.start() == so_este else "1", texto
-        )
+    def esta_nas_primeiras(quantas: int) -> bool:
         try:
-            tomllib.loads(lido)
+            tomllib.loads("\n".join(linhas[:quantas]))
         except tomllib.TOMLDecodeError:
+            # O corte pode deixar uma lista ou um texto aberto: não é o número.
             return False
         except ValueError:
             return True
         return False
 
-    if derruba(None):
-        # Com todos encurtados, ainda cai: o culpado não está entre eles.
-        return None
-    for achado in _DIGITOS_DEMAIS.finditer(texto):
-        if derruba(achado.start()):
-            return texto.count("\n", 0, achado.start()) + 1
-    return None
+    antes, ate = 0, len(linhas)
+    while ate - antes > 1:
+        meio = (antes + ate) // 2
+        if esta_nas_primeiras(meio):
+            ate = meio
+        else:
+            antes = meio
+    return ate
 
 
 def _ler_toml(texto: str) -> dict:
@@ -130,8 +138,9 @@ def _ler_toml(texto: str) -> dict:
     except ValueError as erro:
         # O `tomllib` deixa passar o erro do `int`, que não diz a linha.
         linha = _linha_do_numero_gigante(texto)
-        onde = f"linha {linha}: " if linha else ""
-        raise Recusado("numero-grande-demais", f"{onde}número com mais de 4300 dígitos") from erro
+        raise Recusado(
+            "numero-grande-demais", f"linha {linha}: número com mais de 4300 dígitos"
+        ) from erro
 
 
 def _exigir(bruta: dict, campos: tuple[str, ...], onde: str) -> None:
@@ -185,6 +194,63 @@ def _recusar_conserto(onde: str, versao: str, motivo: str) -> None:
     raise Recusado("conserto-invalido", f"{onde}: corrigido_em = {_mostrar(versao)} {motivo}")
 
 
+def _numero(parte: str | None) -> tuple[int, str]:
+    """Uma parte da versão, para comparar como número: `10` é mais que `9`.
+
+    Sem `int`, que recusa texto com dígitos demais: o mais comprido é o maior."""
+    digitos = (parte or "").lstrip("0")
+    return len(digitos), digitos
+
+
+def _produto_mais_antigo(uma: str, outra: str) -> bool:
+    """Se `uma` versão do SEELE saiu antes da `outra`. As duas já no formato.
+
+    **Não é a ordem do SemVer.** Lá, `0.10.5-1` viria antes de `0.10.5`. Nas releases
+    do SEELE, saiu depois, com mais commits: o sufixo é a mesma versão refeita."""
+    de_uma, da_outra = (
+        [_numero(parte) for parte in _VERSAO_DO_PRODUTO.fullmatch(versao).groups()]
+        for versao in (uma, outra)
+    )
+    return de_uma < da_outra
+
+
+def _mod_mais_antigo(uma: str, outra: str) -> bool:
+    """Se `uma` versão de um MOD é, com certeza, anterior à `outra`.
+
+    O formato é de quem publica. Só os números do começo dizem a ordem; se empatam ou
+    faltam (`1.2.0` e `1.2.0-beta`), não há certeza, e a resposta é não."""
+    achadas = [_NUMEROS_DO_MOD.match(versao) for versao in (uma, outra)]
+    if None in achadas:
+        return False
+    de_uma, da_outra = ([_numero(p) for p in a.group().split(".")] for a in achadas)
+    # `1.2` e `1.2.0` são o mesmo número.
+    tamanho = max(len(de_uma), len(da_outra))
+    for partes in (de_uma, da_outra):
+        partes += [_numero(None)] * (tamanho - len(partes))
+    return de_uma < da_outra
+
+
+def _recusar_data_com_hora(desde: int, onde: str) -> None:
+    """`1612202622` cabe entre 2020 e 2100, mas quem o escreveu quis dizer 16/12/2026.
+
+    Alguns segundos de verdade também têm essa forma: menos de 2 em cada mil, e só nos
+    dias em que os quatro primeiros dígitos formam dia e mês. A mensagem oferece um
+    número poucos segundos antes que não a tem."""
+    achada = _DATA_COM_HORA.fullmatch(str(desde))
+    if not achada:
+        return
+    dia, mes, ano, hora = map(int, achada.groups())
+    try:
+        datetime(ano, mes, dia, hora)
+    except ValueError:
+        return
+    raise Recusado(
+        "desde-escrito-como-data",
+        f"{onde}: desde = {desde} parece {dia:02}/{mes:02}/{ano}, {hora}h, escrito como "
+        f"número; escreva em segundos desde 1970. Se já são segundos, use {desde - hora - 1}",
+    )
+
+
 def _exigir_nome(nome: object, onde: str) -> None:
     if not (isinstance(nome, str) and _NOME.fullmatch(nome)):
         raise Recusado("nome-invalido", f"{onde}: {_mostrar(nome)}")
@@ -205,6 +271,7 @@ def _entrada(bruta: dict, listas: dict, onde: str, gerado_em: int) -> dict:
             f"{onde}: desde = {_mostrar(desde)} não é uma data em segundos, "
             "de 01/01/2020 a 01/01/2100",
         )
+    _recusar_data_com_hora(desde, onde)
     if desde > gerado_em + _FOLGA_DO_DESDE:
         raise Recusado(
             "desde-no-futuro",
@@ -290,6 +357,8 @@ def conferir_os_do_catalogo(revogacoes: dict, catalogo: dict) -> None:
             _recusar_conserto(onde, conserto, "não é uma versão deste MOD no catálogo")
         if (mod["id"], conserto) in retiradas:
             _recusar_conserto(onde, conserto, "também está revogada")
+        if _mod_mais_antigo(conserto, mod["versao"]):
+            _recusar_conserto(onde, conserto, "é mais antiga que a versão revogada")
     for perigoso in revogacoes["perigosos"]:
         for publicado in catalogo["mods"]:
             for versao in publicado["versoes"]:
@@ -342,9 +411,14 @@ def montar(texto_toml: str, listas: dict, gerado_em: int) -> dict:
     # Só depois de ler todas: a versão do conserto pode estar retirada mais abaixo.
     retiradas = {p["versao"] for p in produto}
     for numero, lida in enumerate(produto, 1):
-        if lida["corrigido_em"] in retiradas:
-            onde = _onde("versoes_do_produto", numero, lida["versao"])
-            _recusar_conserto(onde, lida["corrigido_em"], "também está revogada")
+        conserto = lida["corrigido_em"]
+        if conserto is None:
+            continue
+        onde = _onde("versoes_do_produto", numero, lida["versao"])
+        if conserto in retiradas:
+            _recusar_conserto(onde, conserto, "também está revogada")
+        if _produto_mais_antigo(conserto, lida["versao"]):
+            _recusar_conserto(onde, conserto, "é mais antiga que a versão revogada")
 
     return {
         "esquema": ESQUEMA,

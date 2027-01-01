@@ -1,5 +1,6 @@
 import json
 import sys
+import tomllib
 from pathlib import Path
 
 import pytest
@@ -479,7 +480,7 @@ def test_desde_tem_um_dia_de_folga(tabela):
 @pytest.mark.parametrize(
     "valor",
     [
-        "v2.0.7", "2,0,7", "2.0", "2.0.7.1", "2.0.07", "2.0.7-", "2.0.7-0", "2.0.7-beta",
+        "v2.0.7", "2,0,7", "2,0.7", "2.0,7", "2.0", "2.0.7.1", "2.0.07", "2.0.7-", "2.0.7-0", "2.0.7-beta",
         "2.0.7+mac", "2.O.7", "２.0.7", "2.0.7\\u200b", "2.0.7\\n",
     ],
 )
@@ -497,7 +498,8 @@ def test_versao_do_produto_fora_do_formato_e_recusada(campo, valor):
 def test_versao_do_produto_no_formato_das_releases_passa(versao):
     r = montar(PRODUTO_2_1.replace("2.1.0", versao), LISTAS, AGORA)
     assert r["versoes_do_produto"][0]["versao"] == versao
-    r = montar(PRODUTO_2_1.replace("2.1.1", versao), LISTAS, AGORA)
+    conserto = PRODUTO_2_1.replace("2.1.0", "0.1.0").replace("2.1.1", versao)
+    r = montar(conserto, LISTAS, AGORA)
     assert r["versoes_do_produto"][0]["corrigido_em"] == versao
 
 
@@ -578,8 +580,7 @@ def test_a_linha_do_numero_gigante_e_a_dele(antes, numero):
     assert erro.value.detalhe.startswith(f"linha {linha}: ")
 
 
-def test_sem_certeza_da_linha_ela_nao_e_informada():
-    # Com um limite menor no Python, o número recusado não é dos que se procuram.
+def test_a_linha_e_certa_tambem_com_um_limite_menor_no_python():
     antes = sys.get_int_max_str_digits()
     sys.set_int_max_str_digits(1000)
     try:
@@ -588,7 +589,40 @@ def test_sem_certeza_da_linha_ela_nao_e_informada():
     finally:
         sys.set_int_max_str_digits(antes)
     assert erro.value.codigo == "numero-grande-demais"
-    assert "linha" not in erro.value.detalhe
+    # O comentário, a linha em branco que abre o `UM_MOD`, e a quinta linha da entrada.
+    assert erro.value.detalhe.startswith("linha 7: ")
+
+
+def test_a_linha_e_certa_com_chaves_que_sao_numeros_gigantes():
+    texto = f"{_GIGANTE} = 1\n{_GIGANTE}1 = 2\nx = [\n  1,\n  {_GIGANTE},\n  {_GIGANTE},\n]\n"
+    with pytest.raises(Recusado) as erro:
+        montar(texto, LISTAS, AGORA)
+    assert erro.value.detalhe.startswith("linha 5: ")
+
+
+@pytest.mark.parametrize(
+    "texto",
+    [
+        f"# {_GIGANTE}\n" * 100 + f"x = {_GIGANTE}\n",
+        f"x = {_GIGANTE}\n" + f"# {_GIGANTE}\n" * 100,
+        "x = [\n" + f"{_GIGANTE},\n" * 100 + "]\n",
+    ],
+    ids=["no-fim", "no-comeco", "todos-numeros"],
+)
+def test_achar_a_linha_custa_poucas_leituras(monkeypatch, texto):
+    # Conta leituras, e não segundos: o relógio varia com a máquina.
+    leituras = []
+    ler = tomllib.loads
+    monkeypatch.setattr(tomllib, "loads", lambda t: leituras.append(1) or ler(t))
+    with pytest.raises(Recusado) as erro:
+        montar(texto, LISTAS, AGORA)
+    linha = next(
+        n for n, l in enumerate(texto.split("\n"), 1)
+        if l in (f"x = {_GIGANTE}", f"{_GIGANTE},")
+    )
+    assert erro.value.detalhe.startswith(f"linha {linha}: ")
+    # A primeira, e uma a cada vez que as 101 a 103 linhas caem pela metade.
+    assert len(leituras) <= 8
 
 
 @pytest.mark.parametrize("codificacao", ["cp1252", "utf-16", "utf-16-le", "utf-16-be", "utf-8-sig"])
@@ -649,3 +683,135 @@ def test_o_nome_e_a_versao_longos_saem_cortados_na_recusa(campo):
         montar(longa, LISTAS, AGORA)
     assert erro.value.codigo == "desde-invalido"
     assert "xxx…" in erro.value.detalhe and len(erro.value.detalhe) < 300
+
+
+# ---- o conserto mais antigo, e a data com hora escrita como número
+
+# As versões publicadas até 01/01/2027, na ordem em que saíram.
+PUBLICADAS = {
+    "seele/estilo": "1.0.0 1.0.1 2.0.0 3.0.0 3.1.0 3.1.1 4.0.0 5.0.0 5.0.1",
+    "seele/mesa": "1.2.0 1.2.1 2.0.0 3.0.0 3.1.0 3.1.1 4.0.0 4.0.1 5.0.0 5.0.1 5.1.0",
+    "seele/multiplayer": "1.0.0 1.0.1 1.0.2 1.1.0",
+    "seele/perfis": "1.0.0 1.2.1 1.2.2 2.0.0 3.0.0 3.1.0 3.1.1 3.2.0 3.3.0 3.3.1 4.0.0 5.0.0",
+}
+
+
+def _conferir_par(versao, conserto, nome="seele/mesa", publicadas=None):
+    catalogo = {"mods": [{"id": nome, "versoes": [
+        {"versao": v, "hash": RESUMO} for v in publicadas or (versao, conserto)
+    ]}]}
+    # O conserto primeiro: a `versao` nova pode ser igual ao `1.2.1` do modelo.
+    trecho = UM_MOD.replace('"1.2.1"', f'"{conserto}"').replace(
+        'versao = "1.2.0"', f'versao = "{versao}"'
+    ).replace("alguem/ruim", nome)
+    conferir_os_do_catalogo(montar(trecho, LISTAS, AGORA), catalogo)
+
+
+@pytest.mark.parametrize("nome", PUBLICADAS)
+def test_entre_as_publicadas_so_o_conserto_mais_novo_passa(nome):
+    versoes = PUBLICADAS[nome].split()
+    for i, versao in enumerate(versoes):
+        for conserto in versoes[i + 1:]:
+            _conferir_par(versao, conserto, nome, versoes)
+        for conserto in versoes[:i]:
+            with pytest.raises(Recusado) as erro:
+                _conferir_par(versao, conserto, nome, versoes)
+            assert erro.value.codigo == "conserto-invalido"
+
+
+@pytest.mark.parametrize(
+    ("antiga", "nova"),
+    [
+        ("5.9.0", "5.10.0"), ("9.0.0", "10.0.0"), ("5.0.9", "5.0.10"), ("1.2", "1.2.1"),
+        ("1.2.0-beta", "1.2.1"), ("1." + "9" * 5000, "2.0"),
+    ],
+    ids=["meio", "primeira", "ultima", "partes-a-menos", "com-sufixo", "numero-gigante"],
+)
+def test_as_partes_da_versao_do_mod_sao_numeros(antiga, nova):
+    _conferir_par(antiga, nova)
+    with pytest.raises(Recusado) as erro:
+        _conferir_par(nova, antiga)
+    assert erro.value.codigo == "conserto-invalido"
+    assert f"[[mods]] nº 1, seele/mesa {nova}: corrigido_em = " in erro.value.detalhe
+    assert "é mais antiga que a versão revogada" in erro.value.detalhe
+
+
+@pytest.mark.parametrize(
+    ("uma", "outra"),
+    [("1.2", "1.2.0"), ("1.2.0", "1.2.0-beta"), ("1.2.0", "1.2.0-1"), ("final", "1.2.0")],
+)
+def test_sem_saber_qual_mod_e_mais_novo_o_conserto_passa(uma, outra):
+    # A versão é do autor, e o SEELE não a interpreta: só se recusa o que é certo.
+    _conferir_par(uma, outra)
+    _conferir_par(outra, uma)
+
+
+@pytest.mark.parametrize(
+    ("antiga", "nova"),
+    [
+        ("2.0.5", "2.0.7"), ("2.0.9", "2.0.10"), ("0.9.17", "0.10.0"), ("1.2.0", "2.0.0"),
+        # O contrário do SemVer: o sufixo é a mesma versão refeita, e saiu depois.
+        ("0.10.5", "0.10.5-1"), ("0.10.4-1", "0.10.4-4"), ("0.10.4-9", "0.10.4-10"),
+        ("0.10.4-4", "0.10.5"),
+        pytest.param("2.0." + "9" * 5000, "2.1.0", id="numero-gigante"),
+    ],
+)
+def test_conserto_do_produto_mais_antigo_e_recusado(antiga, nova):
+    def com(versao, conserto):
+        trecho = PRODUTO_2_1.replace("2.1.1", "CONSERTO").replace("2.1.0", versao)
+        return montar(UM_PRODUTO + trecho.replace("CONSERTO", conserto), LISTAS, AGORA)
+
+    assert com(antiga, nova)["versoes_do_produto"][1]["corrigido_em"] == nova
+    with pytest.raises(Recusado) as erro:
+        com(nova, antiga)
+    assert erro.value.codigo == "conserto-invalido"
+    assert f"[[versoes_do_produto]] nº 2, {nova}: corrigido_em = " in erro.value.detalhe
+    assert "é mais antiga que a versão revogada" in erro.value.detalhe
+
+
+def test_a_versao_revogada_de_outro_mod_nao_invalida_o_conserto():
+    catalogo = {"mods": CATALOGO["mods"] + [
+        {"id": "outro/mod", "versoes": [{"versao": "5.1.0", "hash": "ef" * 32}]},
+    ]}
+    do_outro = SEM_CONSERTO.replace("alguem/ruim", "outro/mod").replace("1.2.0", "5.1.0")
+    conferir_os_do_catalogo(montar(_da_mesa("5.0.0", "5.1.0") + do_outro, LISTAS, AGORA), catalogo)
+
+
+@pytest.mark.parametrize("tabela", TABELAS)
+@pytest.mark.parametrize(
+    ("valor", "data", "segundos"),
+    [
+        (1612202622, "16/12/2026, 22h", 1612202599),
+        (1801202622, "18/01/2026, 22h", 1801202599),
+        (1801202700, "18/01/2027, 0h", 1801202699),
+        (1612202023, "16/12/2020, 23h", 1612201999),
+        (3112209923, "31/12/2099, 23h", 3112209899),
+    ],
+)
+def test_data_com_hora_escrita_como_numero_e_recusada(tabela, valor, data, segundos):
+    def com(desde):
+        return montar(TABELAS[tabela].replace(_DESDE[tabela], str(desde)), LISTAS, 4102444800)
+
+    with pytest.raises(Recusado) as erro:
+        com(valor)
+    assert erro.value.codigo == "desde-escrito-como-data"
+    for parte in (f"[[{tabela}]] nº 1", f"desde = {valor}", data, str(segundos)):
+        assert parte in erro.value.detalhe
+    # O número que a mensagem oferece passa.
+    assert com(segundos)[tabela][0]["desde"] == segundos
+
+
+@pytest.mark.parametrize(
+    "valor",
+    [
+        1612202624,  # 24h
+        1613202622,  # mês 13
+        1600202622,  # mês 0
+        3102202622,  # 31 de fevereiro
+        1612201922,  # antes de 2020
+        1612210022,  # depois de 2099
+    ],
+)
+def test_segundos_que_nao_formam_data_com_hora_continuam_aceitos(valor):
+    r = montar(UM_MOD.replace("1757050000", str(valor)), LISTAS, 4102444800)
+    assert r["mods"][0]["desde"] == valor
