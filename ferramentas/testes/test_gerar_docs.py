@@ -114,3 +114,79 @@ def test_pagina_com_condicao_aberta_sai_rascunho_e_a_producao_recusa(tmp_path):
     assert 'PRÉVIA' in (destino / 'index.html').read_text(encoding='utf-8')
     with pytest.raises(SystemExit, match='PRODUÇÃO recusa'):
         gerar_docs.gerar(tmp_path / 'producao', SEELE, producao=True)
+
+
+def test_marcacao_em_listas_tabelas_e_links_tambem_vale_para_a_busca():
+    fonte = """- **Primeira
+  linha** e [o `arquivo`](x.md).
+  - *Veja* ~~antes~~.
+
+  | assunto | onde mora |
+  |---|---|
+  | a | `b` |
+
+1. Um `trecho de
+   código`.
+2. Outro.
+---
+Fim."""
+    corpo = gerar_docs.gerar_guia.render(gerar_docs.preparar(fonte, 'docs/y.md', {'docs/x.md': 'x'}))
+    assert '<strong>Primeira linha</strong>' in corpo
+    assert '<a href="../x/">o <code>arquivo</code></a>' in corpo
+    assert '<ul><li><em>Veja</em> <del>antes</del>.' in corpo
+    assert '<th scope="col">assunto</th>' in corpo and '<td><code>b</code></td>' in corpo
+    assert '<ol><li>Um <code>trecho de código</code>.</li><li>Outro.</li></ol>' in corpo
+    assert '<hr>' in corpo
+    texto = gerar_docs.entrada_busca('x', 'Título', 'atual', corpo)['texto']
+    assert texto == 'Primeira linha e o arquivo . Veja antes . assunto onde mora a b Um trecho de código . Outro. Fim.'
+
+
+def test_exemplo_recuado_na_lista_conserva_markdown_e_html_literal():
+    fonte = """1. Exemplo:
+
+   ```md
+   ---
+   **forte** `a` [exemplo](x.md)
+   | texto |
+   <b>
+   ```
+2. Fim."""
+    corpo = gerar_docs.gerar_guia.render(gerar_docs.preparar(fonte, 'docs/y.md', {}))
+    assert '<pre tabindex="0"><code>---\n**forte** `a` [exemplo](x.md)\n| texto |\n&lt;b&gt;</code></pre>' in corpo
+    assert '<hr>' not in corpo and '<table>' not in corpo
+    assert '<li>Fim.</li></ol>' in corpo
+
+
+def test_rotulo_da_tabela_e_endereco_em_texto_sem_marcacao():
+    feito = gerar_docs.gerar_guia.render('| **antes** | `agora` |\n|---|---|\n\n<https://exemplo.br> e <img>')
+    assert 'aria-label="Tabela 1 · antes / agora"' in feito
+    assert '<p>https://exemplo.br e &lt;img&gt;</p>' in feito
+
+
+@precisa_do_seele
+def test_docs_sem_marcadores_fora_do_codigo(tmp_path):
+    destino = gerar_docs.gerar(tmp_path / 'docs', SEELE)
+    bruto = (destino / 'busca-indice.js').read_text(encoding='utf-8')
+    indice = json.loads(bruto.removeprefix('export default ').removesuffix(';\n'))
+    for entrada in indice:
+        rota = entrada['url']
+        pagina = (destino / rota / 'index.html').read_text(encoding='utf-8')
+        texto = entrada['texto']
+        for exemplo in re.findall(r'<code>(.*?)</code>', pagina, re.S):
+            literal = gerar_docs.entrada_busca('', '', '', exemplo)['texto']
+            if re.search(r'---|\*\*|`|~~', literal):
+                texto = texto.replace(literal, '', 1)
+        prosa = re.sub(r'<code>.*?</code>', '', pagina, flags=re.S)
+        for trecho in (prosa, texto):
+            assert not re.search(r'---|\*\*|`|~~|\|\s*:?--|\]\(', trecho), rota
+        if rota == 'versoes-lado-a-lado/':
+            assert pagina.count('<table>') == 3
+            assert '<th scope="col">onde mora</th>' in pagina
+        if rota == 'inicio/':
+            assert pagina.count('<hr>') == 8
+
+
+def test_tabela_recuada_fora_de_lista():
+    corpo = gerar_docs.gerar_guia.render('Antes\n  | a | b |\n  |---|---|\n  | 1 | 2 |')
+    assert '<p>Antes</p>' in corpo
+    assert '<td>1</td><td>2</td>' in corpo

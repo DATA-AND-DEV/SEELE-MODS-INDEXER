@@ -103,4 +103,5 @@
 }
 @media print {
   .selo { color: var(--seele-ramal-claro-sucesso); }
+  .selo[data-nivel="revogada"], .selo[data-nivel="com-notas"] { color: var(--seele-ramal-claro-alerta); }
 }

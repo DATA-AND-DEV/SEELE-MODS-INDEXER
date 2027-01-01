@@ -302,4 +302,6 @@ details .atalho { margin-bottom: 12px; }
   #topo, .pular, .rodape, .ferramentas, .voltar { display: none; }
   body { color-scheme: light; --fundo: white; --painel: white; --papel: white; --texto: black; --secundario: black; --link: black; }
   main { width: 100%; padding: 0; }
+  .chamada, .chamada .acao { background: white; color: var(--azul); }
+  .chamada p, .chamada small { color: var(--texto); }
 }
