@@ -229,7 +229,7 @@ corrigido_em = "2.1.1"
         (PELOS_BYTES.replace('"alguem/ruim"', "0"), "nome-invalido"),
         (PELOS_BYTES.replace('"alguem/ruim"', '""'), "nome-invalido"),
         (UM_MOD.replace('versao = "1.2.0"', "versao = 1.2"), "texto-invalido"),
-        (UM_MOD.replace('id = "alguem/ruim"', "id = 5"), "texto-invalido"),
+        (UM_MOD.replace('id = "alguem/ruim"', "id = 5"), "nome-invalido"),
         (UM_MOD.replace('"1.2.1"', "1.3"), "texto-invalido"),
         (UM_MOD.replace('"1.2.1"', "false"), "texto-invalido"),
         (PRODUTO_2_1.replace('"2.1.0"', "2.1"), "texto-invalido"),
@@ -264,3 +264,110 @@ def test_um_perigoso_que_o_catalogo_ainda_oferece_e_recusado():
     conferir_os_do_catalogo(montar(PELOS_BYTES + retirada, LISTAS, 1798100000), CATALOGO)
     de_fora = PELOS_BYTES.replace(RESUMO, "ef" * 32)
     conferir_os_do_catalogo(montar(de_fora, LISTAS, 1798100000), CATALOGO)
+
+
+# ---- as três tabelas com o mesmo rigor
+
+TABELAS = {"mods": UM_MOD, "versoes_do_produto": UM_PRODUTO, "perigosos": PELO_NOME}
+_DESDE = {"mods": "1757050000", "versoes_do_produto": "1757050000", "perigosos": "1798000000"}
+
+
+@pytest.mark.parametrize("tabela", TABELAS)
+@pytest.mark.parametrize(
+    "valor",
+    [
+        # `nan` e `inf` não existem em JSON: o app recusaria a lista inteira.
+        "nan", "inf", "-inf",
+        '"ontem"', "true", "[1]", "1.5", "-5", "2026-12-23",
+        # Em milissegundos, e o primeiro segundo depois do teto.
+        "1757050000000", "4102444801",
+    ],
+)
+def test_desde_que_nao_e_uma_data_em_segundos_e_recusado(tabela, valor):
+    with pytest.raises(Recusado) as erro:
+        montar(TABELAS[tabela].replace(_DESDE[tabela], valor), LISTAS, 1798100000)
+    assert erro.value.codigo == "desde-invalido"
+
+
+@pytest.mark.parametrize("tabela", TABELAS)
+def test_desde_aceita_ate_2100_e_nao_aceita_zero(tabela):
+    def com(valor):
+        return montar(TABELAS[tabela].replace(_DESDE[tabela], valor), LISTAS, 1798100000)
+
+    assert com("1")[tabela][0]["desde"] == 1
+    assert com("4102444800")[tabela][0]["desde"] == 4102444800
+    with pytest.raises(Recusado):
+        com("0")
+
+
+@pytest.mark.parametrize(
+    ("trecho", "codigo"),
+    [
+        # Calado, a página diria que não há versão corrigida.
+        (UM_MOD.replace("corrigido_em", "corrigdo_em"), "campo-desconhecido"),
+        (UM_PRODUTO.replace("corrigido_em", "corrigdo_em"), "campo-desconhecido"),
+        (UM_PRODUTO + 'id = "alguem/ruim"\n', "campo-desconhecido"),
+        (UM_MOD * 2, "revogacao-repetida"),
+        (UM_MOD + UM_MOD.replace("credencial-vazada", "pedido-do-autor"), "revogacao-repetida"),
+        (UM_PRODUTO * 2, "revogacao-repetida"),
+        (UM_MOD.replace("alguem/ruim", "Alguem/Ruim"), "nome-invalido"),
+        (UM_MOD.replace("alguem/ruim", "alguem/ruim "), "nome-invalido"),
+        (UM_MOD.replace("alguem/ruim", "alguem/ruim\\n"), "nome-invalido"),
+        (UM_MOD.replace("alguem/ruim", "ruim"), "nome-invalido"),
+        (UM_MOD.replace('"1.2.0"', '"1.2.0 "'), "texto-invalido"),
+        (UM_MOD.replace('"1.2.0"', '" 1.2.0"'), "texto-invalido"),
+        (UM_MOD.replace('"1.2.0"', '"1.2 .0"'), "texto-invalido"),
+        (UM_MOD.replace('"1.2.0"', '"1.2.0\\n"'), "texto-invalido"),
+        (UM_MOD.replace('"1.2.1"', '"1.2.1 "'), "texto-invalido"),
+        (UM_MOD.replace('"1.2.1"', '""'), "texto-invalido"),
+        (UM_PRODUTO.replace('"0.11.2"', '"0.11.2 "'), "texto-invalido"),
+        (UM_PRODUTO.replace('"0.11.3"', '"0.11 .3"'), "texto-invalido"),
+        (UM_PRODUTO.replace('"0.11.3"', '""'), "texto-invalido"),
+    ],
+)
+def test_uma_revogacao_torta_e_recusada(trecho, codigo):
+    with pytest.raises(Recusado) as erro:
+        montar(trecho, LISTAS, 1798100000)
+    assert erro.value.codigo == codigo
+
+
+def test_o_que_so_parece_repetido_continua_aceito():
+    outra_versao = UM_MOD.replace("1.2.0", "1.1.0")
+    outro_mod = UM_MOD.replace("alguem/ruim", "outro/mod-2")
+    r = montar(UM_MOD + outra_versao + outro_mod, LISTAS, 1798100000)
+    assert [(m["id"], m["versao"]) for m in r["mods"]] == [
+        ("alguem/ruim", "1.2.0"), ("alguem/ruim", "1.1.0"), ("outro/mod-2", "1.2.0"),
+    ]
+    r = montar(UM_PRODUTO + PRODUTO_2_1, LISTAS, 1798100000)
+    assert [p["versao"] for p in r["versoes_do_produto"]] == ["0.11.2", "2.1.0"]
+    # O formato da versão é de quem publica: aqui só não entra espaço.
+    r = montar(UM_MOD.replace("1.2.0", "2.0.0-beta.1+mac"), LISTAS, 1798100000)
+    assert r["mods"][0]["versao"] == "2.0.0-beta.1+mac"
+
+
+@pytest.mark.parametrize(
+    ("trecho", "codigo"),
+    [
+        (PELOS_BYTES.replace(RESUMO, RESUMO + "\\n"), "resumo-invalido"),
+        (PELO_NOME.replace("seele/mesa", "seele/mesa\\n"), "nome-invalido"),
+    ],
+)
+def test_um_valor_certo_com_quebra_de_linha_no_fim_e_recusado(trecho, codigo):
+    with pytest.raises(Recusado) as erro:
+        montar(trecho, LISTAS, 1798100000)
+    assert erro.value.codigo == codigo
+
+
+def test_uma_versao_retirada_nao_libera_as_outras():
+    uma = UM_MOD.replace("alguem/ruim", "seele/mesa").replace("1.2.0", "5.1.0")
+    with pytest.raises(Recusado) as erro:
+        conferir_os_do_catalogo(montar(PELO_NOME + uma, LISTAS, 1798100000), CATALOGO)
+    assert erro.value.codigo == "perigoso-ainda-no-catalogo" and "5.0.0" in erro.value.detalhe
+    as_duas = uma + uma.replace("5.1.0", "5.0.0")
+    conferir_os_do_catalogo(montar(PELO_NOME + as_duas, LISTAS, 1798100000), CATALOGO)
+
+
+def test_com_hash_o_nome_nao_entra_na_comparacao():
+    # Uma cópia ruim com o nome de um MOD oficial: o oficial continua oferecido.
+    copia = PELOS_BYTES.replace(RESUMO, "ef" * 32).replace("alguem/ruim", "seele/mesa")
+    conferir_os_do_catalogo(montar(copia, LISTAS, 1798100000), CATALOGO)

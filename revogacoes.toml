@@ -9,6 +9,9 @@
 #
 # `corrigido_em` é o que transforma a recusa em conserto. Uma recusa que só
 # diz «não» manda a pessoa procurar; uma que diz para onde ir resolve.
+# Quando não há versão corrigida, a linha não se escreve.
+#
+# `desde` é a data em segundos desde 1970, e não em milissegundos.
 
 # [[mods]]
 # id = "alguem/ruim"
@@ -31,8 +34,11 @@
 # MOD inteiro, em qualquer versão. O que está no catálogo tem de ser retirado
 # acima também, ou o gerador recusa.
 #
+# O `hash` são os 64 dígitos completos. A tela de MODs pode mostrá-lo cortado, e um
+# pedaço é recusado.
+#
 # [[perigosos]]
-# hash = "64 dígitos hexadecimais, como a tela de MODs mostra"
+# hash = "os 64 dígitos hexadecimais, completos"
 # id = "alguem/ruim"
 # motivo = "rouba-dados-da-pessoa"
 # desde = 1798000000

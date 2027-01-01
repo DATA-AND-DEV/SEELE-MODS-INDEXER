@@ -22,8 +22,15 @@ ESQUEMA = 1
 _RESUMO = re.compile(r"[0-9a-f]{64}")
 _NOME = re.compile(r"[a-z0-9-]+/[a-z0-9-]+")
 
-_TABELAS = ("mods", "versoes_do_produto", "perigosos")
-_CAMPOS_DO_PERIGOSO = {"hash", "id", "motivo", "desde"}
+# As tabelas que existem, e os campos de cada uma.
+_CAMPOS = {
+    "mods": {"id", "versao", "motivo", "desde", "corrigido_em"},
+    "versoes_do_produto": {"versao", "motivo", "desde", "corrigido_em"},
+    "perigosos": {"hash", "id", "motivo", "desde"},
+}
+
+# 01/01/2100, em segundos. Acima disso é engano, e quase sempre milissegundos.
+_DESDE_MAXIMO = 4102444800
 
 
 def carregar_listas(raiz: Path) -> dict:
@@ -43,12 +50,32 @@ def _exigir(bruta: dict, campos: tuple[str, ...], onde: str) -> None:
         raise Recusado("revogacao-incompleta", f"{onde}: falta " + ", ".join(faltando))
 
 
-def _exigir_texto(bruta: dict, campos: tuple[str, ...], onde: str) -> None:
-    """O app lê estes campos como texto, e um `versao = 1.2` sem aspas sairia
-    como número: ele recusaria a lista inteira, já assinada."""
-    for campo in campos:
-        if campo in bruta and not isinstance(bruta[campo], str):
-            raise Recusado("texto-invalido", f"{onde}: {campo} = {bruta[campo]!r}")
+def _recusar_desconhecidos(bruta: dict, tabela: str, onde: str) -> None:
+    """Campo ignorado é engano calado: sem o `corrigdo_em`, a página diria que não
+    há versão corrigida; sem o `hsah`, o aviso daqueles bytes viraria um aviso
+    sobre o MOD inteiro."""
+    estranhos = sorted(set(bruta) - _CAMPOS[tabela])
+    if estranhos:
+        raise Recusado("campo-desconhecido", f"{onde}: " + ", ".join(estranhos))
+
+
+def _exigir_versoes(bruta: dict, onde: str) -> None:
+    """`versao` e `corrigido_em` são texto, sem espaço e sem ficar vazios.
+
+    O app os lê como texto, e um `versao = 1.2` sem aspas sairia como número: ele
+    recusaria a lista inteira, já assinada. E `"1.2.0 "` não é a versão `1.2.0`:
+    a revogação não retiraria nada."""
+    for campo in ("versao", "corrigido_em"):
+        if campo not in bruta:
+            continue
+        valor = bruta[campo]
+        if not isinstance(valor, str) or not valor or any(c.isspace() for c in valor):
+            raise Recusado("texto-invalido", f"{onde}: {campo} = {valor!r}")
+
+
+def _exigir_nome(nome: object, onde: str) -> None:
+    if not (isinstance(nome, str) and _NOME.fullmatch(nome)):
+        raise Recusado("nome-invalido", f"{onde}: {nome!r}")
 
 
 def _entrada(bruta: dict, listas: dict, onde: str) -> dict:
@@ -57,9 +84,14 @@ def _entrada(bruta: dict, listas: dict, onde: str) -> dict:
         # Um motivo livre é uma frase, e o núcleo nunca formata mensagem
         # (ADR 0012). Quem escreve a frase é o `site/frases.js`.
         raise Recusado("motivo-desconhecido", f"{onde}: {motivo!r}")
+    desde = bruta["desde"]
+    if type(desde) is not int or not 0 < desde <= _DESDE_MAXIMO:
+        # `type` e não `isinstance`: para o Python, `true` é um inteiro. E `nan`
+        # sairia escrito num arquivo que não seria mais JSON.
+        raise Recusado("desde-invalido", f"{onde}: {desde!r}")
     return {
         "motivo": motivo,
-        "desde": bruta.get("desde", 0),
+        "desde": desde,
         # Nem toda revogação tem conserto: um MOD retirado a pedido do autor
         # não tem versão para onde mandar quem lê.
         "corrigido_em": bruta.get("corrigido_em"),
@@ -78,22 +110,15 @@ def _perigoso(bruta: dict, listas: dict) -> dict:
     nome fica só para quem lê o arquivo."""
     resumo, nome = bruta.get("hash", ""), bruta.get("id", "")
     onde = f"perigoso {nome or resumo or '?'}"
-    estranhos = sorted(set(bruta) - _CAMPOS_DO_PERIGOSO)
-    if estranhos:
-        # Um `hsah` ignorado deixaria só o nome, e o aviso daqueles bytes viraria
-        # um aviso sobre o MOD inteiro.
-        raise Recusado("campo-desconhecido", f"{onde}: " + ", ".join(estranhos))
+    _recusar_desconhecidos(bruta, "perigosos", onde)
     if "hash" not in bruta and "id" not in bruta:
         # Uma linha sem alvo não avisa de nada, e quem a escreveu acha que sim.
         raise Recusado("perigoso-sem-alvo", f"{onde}: falta hash ou id")
     if "hash" in bruta and not (isinstance(resumo, str) and _RESUMO.fullmatch(resumo)):
         raise Recusado("resumo-invalido", f"{onde}: {resumo!r}")
-    if "id" in bruta and not (isinstance(nome, str) and _NOME.fullmatch(nome)):
-        raise Recusado("nome-invalido", f"{onde}: {nome!r}")
+    if "id" in bruta:
+        _exigir_nome(nome, onde)
     _exigir(bruta, ("desde",), onde)
-    if type(bruta["desde"]) is not int or bruta["desde"] < 0:
-        # `type` e não `isinstance`: para o Python, `true` é um inteiro.
-        raise Recusado("desde-invalido", f"{onde}: {bruta['desde']!r}")
     lida = _entrada(bruta, listas, onde)
     return {"hash": resumo, "id": nome, "motivo": lida["motivo"], "desde": lida["desde"]}
 
@@ -144,10 +169,10 @@ def montar(texto_toml: str, listas: dict, gerado_em: int) -> dict:
         raise Recusado("toml-malformado", str(erro)) from erro
 
     # Um `[[perigoso]]` ignorado sairia como lista vazia, e assinada.
-    desconhecidas = sorted(set(cru) - set(_TABELAS))
+    desconhecidas = sorted(set(cru) - set(_CAMPOS))
     if desconhecidas:
         raise Recusado("tabela-desconhecida", ", ".join(desconhecidas))
-    for tabela in _TABELAS:
+    for tabela in _CAMPOS:
         linhas = cru.get(tabela, [])
         if not isinstance(linhas, list) or not all(isinstance(linha, dict) for linha in linhas):
             raise Recusado("tabela-invalida", f"{tabela}: escreva [[{tabela}]]")
@@ -155,18 +180,23 @@ def montar(texto_toml: str, listas: dict, gerado_em: int) -> dict:
     mods = []
     for bruta in cru.get("mods", []):
         onde = f'{bruta.get("id")} {bruta.get("versao")}'
+        _recusar_desconhecidos(bruta, "mods", onde)
         _exigir(bruta, ("id", "versao", "desde"), onde)
-        _exigir_texto(bruta, ("id", "versao", "corrigido_em"), onde)
-        mods.append(
-            {"id": bruta.get("id", ""), "versao": bruta.get("versao", ""), **_entrada(bruta, listas, onde)}
-        )
+        _exigir_nome(bruta["id"], onde)
+        _exigir_versoes(bruta, onde)
+        if any((m["id"], m["versao"]) == (bruta["id"], bruta["versao"]) for m in mods):
+            raise Recusado("revogacao-repetida", onde)
+        mods.append({"id": bruta["id"], "versao": bruta["versao"], **_entrada(bruta, listas, onde)})
 
     produto = []
     for bruta in cru.get("versoes_do_produto", []):
         onde = f'produto {bruta.get("versao")}'
+        _recusar_desconhecidos(bruta, "versoes_do_produto", onde)
         _exigir(bruta, ("versao", "desde"), onde)
-        _exigir_texto(bruta, ("versao", "corrigido_em"), onde)
-        produto.append({"versao": bruta.get("versao", ""), **_entrada(bruta, listas, onde)})
+        _exigir_versoes(bruta, onde)
+        if any(p["versao"] == bruta["versao"] for p in produto):
+            raise Recusado("revogacao-repetida", onde)
+        produto.append({"versao": bruta["versao"], **_entrada(bruta, listas, onde)})
 
     return {
         "esquema": ESQUEMA,
